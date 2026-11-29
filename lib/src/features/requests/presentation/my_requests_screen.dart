@@ -10,9 +10,17 @@ class MyRequestsScreen extends StatefulWidget {
 }
 
 class _MyRequestsScreenState extends State<MyRequestsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    UrgentRequestStore.loadFromFirestore().then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
   void _cancelRequest(Map<String, String> request) {
     setState(() {
-      request['status'] = 'Cancelled';
+      UrgentRequestStore.updateStatus(request, 'Cancelled');
     });
 
     ScaffoldMessenger.of(context)
@@ -40,7 +48,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
 
     if (confirmed == true && mounted) {
       setState(() {
-        UrgentRequestStore.requests.remove(request);
+        UrgentRequestStore.remove(request);
       });
 
       ScaffoldMessenger.of(context)
