@@ -555,5 +555,91 @@
   "emergencyBatch43": "Live",
   "emergencyBatch44": "Ambulance  •  WP ABC 1234",
   "emergencyBatch45": "Call",
-  "emergencyBatch46": "Message"
+  "emergencyBatch46": "Message",
+  "rentalBatch1": "Medical Equipment Rental",
+  "rentalBatch2": "Available Medical Equipment",
+  "rentalBatch3": "Wheelchair",
+  "rentalBatch4": "Hospital Bed",
+  "rentalBatch5": "Oxygen Concentrator",
+  "rentalBatch6": "Blood Pressure Monitor",
+  "rentalBatch7": "Comfortable wheelchair for daily mobility.",
+  "rentalBatch8": "Adjustable bed for home patient care.",
+  "rentalBatch9": "Equipment to support oxygen therapy.",
+  "rentalBatch10": "Monitor blood pressure at home.",
+  "rentalBatch11": "Rent Now",
+  "rentalBatch12": "Duration (days)",
+  "rentalBatch13": "Delivery address",
+  "rentalBatch14": "Phone number",
+  "rentalBatch15": "Enter delivery address",
+  "rentalBatch16": "Enter phone number",
+  "rentalBatch17": "Send Request",
+  "rentalBatch18": "Could not send the request. Please try again.",
+  "rentalBatch19": "Baby Equipment Rental",
+  "rentalBatch20": "Please log in to access rental requests.",
+  "rentalBatch21": "Baby Stroller",
+  "rentalBatch22": "Baby Crib",
+  "rentalBatch23": "Baby Car Seat",
+  "rentalBatch24": "Baby Walker",
+  "rentalBatch25": "Baby High Chair",
+  "rentalBatch26": "Baby Carrier",
+  "rentalBatch27": "Enter a valid rental duration.",
+  "rentalBatch28": "Enter a valid delivery address.",
+  "rentalBatch29": "Rental request updated!",
+  "rentalBatch30": "Rental request saved to history!",
+  "rentalBatch31": "Permission denied. Check Firebase rules.",
+  "rentalBatch32": "Unable to save rental request.",
+  "rentalBatch33": "Something went wrong. Please try again.",
+  "rentalBatch34": "Delete Rental Request",
+  "rentalBatch35": "Are you sure you want to delete this rental request?",
+  "rentalBatch36": "Cancel",
+  "rentalBatch37": "Delete",
+  "rentalBatch38": "Rental request deleted!",
+  "rentalBatch39": "Permission denied.",
+  "rentalBatch40": "Unable to delete rental request.",
+  "rentalBatch41": "Unable to load rental requests.",
+  "rentalBatch42": "No rental requests saved yet.",
+  "rentalBatch43": "Pending synchronization",
+  "rentalBatch44": "Pending",
+  "rentalBatch45": "Rent Baby Equipment",
+  "rentalBatch46": "Select Equipment",
+  "rentalBatch47": "Rental Duration (Days)",
+  "rentalBatch48": "Example: 7",
+  "rentalBatch49": "Enter a valid number of days",
+  "rentalBatch50": "Delivery Address",
+  "rentalBatch51": "Please enter delivery address",
+  "rentalBatch52": "Delivery address is too long",
+  "rentalBatch53": "Submit Rental Request",
+  "rentalBatch54": "Save Changes",
+  "rentalBatch55": "Cancel Editing",
+  "rentalBatch56": "Rental Request History",
+  "rentalBatch57": "Demo only. Rental requests are saved to the database but are not sent to equipment providers. Use fictional information only. Availability, pricing, and safety must be confirmed with a real provider.",
+  "rentalBatch58": "Duration",
+  "rentalBatch59": "Address",
+  "rentalBatch60": "Status",
+  "rentalBatch61": "Date",
+  "rentalBatch62": "days",
+  "rentalBatch63": "Rent {equipment}",
+  "@rentalBatch63": {
+    "placeholders": {
+      "equipment": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalBatch64": "{equipment} rental request sent",
+  "@rentalBatch64": {
+    "placeholders": {
+      "equipment": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalBatch65": "Rs. {amount} / day",
+  "@rentalBatch65": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

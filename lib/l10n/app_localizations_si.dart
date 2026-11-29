@@ -1397,4 +1397,206 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get emergencyBatch46 => 'පණිවිඩය';
+
+  @override
+  String get rentalBatch1 => 'වෛද්‍ය උපකරණ කුලියට ගැනීම';
+
+  @override
+  String get rentalBatch2 => 'ලබා ගත හැකි වෛද්‍ය උපකරණ';
+
+  @override
+  String get rentalBatch3 => 'රෝද පුටුව';
+
+  @override
+  String get rentalBatch4 => 'රෝහල් ඇඳ';
+
+  @override
+  String get rentalBatch5 => 'ඔක්සිජන් සාන්ද්‍රකය';
+
+  @override
+  String get rentalBatch6 => 'රුධිර පීඩන මිනුම් උපකරණය';
+
+  @override
+  String get rentalBatch7 => 'දෛනික ගමන් සඳහා සුවපහසු රෝද පුටුවකි.';
+
+  @override
+  String get rentalBatch8 => 'නිවසේ රෝගී සත්කාර සඳහා සකස් කළ හැකි ඇඳකි.';
+
+  @override
+  String get rentalBatch9 => 'ඔක්සිජන් ප්‍රතිකාර සඳහා උපකරණයකි.';
+
+  @override
+  String get rentalBatch10 => 'නිවසේදී රුධිර පීඩනය මැනීම.';
+
+  @override
+  String get rentalBatch11 => 'දැන් කුලියට ගන්න';
+
+  @override
+  String get rentalBatch12 => 'කාලය (දින)';
+
+  @override
+  String get rentalBatch13 => 'බෙදාහැරීමේ ලිපිනය';
+
+  @override
+  String get rentalBatch14 => 'දුරකථන අංකය';
+
+  @override
+  String get rentalBatch15 => 'බෙදාහැරීමේ ලිපිනය ඇතුළත් කරන්න';
+
+  @override
+  String get rentalBatch16 => 'දුරකථන අංකය ඇතුළත් කරන්න';
+
+  @override
+  String get rentalBatch17 => 'ඉල්ලීම යවන්න';
+
+  @override
+  String get rentalBatch18 => 'ඉල්ලීම යැවිය නොහැකි විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get rentalBatch19 => 'ළදරු උපකරණ කුලියට ගැනීම';
+
+  @override
+  String get rentalBatch20 => 'කුලී ඉල්ලීම් බැලීමට පිවිසෙන්න.';
+
+  @override
+  String get rentalBatch21 => 'ළදරු තල්ලු කරත්තය';
+
+  @override
+  String get rentalBatch22 => 'ළදරු තොටිල්ල';
+
+  @override
+  String get rentalBatch23 => 'ළදරු මෝටර් රථ ආසනය';
+
+  @override
+  String get rentalBatch24 => 'ළදරු ඇවිදීමේ උපකරණය';
+
+  @override
+  String get rentalBatch25 => 'ළදරු උස් පුටුව';
+
+  @override
+  String get rentalBatch26 => 'ළදරු රැගෙන යාමේ උපකරණය';
+
+  @override
+  String get rentalBatch27 => 'වලංගු කුලී කාලයක් ඇතුළත් කරන්න.';
+
+  @override
+  String get rentalBatch28 => 'වලංගු බෙදාහැරීමේ ලිපිනයක් ඇතුළත් කරන්න.';
+
+  @override
+  String get rentalBatch29 => 'කුලී ඉල්ලීම යාවත්කාලීන විය!';
+
+  @override
+  String get rentalBatch30 => 'කුලී ඉල්ලීම ඉතිහාසයට සුරකින ලදී!';
+
+  @override
+  String get rentalBatch31 => 'අවසර නැත. Firebase නීති පරීක්ෂා කරන්න.';
+
+  @override
+  String get rentalBatch32 => 'කුලී ඉල්ලීම සුරැකිය නොහැක.';
+
+  @override
+  String get rentalBatch33 => 'දෝෂයක් ඇති විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get rentalBatch34 => 'කුලී ඉල්ලීම මකන්න';
+
+  @override
+  String get rentalBatch35 => 'මෙම කුලී ඉල්ලීම මැකීමට අවශ්‍යද?';
+
+  @override
+  String get rentalBatch36 => 'අවලංගු කරන්න';
+
+  @override
+  String get rentalBatch37 => 'මකන්න';
+
+  @override
+  String get rentalBatch38 => 'කුලී ඉල්ලීම මකා දමන ලදී!';
+
+  @override
+  String get rentalBatch39 => 'අවසර නැත.';
+
+  @override
+  String get rentalBatch40 => 'කුලී ඉල්ලීම මැකිය නොහැක.';
+
+  @override
+  String get rentalBatch41 => 'කුලී ඉල්ලීම් ලබා ගත නොහැක.';
+
+  @override
+  String get rentalBatch42 => 'තවම කුලී ඉල්ලීම් සුරකා නැත.';
+
+  @override
+  String get rentalBatch43 => 'සමමුහුර්ත කිරීම අපේක්ෂිතයි';
+
+  @override
+  String get rentalBatch44 => 'අපේක්ෂිතයි';
+
+  @override
+  String get rentalBatch45 => 'ළදරු උපකරණ කුලියට ගන්න';
+
+  @override
+  String get rentalBatch46 => 'උපකරණය තෝරන්න';
+
+  @override
+  String get rentalBatch47 => 'කුලී කාලය (දින)';
+
+  @override
+  String get rentalBatch48 => 'උදාහරණය: 7';
+
+  @override
+  String get rentalBatch49 => 'වලංගු දින ගණනක් ඇතුළත් කරන්න';
+
+  @override
+  String get rentalBatch50 => 'බෙදාහැරීමේ ලිපිනය';
+
+  @override
+  String get rentalBatch51 => 'බෙදාහැරීමේ ලිපිනය ඇතුළත් කරන්න';
+
+  @override
+  String get rentalBatch52 => 'බෙදාහැරීමේ ලිපිනය දිග වැඩියි';
+
+  @override
+  String get rentalBatch53 => 'කුලී ඉල්ලීම ඉදිරිපත් කරන්න';
+
+  @override
+  String get rentalBatch54 => 'වෙනස්කම් සුරකින්න';
+
+  @override
+  String get rentalBatch55 => 'සංස්කරණය අවලංගු කරන්න';
+
+  @override
+  String get rentalBatch56 => 'කුලී ඉල්ලීම් ඉතිහාසය';
+
+  @override
+  String get rentalBatch57 =>
+      'ආදර්ශනයක් පමණි. කුලී ඉල්ලීම් දත්ත ගබඩාවේ සුරකින නමුත් සැපයුම්කරුවන්ට යවන්නේ නැත. කල්පිත තොරතුරු පමණක් භාවිත කරන්න. ලබාගත හැකි බව, මිල සහ ආරක්ෂාව සැබෑ සැපයුම්කරුවෙකු සමඟ තහවුරු කරන්න.';
+
+  @override
+  String get rentalBatch58 => 'කාලය';
+
+  @override
+  String get rentalBatch59 => 'ලිපිනය';
+
+  @override
+  String get rentalBatch60 => 'තත්ත්වය';
+
+  @override
+  String get rentalBatch61 => 'දිනය';
+
+  @override
+  String get rentalBatch62 => 'දින';
+
+  @override
+  String rentalBatch63(String equipment) {
+    return '$equipment කුලියට ගන්න';
+  }
+
+  @override
+  String rentalBatch64(String equipment) {
+    return '$equipment සඳහා කුලී ඉල්ලීම යවන ලදී';
+  }
+
+  @override
+  String rentalBatch65(String amount) {
+    return 'රු. $amount / දිනකට';
+  }
 }

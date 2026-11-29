@@ -2763,6 +2763,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Message'**
   String get emergencyBatch46;
+
+  /// No description provided for @rentalBatch1.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Equipment Rental'**
+  String get rentalBatch1;
+
+  /// No description provided for @rentalBatch2.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Medical Equipment'**
+  String get rentalBatch2;
+
+  /// No description provided for @rentalBatch3.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheelchair'**
+  String get rentalBatch3;
+
+  /// No description provided for @rentalBatch4.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital Bed'**
+  String get rentalBatch4;
+
+  /// No description provided for @rentalBatch5.
+  ///
+  /// In en, this message translates to:
+  /// **'Oxygen Concentrator'**
+  String get rentalBatch5;
+
+  /// No description provided for @rentalBatch6.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Pressure Monitor'**
+  String get rentalBatch6;
+
+  /// No description provided for @rentalBatch7.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable wheelchair for daily mobility.'**
+  String get rentalBatch7;
+
+  /// No description provided for @rentalBatch8.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustable bed for home patient care.'**
+  String get rentalBatch8;
+
+  /// No description provided for @rentalBatch9.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment to support oxygen therapy.'**
+  String get rentalBatch9;
+
+  /// No description provided for @rentalBatch10.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitor blood pressure at home.'**
+  String get rentalBatch10;
+
+  /// No description provided for @rentalBatch11.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent Now'**
+  String get rentalBatch11;
+
+  /// No description provided for @rentalBatch12.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration (days)'**
+  String get rentalBatch12;
+
+  /// No description provided for @rentalBatch13.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get rentalBatch13;
+
+  /// No description provided for @rentalBatch14.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get rentalBatch14;
+
+  /// No description provided for @rentalBatch15.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter delivery address'**
+  String get rentalBatch15;
+
+  /// No description provided for @rentalBatch16.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter phone number'**
+  String get rentalBatch16;
+
+  /// No description provided for @rentalBatch17.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Request'**
+  String get rentalBatch17;
+
+  /// No description provided for @rentalBatch18.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the request. Please try again.'**
+  String get rentalBatch18;
+
+  /// No description provided for @rentalBatch19.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Equipment Rental'**
+  String get rentalBatch19;
+
+  /// No description provided for @rentalBatch20.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to access rental requests.'**
+  String get rentalBatch20;
+
+  /// No description provided for @rentalBatch21.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Stroller'**
+  String get rentalBatch21;
+
+  /// No description provided for @rentalBatch22.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Crib'**
+  String get rentalBatch22;
+
+  /// No description provided for @rentalBatch23.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Car Seat'**
+  String get rentalBatch23;
+
+  /// No description provided for @rentalBatch24.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Walker'**
+  String get rentalBatch24;
+
+  /// No description provided for @rentalBatch25.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby High Chair'**
+  String get rentalBatch25;
+
+  /// No description provided for @rentalBatch26.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Carrier'**
+  String get rentalBatch26;
+
+  /// No description provided for @rentalBatch27.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid rental duration.'**
+  String get rentalBatch27;
+
+  /// No description provided for @rentalBatch28.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid delivery address.'**
+  String get rentalBatch28;
+
+  /// No description provided for @rentalBatch29.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental request updated!'**
+  String get rentalBatch29;
+
+  /// No description provided for @rentalBatch30.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental request saved to history!'**
+  String get rentalBatch30;
+
+  /// No description provided for @rentalBatch31.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied. Check Firebase rules.'**
+  String get rentalBatch31;
+
+  /// No description provided for @rentalBatch32.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save rental request.'**
+  String get rentalBatch32;
+
+  /// No description provided for @rentalBatch33.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get rentalBatch33;
+
+  /// No description provided for @rentalBatch34.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Rental Request'**
+  String get rentalBatch34;
+
+  /// No description provided for @rentalBatch35.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this rental request?'**
+  String get rentalBatch35;
+
+  /// No description provided for @rentalBatch36.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get rentalBatch36;
+
+  /// No description provided for @rentalBatch37.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get rentalBatch37;
+
+  /// No description provided for @rentalBatch38.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental request deleted!'**
+  String get rentalBatch38;
+
+  /// No description provided for @rentalBatch39.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied.'**
+  String get rentalBatch39;
+
+  /// No description provided for @rentalBatch40.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to delete rental request.'**
+  String get rentalBatch40;
+
+  /// No description provided for @rentalBatch41.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load rental requests.'**
+  String get rentalBatch41;
+
+  /// No description provided for @rentalBatch42.
+  ///
+  /// In en, this message translates to:
+  /// **'No rental requests saved yet.'**
+  String get rentalBatch42;
+
+  /// No description provided for @rentalBatch43.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending synchronization'**
+  String get rentalBatch43;
+
+  /// No description provided for @rentalBatch44.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get rentalBatch44;
+
+  /// No description provided for @rentalBatch45.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent Baby Equipment'**
+  String get rentalBatch45;
+
+  /// No description provided for @rentalBatch46.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Equipment'**
+  String get rentalBatch46;
+
+  /// No description provided for @rentalBatch47.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental Duration (Days)'**
+  String get rentalBatch47;
+
+  /// No description provided for @rentalBatch48.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: 7'**
+  String get rentalBatch48;
+
+  /// No description provided for @rentalBatch49.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number of days'**
+  String get rentalBatch49;
+
+  /// No description provided for @rentalBatch50.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Address'**
+  String get rentalBatch50;
+
+  /// No description provided for @rentalBatch51.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter delivery address'**
+  String get rentalBatch51;
+
+  /// No description provided for @rentalBatch52.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address is too long'**
+  String get rentalBatch52;
+
+  /// No description provided for @rentalBatch53.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Rental Request'**
+  String get rentalBatch53;
+
+  /// No description provided for @rentalBatch54.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get rentalBatch54;
+
+  /// No description provided for @rentalBatch55.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Editing'**
+  String get rentalBatch55;
+
+  /// No description provided for @rentalBatch56.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental Request History'**
+  String get rentalBatch56;
+
+  /// No description provided for @rentalBatch57.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only. Rental requests are saved to the database but are not sent to equipment providers. Use fictional information only. Availability, pricing, and safety must be confirmed with a real provider.'**
+  String get rentalBatch57;
+
+  /// No description provided for @rentalBatch58.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get rentalBatch58;
+
+  /// No description provided for @rentalBatch59.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get rentalBatch59;
+
+  /// No description provided for @rentalBatch60.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get rentalBatch60;
+
+  /// No description provided for @rentalBatch61.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get rentalBatch61;
+
+  /// No description provided for @rentalBatch62.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get rentalBatch62;
+
+  /// No description provided for @rentalBatch63.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent {equipment}'**
+  String rentalBatch63(String equipment);
+
+  /// No description provided for @rentalBatch64.
+  ///
+  /// In en, this message translates to:
+  /// **'{equipment} rental request sent'**
+  String rentalBatch64(String equipment);
+
+  /// No description provided for @rentalBatch65.
+  ///
+  /// In en, this message translates to:
+  /// **'Rs. {amount} / day'**
+  String rentalBatch65(String amount);
 }
 
 class _AppLocalizationsDelegate

@@ -1401,4 +1401,207 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emergencyBatch46 => 'Message';
+
+  @override
+  String get rentalBatch1 => 'Medical Equipment Rental';
+
+  @override
+  String get rentalBatch2 => 'Available Medical Equipment';
+
+  @override
+  String get rentalBatch3 => 'Wheelchair';
+
+  @override
+  String get rentalBatch4 => 'Hospital Bed';
+
+  @override
+  String get rentalBatch5 => 'Oxygen Concentrator';
+
+  @override
+  String get rentalBatch6 => 'Blood Pressure Monitor';
+
+  @override
+  String get rentalBatch7 => 'Comfortable wheelchair for daily mobility.';
+
+  @override
+  String get rentalBatch8 => 'Adjustable bed for home patient care.';
+
+  @override
+  String get rentalBatch9 => 'Equipment to support oxygen therapy.';
+
+  @override
+  String get rentalBatch10 => 'Monitor blood pressure at home.';
+
+  @override
+  String get rentalBatch11 => 'Rent Now';
+
+  @override
+  String get rentalBatch12 => 'Duration (days)';
+
+  @override
+  String get rentalBatch13 => 'Delivery address';
+
+  @override
+  String get rentalBatch14 => 'Phone number';
+
+  @override
+  String get rentalBatch15 => 'Enter delivery address';
+
+  @override
+  String get rentalBatch16 => 'Enter phone number';
+
+  @override
+  String get rentalBatch17 => 'Send Request';
+
+  @override
+  String get rentalBatch18 => 'Could not send the request. Please try again.';
+
+  @override
+  String get rentalBatch19 => 'Baby Equipment Rental';
+
+  @override
+  String get rentalBatch20 => 'Please log in to access rental requests.';
+
+  @override
+  String get rentalBatch21 => 'Baby Stroller';
+
+  @override
+  String get rentalBatch22 => 'Baby Crib';
+
+  @override
+  String get rentalBatch23 => 'Baby Car Seat';
+
+  @override
+  String get rentalBatch24 => 'Baby Walker';
+
+  @override
+  String get rentalBatch25 => 'Baby High Chair';
+
+  @override
+  String get rentalBatch26 => 'Baby Carrier';
+
+  @override
+  String get rentalBatch27 => 'Enter a valid rental duration.';
+
+  @override
+  String get rentalBatch28 => 'Enter a valid delivery address.';
+
+  @override
+  String get rentalBatch29 => 'Rental request updated!';
+
+  @override
+  String get rentalBatch30 => 'Rental request saved to history!';
+
+  @override
+  String get rentalBatch31 => 'Permission denied. Check Firebase rules.';
+
+  @override
+  String get rentalBatch32 => 'Unable to save rental request.';
+
+  @override
+  String get rentalBatch33 => 'Something went wrong. Please try again.';
+
+  @override
+  String get rentalBatch34 => 'Delete Rental Request';
+
+  @override
+  String get rentalBatch35 =>
+      'Are you sure you want to delete this rental request?';
+
+  @override
+  String get rentalBatch36 => 'Cancel';
+
+  @override
+  String get rentalBatch37 => 'Delete';
+
+  @override
+  String get rentalBatch38 => 'Rental request deleted!';
+
+  @override
+  String get rentalBatch39 => 'Permission denied.';
+
+  @override
+  String get rentalBatch40 => 'Unable to delete rental request.';
+
+  @override
+  String get rentalBatch41 => 'Unable to load rental requests.';
+
+  @override
+  String get rentalBatch42 => 'No rental requests saved yet.';
+
+  @override
+  String get rentalBatch43 => 'Pending synchronization';
+
+  @override
+  String get rentalBatch44 => 'Pending';
+
+  @override
+  String get rentalBatch45 => 'Rent Baby Equipment';
+
+  @override
+  String get rentalBatch46 => 'Select Equipment';
+
+  @override
+  String get rentalBatch47 => 'Rental Duration (Days)';
+
+  @override
+  String get rentalBatch48 => 'Example: 7';
+
+  @override
+  String get rentalBatch49 => 'Enter a valid number of days';
+
+  @override
+  String get rentalBatch50 => 'Delivery Address';
+
+  @override
+  String get rentalBatch51 => 'Please enter delivery address';
+
+  @override
+  String get rentalBatch52 => 'Delivery address is too long';
+
+  @override
+  String get rentalBatch53 => 'Submit Rental Request';
+
+  @override
+  String get rentalBatch54 => 'Save Changes';
+
+  @override
+  String get rentalBatch55 => 'Cancel Editing';
+
+  @override
+  String get rentalBatch56 => 'Rental Request History';
+
+  @override
+  String get rentalBatch57 =>
+      'Demo only. Rental requests are saved to the database but are not sent to equipment providers. Use fictional information only. Availability, pricing, and safety must be confirmed with a real provider.';
+
+  @override
+  String get rentalBatch58 => 'Duration';
+
+  @override
+  String get rentalBatch59 => 'Address';
+
+  @override
+  String get rentalBatch60 => 'Status';
+
+  @override
+  String get rentalBatch61 => 'Date';
+
+  @override
+  String get rentalBatch62 => 'days';
+
+  @override
+  String rentalBatch63(String equipment) {
+    return 'Rent $equipment';
+  }
+
+  @override
+  String rentalBatch64(String equipment) {
+    return '$equipment rental request sent';
+  }
+
+  @override
+  String rentalBatch65(String amount) {
+    return 'Rs. $amount / day';
+  }
 }

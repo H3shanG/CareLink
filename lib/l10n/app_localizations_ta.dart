@@ -1424,4 +1424,210 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get emergencyBatch46 => 'செய்தி';
+
+  @override
+  String get rentalBatch1 => 'மருத்துவ உபகரண வாடகை';
+
+  @override
+  String get rentalBatch2 => 'கிடைக்கும் மருத்துவ உபகரணங்கள்';
+
+  @override
+  String get rentalBatch3 => 'சக்கர நாற்காலி';
+
+  @override
+  String get rentalBatch4 => 'மருத்துவமனை படுக்கை';
+
+  @override
+  String get rentalBatch5 => 'ஆக்சிஜன் செறிவூட்டி';
+
+  @override
+  String get rentalBatch6 => 'இரத்த அழுத்த மானி';
+
+  @override
+  String get rentalBatch7 => 'தினசரி இயக்கத்திற்கு வசதியான சக்கர நாற்காலி.';
+
+  @override
+  String get rentalBatch8 =>
+      'வீட்டு நோயாளர் பராமரிப்பிற்கான சரிசெய்யக்கூடிய படுக்கை.';
+
+  @override
+  String get rentalBatch9 => 'ஆக்சிஜன் சிகிச்சைக்கு உதவும் உபகரணம்.';
+
+  @override
+  String get rentalBatch10 => 'வீட்டில் இரத்த அழுத்தத்தைக் கண்காணிக்கவும்.';
+
+  @override
+  String get rentalBatch11 => 'இப்போது வாடகைக்கு எடுக்கவும்';
+
+  @override
+  String get rentalBatch12 => 'காலம் (நாட்கள்)';
+
+  @override
+  String get rentalBatch13 => 'விநியோக முகவரி';
+
+  @override
+  String get rentalBatch14 => 'தொலைபேசி எண்';
+
+  @override
+  String get rentalBatch15 => 'விநியோக முகவரியை உள்ளிடவும்';
+
+  @override
+  String get rentalBatch16 => 'தொலைபேசி எண்ணை உள்ளிடவும்';
+
+  @override
+  String get rentalBatch17 => 'கோரிக்கையை அனுப்பவும்';
+
+  @override
+  String get rentalBatch18 =>
+      'கோரிக்கையை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get rentalBatch19 => 'குழந்தை உபகரண வாடகை';
+
+  @override
+  String get rentalBatch20 => 'வாடகைக் கோரிக்கைகளை அணுக உள்நுழையவும்.';
+
+  @override
+  String get rentalBatch21 => 'குழந்தை தள்ளுவண்டி';
+
+  @override
+  String get rentalBatch22 => 'குழந்தை தொட்டில்';
+
+  @override
+  String get rentalBatch23 => 'குழந்தை கார் இருக்கை';
+
+  @override
+  String get rentalBatch24 => 'குழந்தை நடைவண்டி';
+
+  @override
+  String get rentalBatch25 => 'குழந்தை உயர நாற்காலி';
+
+  @override
+  String get rentalBatch26 => 'குழந்தை சுமப்பான்';
+
+  @override
+  String get rentalBatch27 => 'சரியான வாடகைக் காலத்தை உள்ளிடவும்.';
+
+  @override
+  String get rentalBatch28 => 'சரியான விநியோக முகவரியை உள்ளிடவும்.';
+
+  @override
+  String get rentalBatch29 => 'வாடகைக் கோரிக்கை புதுப்பிக்கப்பட்டது!';
+
+  @override
+  String get rentalBatch30 => 'வாடகைக் கோரிக்கை வரலாற்றில் சேமிக்கப்பட்டது!';
+
+  @override
+  String get rentalBatch31 =>
+      'அனுமதி மறுக்கப்பட்டது. Firebase விதிகளைச் சரிபார்க்கவும்.';
+
+  @override
+  String get rentalBatch32 => 'வாடகைக் கோரிக்கையைச் சேமிக்க முடியவில்லை.';
+
+  @override
+  String get rentalBatch33 => 'பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get rentalBatch34 => 'வாடகைக் கோரிக்கையை நீக்கவும்';
+
+  @override
+  String get rentalBatch35 =>
+      'இந்த வாடகைக் கோரிக்கையை நீக்க விரும்புகிறீர்களா?';
+
+  @override
+  String get rentalBatch36 => 'ரத்து செய்';
+
+  @override
+  String get rentalBatch37 => 'நீக்கு';
+
+  @override
+  String get rentalBatch38 => 'வாடகைக் கோரிக்கை நீக்கப்பட்டது!';
+
+  @override
+  String get rentalBatch39 => 'அனுமதி மறுக்கப்பட்டது.';
+
+  @override
+  String get rentalBatch40 => 'வாடகைக் கோரிக்கையை நீக்க முடியவில்லை.';
+
+  @override
+  String get rentalBatch41 => 'வாடகைக் கோரிக்கைகளை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get rentalBatch42 => 'இதுவரை வாடகைக் கோரிக்கைகள் சேமிக்கப்படவில்லை.';
+
+  @override
+  String get rentalBatch43 => 'ஒத்திசைவு நிலுவையில் உள்ளது';
+
+  @override
+  String get rentalBatch44 => 'நிலுவையில்';
+
+  @override
+  String get rentalBatch45 => 'குழந்தை உபகரணங்களை வாடகைக்கு எடுக்கவும்';
+
+  @override
+  String get rentalBatch46 => 'உபகரணத்தைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get rentalBatch47 => 'வாடகைக் காலம் (நாட்கள்)';
+
+  @override
+  String get rentalBatch48 => 'உதாரணம்: 7';
+
+  @override
+  String get rentalBatch49 => 'சரியான நாட்களின் எண்ணிக்கையை உள்ளிடவும்';
+
+  @override
+  String get rentalBatch50 => 'விநியோக முகவரி';
+
+  @override
+  String get rentalBatch51 => 'விநியோக முகவரியை உள்ளிடவும்';
+
+  @override
+  String get rentalBatch52 => 'விநியோக முகவரி மிக நீளமாக உள்ளது';
+
+  @override
+  String get rentalBatch53 => 'வாடகைக் கோரிக்கையைச் சமர்ப்பிக்கவும்';
+
+  @override
+  String get rentalBatch54 => 'மாற்றங்களைச் சேமிக்கவும்';
+
+  @override
+  String get rentalBatch55 => 'திருத்தத்தை ரத்து செய்யவும்';
+
+  @override
+  String get rentalBatch56 => 'வாடகைக் கோரிக்கை வரலாறு';
+
+  @override
+  String get rentalBatch57 =>
+      'மாதிரி மட்டுமே. வாடகைக் கோரிக்கைகள் தரவுத்தளத்தில் சேமிக்கப்படும்; வழங்குநர்களுக்கு அனுப்பப்படாது. கற்பனைத் தகவல்களை மட்டும் பயன்படுத்தவும். கிடைக்கும் தன்மை, விலை மற்றும் பாதுகாப்பை உண்மையான வழங்குநரிடம் உறுதிப்படுத்தவும்.';
+
+  @override
+  String get rentalBatch58 => 'காலம்';
+
+  @override
+  String get rentalBatch59 => 'முகவரி';
+
+  @override
+  String get rentalBatch60 => 'நிலை';
+
+  @override
+  String get rentalBatch61 => 'தேதி';
+
+  @override
+  String get rentalBatch62 => 'நாட்கள்';
+
+  @override
+  String rentalBatch63(String equipment) {
+    return '$equipment வாடகைக்கு எடுக்கவும்';
+  }
+
+  @override
+  String rentalBatch64(String equipment) {
+    return '$equipment வாடகைக் கோரிக்கை அனுப்பப்பட்டது';
+  }
+
+  @override
+  String rentalBatch65(String amount) {
+    return 'ரூ. $amount / நாள்';
+  }
 }

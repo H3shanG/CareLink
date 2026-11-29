@@ -443,5 +443,91 @@
   "emergencyBatch43": "සජීවී",
   "emergencyBatch44": "ගිලන් රථය  •  WP ABC 1234",
   "emergencyBatch45": "අමතන්න",
-  "emergencyBatch46": "පණිවිඩය"
+  "emergencyBatch46": "පණිවිඩය",
+  "rentalBatch1": "වෛද්‍ය උපකරණ කුලියට ගැනීම",
+  "rentalBatch2": "ලබා ගත හැකි වෛද්‍ය උපකරණ",
+  "rentalBatch3": "රෝද පුටුව",
+  "rentalBatch4": "රෝහල් ඇඳ",
+  "rentalBatch5": "ඔක්සිජන් සාන්ද්‍රකය",
+  "rentalBatch6": "රුධිර පීඩන මිනුම් උපකරණය",
+  "rentalBatch7": "දෛනික ගමන් සඳහා සුවපහසු රෝද පුටුවකි.",
+  "rentalBatch8": "නිවසේ රෝගී සත්කාර සඳහා සකස් කළ හැකි ඇඳකි.",
+  "rentalBatch9": "ඔක්සිජන් ප්‍රතිකාර සඳහා උපකරණයකි.",
+  "rentalBatch10": "නිවසේදී රුධිර පීඩනය මැනීම.",
+  "rentalBatch11": "දැන් කුලියට ගන්න",
+  "rentalBatch12": "කාලය (දින)",
+  "rentalBatch13": "බෙදාහැරීමේ ලිපිනය",
+  "rentalBatch14": "දුරකථන අංකය",
+  "rentalBatch15": "බෙදාහැරීමේ ලිපිනය ඇතුළත් කරන්න",
+  "rentalBatch16": "දුරකථන අංකය ඇතුළත් කරන්න",
+  "rentalBatch17": "ඉල්ලීම යවන්න",
+  "rentalBatch18": "ඉල්ලීම යැවිය නොහැකි විය. නැවත උත්සාහ කරන්න.",
+  "rentalBatch19": "ළදරු උපකරණ කුලියට ගැනීම",
+  "rentalBatch20": "කුලී ඉල්ලීම් බැලීමට පිවිසෙන්න.",
+  "rentalBatch21": "ළදරු තල්ලු කරත්තය",
+  "rentalBatch22": "ළදරු තොටිල්ල",
+  "rentalBatch23": "ළදරු මෝටර් රථ ආසනය",
+  "rentalBatch24": "ළදරු ඇවිදීමේ උපකරණය",
+  "rentalBatch25": "ළදරු උස් පුටුව",
+  "rentalBatch26": "ළදරු රැගෙන යාමේ උපකරණය",
+  "rentalBatch27": "වලංගු කුලී කාලයක් ඇතුළත් කරන්න.",
+  "rentalBatch28": "වලංගු බෙදාහැරීමේ ලිපිනයක් ඇතුළත් කරන්න.",
+  "rentalBatch29": "කුලී ඉල්ලීම යාවත්කාලීන විය!",
+  "rentalBatch30": "කුලී ඉල්ලීම ඉතිහාසයට සුරකින ලදී!",
+  "rentalBatch31": "අවසර නැත. Firebase නීති පරීක්ෂා කරන්න.",
+  "rentalBatch32": "කුලී ඉල්ලීම සුරැකිය නොහැක.",
+  "rentalBatch33": "දෝෂයක් ඇති විය. නැවත උත්සාහ කරන්න.",
+  "rentalBatch34": "කුලී ඉල්ලීම මකන්න",
+  "rentalBatch35": "මෙම කුලී ඉල්ලීම මැකීමට අවශ්‍යද?",
+  "rentalBatch36": "අවලංගු කරන්න",
+  "rentalBatch37": "මකන්න",
+  "rentalBatch38": "කුලී ඉල්ලීම මකා දමන ලදී!",
+  "rentalBatch39": "අවසර නැත.",
+  "rentalBatch40": "කුලී ඉල්ලීම මැකිය නොහැක.",
+  "rentalBatch41": "කුලී ඉල්ලීම් ලබා ගත නොහැක.",
+  "rentalBatch42": "තවම කුලී ඉල්ලීම් සුරකා නැත.",
+  "rentalBatch43": "සමමුහුර්ත කිරීම අපේක්ෂිතයි",
+  "rentalBatch44": "අපේක්ෂිතයි",
+  "rentalBatch45": "ළදරු උපකරණ කුලියට ගන්න",
+  "rentalBatch46": "උපකරණය තෝරන්න",
+  "rentalBatch47": "කුලී කාලය (දින)",
+  "rentalBatch48": "උදාහරණය: 7",
+  "rentalBatch49": "වලංගු දින ගණනක් ඇතුළත් කරන්න",
+  "rentalBatch50": "බෙදාහැරීමේ ලිපිනය",
+  "rentalBatch51": "බෙදාහැරීමේ ලිපිනය ඇතුළත් කරන්න",
+  "rentalBatch52": "බෙදාහැරීමේ ලිපිනය දිග වැඩියි",
+  "rentalBatch53": "කුලී ඉල්ලීම ඉදිරිපත් කරන්න",
+  "rentalBatch54": "වෙනස්කම් සුරකින්න",
+  "rentalBatch55": "සංස්කරණය අවලංගු කරන්න",
+  "rentalBatch56": "කුලී ඉල්ලීම් ඉතිහාසය",
+  "rentalBatch57": "ආදර්ශනයක් පමණි. කුලී ඉල්ලීම් දත්ත ගබඩාවේ සුරකින නමුත් සැපයුම්කරුවන්ට යවන්නේ නැත. කල්පිත තොරතුරු පමණක් භාවිත කරන්න. ලබාගත හැකි බව, මිල සහ ආරක්ෂාව සැබෑ සැපයුම්කරුවෙකු සමඟ තහවුරු කරන්න.",
+  "rentalBatch58": "කාලය",
+  "rentalBatch59": "ලිපිනය",
+  "rentalBatch60": "තත්ත්වය",
+  "rentalBatch61": "දිනය",
+  "rentalBatch62": "දින",
+  "rentalBatch63": "{equipment} කුලියට ගන්න",
+  "@rentalBatch63": {
+    "placeholders": {
+      "equipment": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalBatch64": "{equipment} සඳහා කුලී ඉල්ලීම යවන ලදී",
+  "@rentalBatch64": {
+    "placeholders": {
+      "equipment": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalBatch65": "රු. {amount} / දිනකට",
+  "@rentalBatch65": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }
