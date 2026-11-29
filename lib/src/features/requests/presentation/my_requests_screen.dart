@@ -53,10 +53,8 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
     final requests = UrgentRequestStore.requests;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
       appBar: AppBar(
         title: const Text('My Requests'),
-        backgroundColor: Colors.white,
       ),
       body: requests.isEmpty
           ? const Center(

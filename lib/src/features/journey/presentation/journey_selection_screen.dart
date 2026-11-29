@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../core/routes/route_names.dart';
-import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_sizes.dart';
 
 
@@ -10,7 +9,6 @@ class JourneySelectionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(

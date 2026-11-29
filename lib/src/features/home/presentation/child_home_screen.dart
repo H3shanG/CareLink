@@ -49,7 +49,6 @@ class ChildHomeScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9FAFC),
 
       body: SafeArea(
         child: SingleChildScrollView(

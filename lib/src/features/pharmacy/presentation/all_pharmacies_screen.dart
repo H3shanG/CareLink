@@ -59,9 +59,7 @@ class _AllPharmaciesScreenState extends State<AllPharmaciesScreen> {
     final pharmacies = _filtered;
 
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
         elevation: 0,
         foregroundColor: AppColors.textPrimary,
         centerTitle: true,
