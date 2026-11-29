@@ -52,7 +52,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (!mounted) return;
       setState(() => _pushEnabled = previous);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not save the setting')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileBatch37)),
       );
     }
   }

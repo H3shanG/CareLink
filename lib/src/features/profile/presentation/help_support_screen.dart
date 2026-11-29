@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
@@ -15,7 +16,7 @@ class HelpSupportScreen extends StatelessWidget {
     );
     if (sent == true && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Message sent. Thank you!')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileBatch48)),
       );
     }
   }
@@ -23,71 +24,67 @@ class HelpSupportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Help & Support'), centerTitle: true),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.profileBatch8), centerTitle: true),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'How can we help you?',
+          Text(
+            AppLocalizations.of(context)!.profileBatch49,
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          const Text('Find answers to common questions about CareLink.'),
+          Text(AppLocalizations.of(context)!.profileBatch50),
           const SizedBox(height: 20),
 
-          const Text(
-            'Frequently Asked Questions',
+          Text(
+            AppLocalizations.of(context)!.profileBatch51,
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 10),
 
           _faq(
-            'How do I book a caregiver?',
-            'Open Caregiver / Nurse Booking, select a caregiver, '
-                'and follow the booking steps.',
+            AppLocalizations.of(context)!.profileBatch52,
+            AppLocalizations.of(context)!.profileBatch53,
           ),
           _faq(
-            'Where can I see my bookings?',
-            'Open Profile and select My Bookings to view your bookings.',
+            AppLocalizations.of(context)!.profileBatch54,
+            AppLocalizations.of(context)!.profileBatch55,
           ),
           _faq(
-            'How do I save a caregiver?',
-            'Tap the heart icon beside a caregiver. You can find '
-                'saved caregivers under Profile → Saved Providers.',
+            AppLocalizations.of(context)!.profileBatch56,
+            AppLocalizations.of(context)!.profileBatch57,
           ),
           _faq(
-            'Where can I view my health records?',
-            'Open Profile and select My Health Records.',
+            AppLocalizations.of(context)!.profileBatch58,
+            AppLocalizations.of(context)!.profileBatch59,
           ),
           _faq(
-            'How do I change my profile details?',
-            'Open Profile → My Profile, update your details, '
-                'and tap Save Changes.',
+            AppLocalizations.of(context)!.profileBatch60,
+            AppLocalizations.of(context)!.profileBatch61,
           ),
 
           const SizedBox(height: 24),
           const Divider(),
           const SizedBox(height: 12),
 
-          const Text(
-            'Contact Support',
+          Text(
+            AppLocalizations.of(context)!.profileBatch62,
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
 
           ListTile(
             leading: const Icon(Icons.email_outlined),
-            title: const Text('Send us a message'),
-            subtitle: const Text('Tell us about a problem or a question.'),
+            title: Text(AppLocalizations.of(context)!.profileBatch63),
+            subtitle: Text(AppLocalizations.of(context)!.profileBatch64),
             trailing: const Icon(Icons.arrow_forward_ios, size: 16),
             onTap: () => _openMessageSheet(context),
           ),
-          const ListTile(
+          ListTile(
             leading: Icon(Icons.info_outline),
-            title: Text('About CareLink'),
+            title: Text(AppLocalizations.of(context)!.aboutCareLink),
             subtitle: Text(
-              'CareLink helps users access care services '
-              'and manage their care-related information.',
+              AppLocalizations.of(context)!.profileBatch66,
             ),
           ),
         ],
@@ -140,7 +137,7 @@ class _MessageSheetState extends State<_MessageSheet> {
     final subject = _subjectCtrl.text.trim();
     final message = _messageCtrl.text.trim();
     if (subject.isEmpty || message.isEmpty) {
-      setState(() => _error = 'Please enter a subject and a message');
+      setState(() => _error = AppLocalizations.of(context)!.profileBatch67);
       return;
     }
 
@@ -170,7 +167,7 @@ class _MessageSheetState extends State<_MessageSheet> {
       if (!mounted) return;
       setState(() {
         _sending = false;
-        _error = 'Could not send the message. Please try again.';
+        _error = AppLocalizations.of(context)!.profileBatch68;
       });
     }
   }
@@ -186,20 +183,20 @@ class _MessageSheetState extends State<_MessageSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Send us a message',
+            Text(
+              AppLocalizations.of(context)!.profileBatch63,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 14),
             TextField(
               controller: _subjectCtrl,
-              decoration: const InputDecoration(labelText: 'Subject'),
+              decoration: InputDecoration(labelText: AppLocalizations.of(context)!.profileBatch69),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _messageCtrl,
               maxLines: 4,
-              decoration: const InputDecoration(labelText: 'Message'),
+              decoration: InputDecoration(labelText: AppLocalizations.of(context)!.profileBatch70),
             ),
             if (_error != null) ...[
               const SizedBox(height: 8),
@@ -219,7 +216,7 @@ class _MessageSheetState extends State<_MessageSheet> {
                           color: Colors.white,
                         ),
                       )
-                    : const Text('Send'),
+                    : Text(AppLocalizations.of(context)!.profileBatch71),
               ),
             ),
           ],

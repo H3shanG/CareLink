@@ -338,4 +338,229 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get homeChildServices => 'ළමා රැකවරණ සේවා';
+
+  @override
+  String get profileBatch1 => 'මගේ පැතිකඩ';
+
+  @override
+  String get profileBatch2 => 'මගේ ගිණුම';
+
+  @override
+  String get profileBatch3 => 'මගේ වෙන්කිරීම්';
+
+  @override
+  String get profileBatch4 => 'මගේ සෞඛ්‍ය වාර්තා';
+
+  @override
+  String get profileBatch5 => 'සුරැකි සේවා සපයන්නන්';
+
+  @override
+  String get profileBatch6 => 'දැනුම්දීම්';
+
+  @override
+  String get profileBatch8 => 'උදව් සහ සහාය';
+
+  @override
+  String get profileBatch9 => 'ඉවත් වන්න';
+
+  @override
+  String get profileBatch10 => 'අවලංගු කරන්න';
+
+  @override
+  String get profileBatch11 => 'CareLink වෙතින් ඉවත් වීමට අවශ්‍යද?';
+
+  @override
+  String get profileBatch12 => 'ඉවත් වීම අසාර්ථකයි. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get profileBatch13 => 'ඉවත් වෙමින්...';
+
+  @override
+  String get profileBatch14 => 'සියලු ක්ෂේත්‍ර පුරවන්න';
+
+  @override
+  String get profileBatch15 => 'පැතිකඩ සාර්ථකව යාවත්කාලීන විය!';
+
+  @override
+  String get profileBatch17 => 'විද්‍යුත් තැපැල් ලිපිනය';
+
+  @override
+  String get profileBatch19 => 'වෙනස්කම් සුරකින්න';
+
+  @override
+  String get profileBatch20 => 'සෞඛ්‍ය වාර්තා පූරණය කළ නොහැක.';
+
+  @override
+  String get profileBatch21 => 'තවම සෞඛ්‍ය වාර්තා සුරැකී නැත.';
+
+  @override
+  String get profileBatch22 =>
+      'ළදරු සෞඛ්‍ය වාර්තා අංශයෙන් වාර්තාවක් එක් කරන්න.';
+
+  @override
+  String get profileBatch23 => 'ළදරුවා';
+
+  @override
+  String get profileBatch24 => 'උපන් දිනය';
+
+  @override
+  String get profileBatch25 => 'රුධිර කාණ්ඩය';
+
+  @override
+  String get profileBatch26 => 'බර';
+
+  @override
+  String get profileBatch27 => 'උස';
+
+  @override
+  String get profileBatch28 => 'වාර්තා කළ දිනය';
+
+  @override
+  String get profileBatch29 => 'ලබා ගත නොහැක';
+
+  @override
+  String get profileBatch30 => 'සුරැකි සේවා සපයන්නන් බැලීමට පිවිසෙන්න.';
+
+  @override
+  String get profileBatch31 => 'සුරැකි සේවා සපයන්නන් පූරණය කළ නොහැක.';
+
+  @override
+  String get profileBatch32 => 'තවම සේවා සපයන්නන් සුරැකී නැත';
+
+  @override
+  String get profileBatch33 => 'ප්‍රියතම රැකවරණ සපයන්නන් මෙහි දැකීමට සුරකින්න.';
+
+  @override
+  String get profileBatch34 => 'සේවා සපයන්නා පූරණය වෙමින්...';
+
+  @override
+  String get profileBatch35 => 'සුරැකි ලැයිස්තුවෙන් ඉවත් කරන්න';
+
+  @override
+  String get profileBatch36 => 'සේවා සපයන්නා ලැයිස්තුවෙන් ඉවත් කරන ලදී.';
+
+  @override
+  String get profileBatch37 => 'සැකසුම සුරැකිය නොහැක';
+
+  @override
+  String get profileBatch38 => 'අද';
+
+  @override
+  String get profileBatch39 => 'ඊයේ';
+
+  @override
+  String get profileBatch40 => 'දැනුම්දීම යාවත්කාලීන කළ නොහැක.';
+
+  @override
+  String get profileBatch41 => 'සියලු දැනුම්දීම් කියවූ ලෙස සලකුණු කරන ලදී.';
+
+  @override
+  String get profileBatch42 => 'දැනුම්දීම් යාවත්කාලීන කළ නොහැක.';
+
+  @override
+  String get profileBatch43 => 'සියල්ල කියවූ ලෙස සලකුණු කරන්න';
+
+  @override
+  String get profileBatch44 => 'දැනුම්දීම් පූරණය කළ නොහැක.';
+
+  @override
+  String get profileBatch45 => 'තවම දැනුම්දීම් නැත';
+
+  @override
+  String get profileBatch46 => 'ඔබේ දැනුම්දීම් මෙහි පෙන්වනු ඇත.';
+
+  @override
+  String get profileBatch47 => 'දැනුම්දීම';
+
+  @override
+  String get profileBatch48 => 'පණිවිඩය යවන ලදී. ස්තූතියි!';
+
+  @override
+  String get profileBatch49 => 'අපට ඔබට උදව් කළ හැක්කේ කෙසේද?';
+
+  @override
+  String get profileBatch50 =>
+      'CareLink පිළිබඳ පොදු ප්‍රශ්නවලට පිළිතුරු සොයන්න.';
+
+  @override
+  String get profileBatch51 => 'නිතර අසන ප්‍රශ්න';
+
+  @override
+  String get profileBatch52 => 'රැකවරණ සපයන්නෙකු වෙන්කර ගන්නේ කෙසේද?';
+
+  @override
+  String get profileBatch53 =>
+      'රැකවරණ / හෙද වෙන්කිරීම් විවෘත කර සපයන්නෙකු තෝරා පියවර අනුගමනය කරන්න.';
+
+  @override
+  String get profileBatch54 => 'මගේ වෙන්කිරීම් බැලිය හැක්කේ කොහේද?';
+
+  @override
+  String get profileBatch55 => 'පැතිකඩ විවෘත කර මගේ වෙන්කිරීම් තෝරන්න.';
+
+  @override
+  String get profileBatch56 => 'රැකවරණ සපයන්නෙකු සුරකින්නේ කෙසේද?';
+
+  @override
+  String get profileBatch57 =>
+      'සපයන්නා අසල හෘද සලකුණ ඔබන්න. පැතිකඩ → සුරැකි සේවා සපයන්නන් යටතේ ඔවුන් දැකිය හැක.';
+
+  @override
+  String get profileBatch58 => 'මගේ සෞඛ්‍ය වාර්තා බැලිය හැක්කේ කොහේද?';
+
+  @override
+  String get profileBatch59 => 'පැතිකඩ විවෘත කර මගේ සෞඛ්‍ය වාර්තා තෝරන්න.';
+
+  @override
+  String get profileBatch60 => 'මගේ පැතිකඩ විස්තර වෙනස් කරන්නේ කෙසේද?';
+
+  @override
+  String get profileBatch61 =>
+      'පැතිකඩ → මගේ පැතිකඩ විවෘත කර විස්තර යාවත්කාලීන කර වෙනස්කම් සුරකින්න.';
+
+  @override
+  String get profileBatch62 => 'සහාය අමතන්න';
+
+  @override
+  String get profileBatch63 => 'අපට පණිවිඩයක් යවන්න';
+
+  @override
+  String get profileBatch64 => 'ගැටලුවක් හෝ ප්‍රශ්නයක් ගැන අපට කියන්න.';
+
+  @override
+  String get profileBatch66 =>
+      'CareLink රැකවරණ සේවා ලබා ගැනීමට සහ අදාළ තොරතුරු කළමනාකරණයට උපකාරී වේ.';
+
+  @override
+  String get profileBatch67 => 'විෂයයක් සහ පණිවිඩයක් ඇතුළත් කරන්න';
+
+  @override
+  String get profileBatch68 => 'පණිවිඩය යැවිය නොහැක. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get profileBatch69 => 'විෂය';
+
+  @override
+  String get profileBatch70 => 'පණිවිඩය';
+
+  @override
+  String get profileBatch71 => 'යවන්න';
+
+  @override
+  String get profileBatch72 => 'පැතිකඩ පූරණය කළ නොහැක';
+
+  @override
+  String get profileBatch73 => 'පැතිකඩ යාවත්කාලීන කළ නොහැක';
+
+  @override
+  String get profileBatch74 => 'ශ්‍රේණිගත කිරීම';
+
+  @override
+  String get profileBatch75 => 'පැයකට';
+
+  @override
+  String get profileBatch76 => 'වෙන්කිරීමේ ඉල්ලීම යවන ලදී';
+
+  @override
+  String get profileBatch77 => 'වෙන්කිරීම අවලංගු කරන ලදී';
 }

@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -56,10 +57,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final today = DateTime(now.year, now.month, now.day);
     final notificationDay = DateTime(date.year, date.month, date.day);
 
-    if (notificationDay == today) return 'Today';
+    if (notificationDay == today) return AppLocalizations.of(context)!.profileBatch38;
 
     if (notificationDay == today.subtract(const Duration(days: 1))) {
-      return 'Yesterday';
+      return AppLocalizations.of(context)!.profileBatch39;
     }
 
     return '${date.day}/${date.month}/${date.year}';
@@ -72,7 +73,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Unable to update notification.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileBatch40)),
       );
     }
   }
@@ -84,13 +85,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('All notifications marked as read.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileBatch41)),
       );
     } catch (_) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Unable to update notifications.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileBatch42)),
       );
     }
   }
@@ -99,12 +100,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notifications'),
+        title: Text(AppLocalizations.of(context)!.profileBatch6),
         centerTitle: true,
         actions: [
           IconButton(
             icon: const Icon(Icons.done_all),
-            tooltip: 'Mark all as read',
+            tooltip: AppLocalizations.of(context)!.profileBatch43,
             onPressed: _markAllAsRead,
           ),
         ],
@@ -113,7 +114,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         stream: _notifications,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return const Center(child: Text('Unable to load notifications.'));
+            return Center(child: Text(AppLocalizations.of(context)!.profileBatch44));
           }
 
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -133,18 +134,18 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           });
 
           if (docs.isEmpty) {
-            return const Center(
+            return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.notifications_none, size: 80, color: Colors.grey),
                   SizedBox(height: 16),
                   Text(
-                    'No notifications yet',
+                    AppLocalizations.of(context)!.profileBatch45,
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 8),
-                  Text('Your notifications will appear here.'),
+                  Text(AppLocalizations.of(context)!.profileBatch46),
                 ],
               ),
             );
@@ -158,7 +159,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               final doc = docs[index];
               final data = doc.data();
 
-              final title = data['title']?.toString() ?? 'Notification';
+              final rawTitle = data['title']?.toString();
+              final title = switch (rawTitle) {
+                'Booking Request Submitted' => AppLocalizations.of(context)!.profileBatch76,
+                'Booking Cancelled' => AppLocalizations.of(context)!.profileBatch77,
+                _ => rawTitle ?? AppLocalizations.of(context)!.profileBatch47,
+              };
               final message = data['message']?.toString() ?? '';
               final type = data['type']?.toString() ?? 'general';
               final isRead = data['isRead'] == true;

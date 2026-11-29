@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -12,9 +13,9 @@ class SavedProvidersScreen extends StatelessWidget {
     final user = FirebaseAuth.instance.currentUser;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Saved Providers'), centerTitle: true),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.profileBatch5), centerTitle: true),
       body: user == null
-          ? const Center(child: Text('Please log in to view saved providers.'))
+          ? Center(child: Text(AppLocalizations.of(context)!.profileBatch30))
           : StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
               stream: FirebaseFirestore.instance
                   .collection('saved_providers')
@@ -26,15 +27,15 @@ class SavedProvidersScreen extends StatelessWidget {
                 }
 
                 if (snapshot.hasError) {
-                  return const Center(
-                    child: Text('Could not load saved providers.'),
+                  return Center(
+                    child: Text(AppLocalizations.of(context)!.profileBatch31),
                   );
                 }
 
                 final savedDocs = snapshot.data?.docs ?? [];
 
                 if (savedDocs.isEmpty) {
-                  return const Center(
+                  return Center(
                     child: Padding(
                       padding: EdgeInsets.all(24),
                       child: Column(
@@ -47,7 +48,7 @@ class SavedProvidersScreen extends StatelessWidget {
                           ),
                           SizedBox(height: 12),
                           Text(
-                            'No saved providers yet',
+                            AppLocalizations.of(context)!.profileBatch32,
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
@@ -55,7 +56,7 @@ class SavedProvidersScreen extends StatelessWidget {
                           ),
                           SizedBox(height: 8),
                           Text(
-                            'Save your favourite caregivers to see them here.',
+                            AppLocalizations.of(context)!.profileBatch33,
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -82,10 +83,10 @@ class SavedProvidersScreen extends StatelessWidget {
                       builder: (context, caregiverSnapshot) {
                         if (caregiverSnapshot.connectionState ==
                             ConnectionState.waiting) {
-                          return const Card(
+                          return Card(
                             child: ListTile(
                               leading: CircularProgressIndicator(),
-                              title: Text('Loading provider...'),
+                              title: Text(AppLocalizations.of(context)!.profileBatch34),
                             ),
                           );
                         }
@@ -114,8 +115,8 @@ class SavedProvidersScreen extends StatelessWidget {
                             ),
                             subtitle: Text(
                               '${caregiver.role}\n'
-                              'Rating: ${caregiver.rating}  •  '
-                              'Rs. ${caregiver.pricePerHour}/hour',
+                              '${AppLocalizations.of(context)!.profileBatch74}: ${caregiver.rating}  •  '
+                              'Rs. ${caregiver.pricePerHour} (${AppLocalizations.of(context)!.profileBatch75})',
                             ),
                             isThreeLine: true,
                             trailing: IconButton(
@@ -123,7 +124,7 @@ class SavedProvidersScreen extends StatelessWidget {
                                 Icons.favorite,
                                 color: Colors.red,
                               ),
-                              tooltip: 'Remove from saved providers',
+                              tooltip: AppLocalizations.of(context)!.profileBatch35,
                               onPressed: () async {
                                 await FirebaseFirestore.instance
                                     .collection('saved_providers')
@@ -132,9 +133,9 @@ class SavedProvidersScreen extends StatelessWidget {
 
                                 if (context.mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
+                                    SnackBar(
                                       content: Text(
-                                        'Provider removed from saved list.',
+                                        AppLocalizations.of(context)!.profileBatch36,
                                       ),
                                     ),
                                   );

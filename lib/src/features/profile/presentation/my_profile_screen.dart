@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -62,7 +63,7 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
       });
 
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Could not load profile: $e')));
+          .showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.profileBatch72)));
     }
   }
 
@@ -70,7 +71,7 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
     if (_nameController.text.trim().isEmpty ||
         _phoneController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please complete all fields')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileBatch14)),
       );
       return;
     }
@@ -94,14 +95,14 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Profile updated successfully!')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileBatch15)),
       );
     } catch (e) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Could not update profile: $e')));
+      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.profileBatch73)));
     } finally {
       if (mounted) {
         setState(() {
@@ -114,7 +115,7 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My Profile'), centerTitle: true),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.profileBatch1), centerTitle: true),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -128,8 +129,8 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
 
                 TextField(
                   controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Full Name',
+                  decoration: InputDecoration(
+                    labelText: AppLocalizations.of(context)!.fullName,
                     prefixIcon: Icon(Icons.person_outline),
                     border: OutlineInputBorder(),
                   ),
@@ -139,8 +140,8 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                 TextField(
                   controller: TextEditingController(text: _email),
                   readOnly: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Email Address',
+                  decoration: InputDecoration(
+                    labelText: AppLocalizations.of(context)!.profileBatch17,
                     prefixIcon: Icon(Icons.email_outlined),
                     border: OutlineInputBorder(),
                   ),
@@ -150,8 +151,8 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                 TextField(
                   controller: _phoneController,
                   keyboardType: TextInputType.phone,
-                  decoration: const InputDecoration(
-                    labelText: 'Phone Number',
+                  decoration: InputDecoration(
+                    labelText: AppLocalizations.of(context)!.phoneNumber,
                     prefixIcon: Icon(Icons.phone_outlined),
                     border: OutlineInputBorder(),
                   ),
@@ -164,7 +165,7 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                     onPressed: _isSaving ? null : _saveProfile,
                     child: _isSaving
                         ? const CircularProgressIndicator()
-                        : const Text('Save Changes'),
+                        : Text(AppLocalizations.of(context)!.profileBatch19),
                   ),
                 ),
               ],

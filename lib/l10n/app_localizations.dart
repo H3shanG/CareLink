@@ -735,6 +735,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Child Care Services'**
   String get homeChildServices;
+
+  /// No description provided for @profileBatch1.
+  ///
+  /// In en, this message translates to:
+  /// **'My Profile'**
+  String get profileBatch1;
+
+  /// No description provided for @profileBatch2.
+  ///
+  /// In en, this message translates to:
+  /// **'My Account'**
+  String get profileBatch2;
+
+  /// No description provided for @profileBatch3.
+  ///
+  /// In en, this message translates to:
+  /// **'My Bookings'**
+  String get profileBatch3;
+
+  /// No description provided for @profileBatch4.
+  ///
+  /// In en, this message translates to:
+  /// **'My Health Records'**
+  String get profileBatch4;
+
+  /// No description provided for @profileBatch5.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Providers'**
+  String get profileBatch5;
+
+  /// No description provided for @profileBatch6.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get profileBatch6;
+
+  /// No description provided for @profileBatch8.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & Support'**
+  String get profileBatch8;
+
+  /// No description provided for @profileBatch9.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get profileBatch9;
+
+  /// No description provided for @profileBatch10.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get profileBatch10;
+
+  /// No description provided for @profileBatch11.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout from CareLink?'**
+  String get profileBatch11;
+
+  /// No description provided for @profileBatch12.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout failed. Please try again.'**
+  String get profileBatch12;
+
+  /// No description provided for @profileBatch13.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging out...'**
+  String get profileBatch13;
+
+  /// No description provided for @profileBatch14.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete all fields'**
+  String get profileBatch14;
+
+  /// No description provided for @profileBatch15.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated successfully!'**
+  String get profileBatch15;
+
+  /// No description provided for @profileBatch17.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get profileBatch17;
+
+  /// No description provided for @profileBatch19.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get profileBatch19;
+
+  /// No description provided for @profileBatch20.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load health records.'**
+  String get profileBatch20;
+
+  /// No description provided for @profileBatch21.
+  ///
+  /// In en, this message translates to:
+  /// **'No health records saved yet.'**
+  String get profileBatch21;
+
+  /// No description provided for @profileBatch22.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a baby health record from the Baby Health Record section.'**
+  String get profileBatch22;
+
+  /// No description provided for @profileBatch23.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby'**
+  String get profileBatch23;
+
+  /// No description provided for @profileBatch24.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of Birth'**
+  String get profileBatch24;
+
+  /// No description provided for @profileBatch25.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Group'**
+  String get profileBatch25;
+
+  /// No description provided for @profileBatch26.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get profileBatch26;
+
+  /// No description provided for @profileBatch27.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get profileBatch27;
+
+  /// No description provided for @profileBatch28.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded At'**
+  String get profileBatch28;
+
+  /// No description provided for @profileBatch29.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get profileBatch29;
+
+  /// No description provided for @profileBatch30.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to view saved providers.'**
+  String get profileBatch30;
+
+  /// No description provided for @profileBatch31.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load saved providers.'**
+  String get profileBatch31;
+
+  /// No description provided for @profileBatch32.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved providers yet'**
+  String get profileBatch32;
+
+  /// No description provided for @profileBatch33.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your favourite caregivers to see them here.'**
+  String get profileBatch33;
+
+  /// No description provided for @profileBatch34.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading provider...'**
+  String get profileBatch34;
+
+  /// No description provided for @profileBatch35.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved providers'**
+  String get profileBatch35;
+
+  /// No description provided for @profileBatch36.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider removed from saved list.'**
+  String get profileBatch36;
+
+  /// No description provided for @profileBatch37.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the setting'**
+  String get profileBatch37;
+
+  /// No description provided for @profileBatch38.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get profileBatch38;
+
+  /// No description provided for @profileBatch39.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get profileBatch39;
+
+  /// No description provided for @profileBatch40.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to update notification.'**
+  String get profileBatch40;
+
+  /// No description provided for @profileBatch41.
+  ///
+  /// In en, this message translates to:
+  /// **'All notifications marked as read.'**
+  String get profileBatch41;
+
+  /// No description provided for @profileBatch42.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to update notifications.'**
+  String get profileBatch42;
+
+  /// No description provided for @profileBatch43.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get profileBatch43;
+
+  /// No description provided for @profileBatch44.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load notifications.'**
+  String get profileBatch44;
+
+  /// No description provided for @profileBatch45.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get profileBatch45;
+
+  /// No description provided for @profileBatch46.
+  ///
+  /// In en, this message translates to:
+  /// **'Your notifications will appear here.'**
+  String get profileBatch46;
+
+  /// No description provided for @profileBatch47.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification'**
+  String get profileBatch47;
+
+  /// No description provided for @profileBatch48.
+  ///
+  /// In en, this message translates to:
+  /// **'Message sent. Thank you!'**
+  String get profileBatch48;
+
+  /// No description provided for @profileBatch49.
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help you?'**
+  String get profileBatch49;
+
+  /// No description provided for @profileBatch50.
+  ///
+  /// In en, this message translates to:
+  /// **'Find answers to common questions about CareLink.'**
+  String get profileBatch50;
+
+  /// No description provided for @profileBatch51.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently Asked Questions'**
+  String get profileBatch51;
+
+  /// No description provided for @profileBatch52.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I book a caregiver?'**
+  String get profileBatch52;
+
+  /// No description provided for @profileBatch53.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Caregiver / Nurse Booking, select a caregiver, and follow the booking steps.'**
+  String get profileBatch53;
+
+  /// No description provided for @profileBatch54.
+  ///
+  /// In en, this message translates to:
+  /// **'Where can I see my bookings?'**
+  String get profileBatch54;
+
+  /// No description provided for @profileBatch55.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Profile and select My Bookings to view your bookings.'**
+  String get profileBatch55;
+
+  /// No description provided for @profileBatch56.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I save a caregiver?'**
+  String get profileBatch56;
+
+  /// No description provided for @profileBatch57.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart icon beside a caregiver. You can find saved caregivers under Profile → Saved Providers.'**
+  String get profileBatch57;
+
+  /// No description provided for @profileBatch58.
+  ///
+  /// In en, this message translates to:
+  /// **'Where can I view my health records?'**
+  String get profileBatch58;
+
+  /// No description provided for @profileBatch59.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Profile and select My Health Records.'**
+  String get profileBatch59;
+
+  /// No description provided for @profileBatch60.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I change my profile details?'**
+  String get profileBatch60;
+
+  /// No description provided for @profileBatch61.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Profile → My Profile, update your details, and tap Save Changes.'**
+  String get profileBatch61;
+
+  /// No description provided for @profileBatch62.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Support'**
+  String get profileBatch62;
+
+  /// No description provided for @profileBatch63.
+  ///
+  /// In en, this message translates to:
+  /// **'Send us a message'**
+  String get profileBatch63;
+
+  /// No description provided for @profileBatch64.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about a problem or a question.'**
+  String get profileBatch64;
+
+  /// No description provided for @profileBatch66.
+  ///
+  /// In en, this message translates to:
+  /// **'CareLink helps users access care services and manage their care-related information.'**
+  String get profileBatch66;
+
+  /// No description provided for @profileBatch67.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a subject and a message'**
+  String get profileBatch67;
+
+  /// No description provided for @profileBatch68.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the message. Please try again.'**
+  String get profileBatch68;
+
+  /// No description provided for @profileBatch69.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get profileBatch69;
+
+  /// No description provided for @profileBatch70.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get profileBatch70;
+
+  /// No description provided for @profileBatch71.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get profileBatch71;
+
+  /// No description provided for @profileBatch72.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load profile'**
+  String get profileBatch72;
+
+  /// No description provided for @profileBatch73.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update profile'**
+  String get profileBatch73;
+
+  /// No description provided for @profileBatch74.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get profileBatch74;
+
+  /// No description provided for @profileBatch75.
+  ///
+  /// In en, this message translates to:
+  /// **'per hour'**
+  String get profileBatch75;
+
+  /// No description provided for @profileBatch76.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking Request Submitted'**
+  String get profileBatch76;
+
+  /// No description provided for @profileBatch77.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking Cancelled'**
+  String get profileBatch77;
 }
 
 class _AppLocalizationsDelegate

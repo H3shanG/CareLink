@@ -340,4 +340,231 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeChildServices => 'Child Care Services';
+
+  @override
+  String get profileBatch1 => 'My Profile';
+
+  @override
+  String get profileBatch2 => 'My Account';
+
+  @override
+  String get profileBatch3 => 'My Bookings';
+
+  @override
+  String get profileBatch4 => 'My Health Records';
+
+  @override
+  String get profileBatch5 => 'Saved Providers';
+
+  @override
+  String get profileBatch6 => 'Notifications';
+
+  @override
+  String get profileBatch8 => 'Help & Support';
+
+  @override
+  String get profileBatch9 => 'Logout';
+
+  @override
+  String get profileBatch10 => 'Cancel';
+
+  @override
+  String get profileBatch11 => 'Are you sure you want to logout from CareLink?';
+
+  @override
+  String get profileBatch12 => 'Logout failed. Please try again.';
+
+  @override
+  String get profileBatch13 => 'Logging out...';
+
+  @override
+  String get profileBatch14 => 'Please complete all fields';
+
+  @override
+  String get profileBatch15 => 'Profile updated successfully!';
+
+  @override
+  String get profileBatch17 => 'Email Address';
+
+  @override
+  String get profileBatch19 => 'Save Changes';
+
+  @override
+  String get profileBatch20 => 'Unable to load health records.';
+
+  @override
+  String get profileBatch21 => 'No health records saved yet.';
+
+  @override
+  String get profileBatch22 =>
+      'Add a baby health record from the Baby Health Record section.';
+
+  @override
+  String get profileBatch23 => 'Baby';
+
+  @override
+  String get profileBatch24 => 'Date of Birth';
+
+  @override
+  String get profileBatch25 => 'Blood Group';
+
+  @override
+  String get profileBatch26 => 'Weight';
+
+  @override
+  String get profileBatch27 => 'Height';
+
+  @override
+  String get profileBatch28 => 'Recorded At';
+
+  @override
+  String get profileBatch29 => 'Not available';
+
+  @override
+  String get profileBatch30 => 'Please log in to view saved providers.';
+
+  @override
+  String get profileBatch31 => 'Could not load saved providers.';
+
+  @override
+  String get profileBatch32 => 'No saved providers yet';
+
+  @override
+  String get profileBatch33 =>
+      'Save your favourite caregivers to see them here.';
+
+  @override
+  String get profileBatch34 => 'Loading provider...';
+
+  @override
+  String get profileBatch35 => 'Remove from saved providers';
+
+  @override
+  String get profileBatch36 => 'Provider removed from saved list.';
+
+  @override
+  String get profileBatch37 => 'Could not save the setting';
+
+  @override
+  String get profileBatch38 => 'Today';
+
+  @override
+  String get profileBatch39 => 'Yesterday';
+
+  @override
+  String get profileBatch40 => 'Unable to update notification.';
+
+  @override
+  String get profileBatch41 => 'All notifications marked as read.';
+
+  @override
+  String get profileBatch42 => 'Unable to update notifications.';
+
+  @override
+  String get profileBatch43 => 'Mark all as read';
+
+  @override
+  String get profileBatch44 => 'Unable to load notifications.';
+
+  @override
+  String get profileBatch45 => 'No notifications yet';
+
+  @override
+  String get profileBatch46 => 'Your notifications will appear here.';
+
+  @override
+  String get profileBatch47 => 'Notification';
+
+  @override
+  String get profileBatch48 => 'Message sent. Thank you!';
+
+  @override
+  String get profileBatch49 => 'How can we help you?';
+
+  @override
+  String get profileBatch50 =>
+      'Find answers to common questions about CareLink.';
+
+  @override
+  String get profileBatch51 => 'Frequently Asked Questions';
+
+  @override
+  String get profileBatch52 => 'How do I book a caregiver?';
+
+  @override
+  String get profileBatch53 =>
+      'Open Caregiver / Nurse Booking, select a caregiver, and follow the booking steps.';
+
+  @override
+  String get profileBatch54 => 'Where can I see my bookings?';
+
+  @override
+  String get profileBatch55 =>
+      'Open Profile and select My Bookings to view your bookings.';
+
+  @override
+  String get profileBatch56 => 'How do I save a caregiver?';
+
+  @override
+  String get profileBatch57 =>
+      'Tap the heart icon beside a caregiver. You can find saved caregivers under Profile → Saved Providers.';
+
+  @override
+  String get profileBatch58 => 'Where can I view my health records?';
+
+  @override
+  String get profileBatch59 => 'Open Profile and select My Health Records.';
+
+  @override
+  String get profileBatch60 => 'How do I change my profile details?';
+
+  @override
+  String get profileBatch61 =>
+      'Open Profile → My Profile, update your details, and tap Save Changes.';
+
+  @override
+  String get profileBatch62 => 'Contact Support';
+
+  @override
+  String get profileBatch63 => 'Send us a message';
+
+  @override
+  String get profileBatch64 => 'Tell us about a problem or a question.';
+
+  @override
+  String get profileBatch66 =>
+      'CareLink helps users access care services and manage their care-related information.';
+
+  @override
+  String get profileBatch67 => 'Please enter a subject and a message';
+
+  @override
+  String get profileBatch68 => 'Could not send the message. Please try again.';
+
+  @override
+  String get profileBatch69 => 'Subject';
+
+  @override
+  String get profileBatch70 => 'Message';
+
+  @override
+  String get profileBatch71 => 'Send';
+
+  @override
+  String get profileBatch72 => 'Could not load profile';
+
+  @override
+  String get profileBatch73 => 'Could not update profile';
+
+  @override
+  String get profileBatch74 => 'Rating';
+
+  @override
+  String get profileBatch75 => 'per hour';
+
+  @override
+  String get profileBatch76 => 'Booking Request Submitted';
+
+  @override
+  String get profileBatch77 => 'Booking Cancelled';
 }

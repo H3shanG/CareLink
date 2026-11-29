@@ -345,4 +345,236 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get homeChildServices => 'குழந்தை பராமரிப்பு சேவைகள்';
+
+  @override
+  String get profileBatch1 => 'எனது சுயவிவரம்';
+
+  @override
+  String get profileBatch2 => 'எனது கணக்கு';
+
+  @override
+  String get profileBatch3 => 'எனது முன்பதிவுகள்';
+
+  @override
+  String get profileBatch4 => 'எனது சுகாதாரப் பதிவுகள்';
+
+  @override
+  String get profileBatch5 => 'சேமித்த சேவை வழங்குநர்கள்';
+
+  @override
+  String get profileBatch6 => 'அறிவிப்புகள்';
+
+  @override
+  String get profileBatch8 => 'உதவி மற்றும் ஆதரவு';
+
+  @override
+  String get profileBatch9 => 'வெளியேறு';
+
+  @override
+  String get profileBatch10 => 'ரத்து செய்';
+
+  @override
+  String get profileBatch11 => 'CareLink இலிருந்து வெளியேற விரும்புகிறீர்களா?';
+
+  @override
+  String get profileBatch12 => 'வெளியேற முடியவில்லை. மீண்டும் முயலவும்.';
+
+  @override
+  String get profileBatch13 => 'வெளியேறுகிறது...';
+
+  @override
+  String get profileBatch14 => 'அனைத்து புலங்களையும் நிரப்பவும்';
+
+  @override
+  String get profileBatch15 => 'சுயவிவரம் புதுப்பிக்கப்பட்டது!';
+
+  @override
+  String get profileBatch17 => 'மின்னஞ்சல் முகவரி';
+
+  @override
+  String get profileBatch19 => 'மாற்றங்களைச் சேமி';
+
+  @override
+  String get profileBatch20 => 'சுகாதாரப் பதிவுகளை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get profileBatch21 => 'சுகாதாரப் பதிவுகள் இன்னும் சேமிக்கப்படவில்லை.';
+
+  @override
+  String get profileBatch22 =>
+      'குழந்தை சுகாதாரப் பதிவுப் பகுதியில் ஒரு பதிவைச் சேர்க்கவும்.';
+
+  @override
+  String get profileBatch23 => 'குழந்தை';
+
+  @override
+  String get profileBatch24 => 'பிறந்த தேதி';
+
+  @override
+  String get profileBatch25 => 'இரத்த வகை';
+
+  @override
+  String get profileBatch26 => 'எடை';
+
+  @override
+  String get profileBatch27 => 'உயரம்';
+
+  @override
+  String get profileBatch28 => 'பதிவு செய்த தேதி';
+
+  @override
+  String get profileBatch29 => 'கிடைக்கவில்லை';
+
+  @override
+  String get profileBatch30 => 'சேமித்த வழங்குநர்களைக் காண உள்நுழையவும்.';
+
+  @override
+  String get profileBatch31 => 'சேமித்த வழங்குநர்களை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get profileBatch32 => 'சேமித்த வழங்குநர்கள் இன்னும் இல்லை';
+
+  @override
+  String get profileBatch33 =>
+      'விருப்பமான பராமரிப்பாளர்களை இங்கே காண சேமிக்கவும்.';
+
+  @override
+  String get profileBatch34 => 'வழங்குநர் ஏற்றப்படுகிறார்...';
+
+  @override
+  String get profileBatch35 => 'சேமித்த பட்டியலிலிருந்து நீக்கு';
+
+  @override
+  String get profileBatch36 =>
+      'வழங்குநர் சேமித்த பட்டியலிலிருந்து நீக்கப்பட்டார்.';
+
+  @override
+  String get profileBatch37 => 'அமைப்பைச் சேமிக்க முடியவில்லை';
+
+  @override
+  String get profileBatch38 => 'இன்று';
+
+  @override
+  String get profileBatch39 => 'நேற்று';
+
+  @override
+  String get profileBatch40 => 'அறிவிப்பைப் புதுப்பிக்க முடியவில்லை.';
+
+  @override
+  String get profileBatch41 =>
+      'அனைத்து அறிவிப்புகளும் படித்ததாகக் குறிக்கப்பட்டன.';
+
+  @override
+  String get profileBatch42 => 'அறிவிப்புகளைப் புதுப்பிக்க முடியவில்லை.';
+
+  @override
+  String get profileBatch43 => 'அனைத்தையும் படித்ததாகக் குறி';
+
+  @override
+  String get profileBatch44 => 'அறிவிப்புகளை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get profileBatch45 => 'இன்னும் அறிவிப்புகள் இல்லை';
+
+  @override
+  String get profileBatch46 => 'உங்கள் அறிவிப்புகள் இங்கே தோன்றும்.';
+
+  @override
+  String get profileBatch47 => 'அறிவிப்பு';
+
+  @override
+  String get profileBatch48 => 'செய்தி அனுப்பப்பட்டது. நன்றி!';
+
+  @override
+  String get profileBatch49 => 'நாங்கள் உங்களுக்கு எப்படி உதவலாம்?';
+
+  @override
+  String get profileBatch50 =>
+      'CareLink பற்றிய பொதுவான கேள்விகளுக்குப் பதில்களைக் காணுங்கள்.';
+
+  @override
+  String get profileBatch51 => 'அடிக்கடி கேட்கப்படும் கேள்விகள்';
+
+  @override
+  String get profileBatch52 => 'பராமரிப்பாளரை எப்படி முன்பதிவு செய்வது?';
+
+  @override
+  String get profileBatch53 =>
+      'பராமரிப்பாளர் / செவிலியர் முன்பதிவைத் திறந்து ஒருவரைத் தேர்ந்தெடுத்து படிகளைப் பின்பற்றவும்.';
+
+  @override
+  String get profileBatch54 => 'எனது முன்பதிவுகளை எங்கே காணலாம்?';
+
+  @override
+  String get profileBatch55 =>
+      'சுயவிவரத்தைத் திறந்து எனது முன்பதிவுகளைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get profileBatch56 => 'பராமரிப்பாளரை எப்படி சேமிப்பது?';
+
+  @override
+  String get profileBatch57 =>
+      'பராமரிப்பாளருக்கு அருகிலுள்ள இதயச் சின்னத்தைத் தட்டவும். சுயவிவரம் → சேமித்த வழங்குநர்கள் பகுதியில் காணலாம்.';
+
+  @override
+  String get profileBatch58 => 'எனது சுகாதாரப் பதிவுகளை எங்கே காணலாம்?';
+
+  @override
+  String get profileBatch59 =>
+      'சுயவிவரத்தைத் திறந்து எனது சுகாதாரப் பதிவுகளைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get profileBatch60 => 'எனது சுயவிவர விவரங்களை எப்படி மாற்றுவது?';
+
+  @override
+  String get profileBatch61 =>
+      'சுயவிவரம் → எனது சுயவிவரத்தைத் திறந்து விவரங்களைப் புதுப்பித்து மாற்றங்களைச் சேமிக்கவும்.';
+
+  @override
+  String get profileBatch62 => 'ஆதரவைத் தொடர்புகொள்';
+
+  @override
+  String get profileBatch63 => 'எங்களுக்கு செய்தி அனுப்புங்கள்';
+
+  @override
+  String get profileBatch64 =>
+      'ஒரு பிரச்சினை அல்லது கேள்வியை எங்களிடம் தெரிவிக்கவும்.';
+
+  @override
+  String get profileBatch66 =>
+      'CareLink பராமரிப்பு சேவைகளைப் பெறவும் தொடர்புடைய தகவல்களை நிர்வகிக்கவும் உதவுகிறது.';
+
+  @override
+  String get profileBatch67 => 'தலைப்பையும் செய்தியையும் உள்ளிடவும்';
+
+  @override
+  String get profileBatch68 =>
+      'செய்தியை அனுப்ப முடியவில்லை. மீண்டும் முயலவும்.';
+
+  @override
+  String get profileBatch69 => 'தலைப்பு';
+
+  @override
+  String get profileBatch70 => 'செய்தி';
+
+  @override
+  String get profileBatch71 => 'அனுப்பு';
+
+  @override
+  String get profileBatch72 => 'சுயவிவரத்தை ஏற்ற முடியவில்லை';
+
+  @override
+  String get profileBatch73 => 'சுயவிவரத்தைப் புதுப்பிக்க முடியவில்லை';
+
+  @override
+  String get profileBatch74 => 'மதிப்பீடு';
+
+  @override
+  String get profileBatch75 => 'மணிக்கு';
+
+  @override
+  String get profileBatch76 => 'முன்பதிவு கோரிக்கை அனுப்பப்பட்டது';
+
+  @override
+  String get profileBatch77 => 'முன்பதிவு ரத்து செய்யப்பட்டது';
 }
