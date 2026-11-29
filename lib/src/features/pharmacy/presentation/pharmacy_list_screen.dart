@@ -7,7 +7,10 @@ import '../../blood_donation/data/donor_location.dart';
 import '../data/pharmacy_repository.dart';
 import 'all_pharmacies_screen.dart';
 import 'medicine_search_screen.dart';
-import 'pharmacy_card.dart';
+
+import '../../../core/utils/launcher_helper.dart';
+
+const Color _kGreen = Color(0xFF2E9E6B);
 
 /// Medicine & Pharmacy (Member 5): search, filters and nearby pharmacies.
 class PharmacyListScreen extends StatefulWidget {

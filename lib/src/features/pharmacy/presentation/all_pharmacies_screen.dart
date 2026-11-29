@@ -29,7 +29,7 @@ class _AllPharmaciesScreenState extends State<AllPharmaciesScreen> {
     Iterable<Pharmacy> list = samplePharmacies;
     switch (_filter) {
       case 'Nearby':
-        list = list.where((p) => p.distanceKm <= 3);
+        list = list.where((p) => p.distanceKm != null && p.distanceKm! <= 3);
         break;
       case '24/7':
         list = list.where((p) => p.open24h);
