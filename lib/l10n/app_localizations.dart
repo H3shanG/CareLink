@@ -165,6 +165,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version 1.0.0'**
   String get appVersion;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthier People\nStronger Families'**
+  String get splashTagline;
+
+  /// No description provided for @splashDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A unified platform for adult patient care & baby/childcare services.'**
+  String get splashDescription;
+
+  /// No description provided for @onboardingCareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All the care you need\nin one place'**
+  String get onboardingCareTitle;
+
+  /// No description provided for @onboardingCareDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Find trusted people, services and resources for you and your family.'**
+  String get onboardingCareDescription;
+
+  /// No description provided for @onboardingProvidersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted care providers'**
+  String get onboardingProvidersTitle;
+
+  /// No description provided for @onboardingProvidersDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with caregivers, nurses, pharmacies and health services near you.'**
+  String get onboardingProvidersDescription;
+
+  /// No description provided for @onboardingFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Care for the whole family'**
+  String get onboardingFamilyTitle;
+
+  /// No description provided for @onboardingFamilyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage adult care and child health services from one simple place.'**
+  String get onboardingFamilyDescription;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @journeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Your Care Journey'**
+  String get journeyTitle;
+
+  /// No description provided for @journeyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the service area you want to use.\nYou can switch anytime.'**
+  String get journeyDescription;
+
+  /// No description provided for @adultCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult / Patient Care'**
+  String get adultCare;
+
+  /// No description provided for @adultCareDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood donation, caregivers, medicine, transport, equipment and more.'**
+  String get adultCareDescription;
+
+  /// No description provided for @childCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby / Child Care'**
+  String get childCare;
+
+  /// No description provided for @childCareDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Childcare, pediatric services, medicine, equipment and more.'**
+  String get childCareDescription;
 }
 
 class _AppLocalizationsDelegate

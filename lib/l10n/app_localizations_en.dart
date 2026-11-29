@@ -43,4 +43,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appVersion => 'Version 1.0.0';
+
+  @override
+  String get splashTagline => 'Healthier People\nStronger Families';
+
+  @override
+  String get splashDescription =>
+      'A unified platform for adult patient care & baby/childcare services.';
+
+  @override
+  String get onboardingCareTitle => 'All the care you need\nin one place';
+
+  @override
+  String get onboardingCareDescription =>
+      'Find trusted people, services and resources for you and your family.';
+
+  @override
+  String get onboardingProvidersTitle => 'Trusted care providers';
+
+  @override
+  String get onboardingProvidersDescription =>
+      'Connect with caregivers, nurses, pharmacies and health services near you.';
+
+  @override
+  String get onboardingFamilyTitle => 'Care for the whole family';
+
+  @override
+  String get onboardingFamilyDescription =>
+      'Manage adult care and child health services from one simple place.';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get journeyTitle => 'Choose Your Care Journey';
+
+  @override
+  String get journeyDescription =>
+      'Select the service area you want to use.\nYou can switch anytime.';
+
+  @override
+  String get adultCare => 'Adult / Patient Care';
+
+  @override
+  String get adultCareDescription =>
+      'Blood donation, caregivers, medicine, transport, equipment and more.';
+
+  @override
+  String get childCare => 'Baby / Child Care';
+
+  @override
+  String get childCareDescription =>
+      'Childcare, pediatric services, medicine, equipment and more.';
 }

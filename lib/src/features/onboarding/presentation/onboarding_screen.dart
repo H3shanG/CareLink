@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -18,27 +19,27 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   int _currentPage = 0;
 
-  final List<OnboardingItem> _pages = const [
+  List<OnboardingItem> _localizedPages(AppLocalizations l10n) => [
     OnboardingItem(
-      title: 'All the care you need\nin one place',
-      description: 'Find trusted people, services and resources for you and your family.',
+      title: l10n.onboardingCareTitle,
+      description: l10n.onboardingCareDescription,
       image: AssetPaths.onboardingOne,
     ),
     OnboardingItem(
-      title: 'Trusted care providers',
-      description: 'Connect with caregivers, nurses, pharmacies and health services near you.',
+      title: l10n.onboardingProvidersTitle,
+      description: l10n.onboardingProvidersDescription,
       image: AssetPaths.onboardingTwo,
     ),
     OnboardingItem(
-      title: 'Care for the whole family',
+      title: l10n.onboardingFamilyTitle,
       description:
-          'Manage adult care and child health services from one simple place.',
+          l10n.onboardingFamilyDescription,
       image: AssetPaths.onboardingThree,
     ),
   ];
 
   void _nextPage() {
-    if (_currentPage == _pages.length - 1) {
+    if (_currentPage == 2) {
       _goToLogin();
       return;
     }
@@ -61,6 +62,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final pages = _localizedPages(l10n);
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -77,21 +80,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: _goToLogin,
-                  child: const Text('Skip'),
+                  child: Text(l10n.skip),
                 ),
               ),
 
               Expanded(
                 child: PageView.builder(
                   controller: _pageController,
-                  itemCount: _pages.length,
+                  itemCount: pages.length,
                   onPageChanged: (index) {
                     setState(() {
                       _currentPage = index;
                     });
                   },
                   itemBuilder: (context, index) {
-                    return _buildPage(context, _pages[index]);
+                    return _buildPage(context, pages[index]);
                   },
                 ),
               ),
@@ -101,7 +104,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(
-                  _pages.length,
+                  pages.length,
                   (index) => _buildIndicator(index),
                 ),
               ),
@@ -109,9 +112,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               const SizedBox(height: AppSizes.xxl),
 
               PrimaryButton(
-                text: _currentPage == _pages.length - 1
-                    ? 'Get Started'
-                    : 'Next',
+                text: _currentPage == pages.length - 1
+                    ? l10n.getStarted
+                    : l10n.next,
                 onPressed: _nextPage,
               ),
             ],

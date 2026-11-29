@@ -43,4 +43,63 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get appVersion => 'பதிப்பு 1.0.0';
+
+  @override
+  String get splashTagline => 'ஆரோக்கியமான மக்கள்\nவலிமையான குடும்பங்கள்';
+
+  @override
+  String get splashDescription =>
+      'வயது வந்த நோயாளிகள் மற்றும் குழந்தைப் பராமரிப்பு சேவைகளுக்கான ஒருங்கிணைந்த தளம்.';
+
+  @override
+  String get onboardingCareTitle =>
+      'உங்களுக்குத் தேவையான அனைத்து பராமரிப்பும்\nஒரே இடத்தில்';
+
+  @override
+  String get onboardingCareDescription =>
+      'உங்களுக்கும் உங்கள் குடும்பத்திற்கும் நம்பகமான நபர்கள், சேவைகள் மற்றும் வளங்களைக் கண்டறியுங்கள்.';
+
+  @override
+  String get onboardingProvidersTitle => 'நம்பகமான பராமரிப்பு வழங்குநர்கள்';
+
+  @override
+  String get onboardingProvidersDescription =>
+      'அருகிலுள்ள பராமரிப்பாளர்கள், செவிலியர்கள், மருந்தகங்கள் மற்றும் சுகாதார சேவைகளுடன் இணையுங்கள்.';
+
+  @override
+  String get onboardingFamilyTitle => 'முழு குடும்பத்திற்கும் பராமரிப்பு';
+
+  @override
+  String get onboardingFamilyDescription =>
+      'வயது வந்தோர் பராமரிப்பு மற்றும் குழந்தை சுகாதார சேவைகளை ஒரே இடத்தில் நிர்வகியுங்கள்.';
+
+  @override
+  String get skip => 'தவிர்';
+
+  @override
+  String get getStarted => 'தொடங்குங்கள்';
+
+  @override
+  String get next => 'அடுத்து';
+
+  @override
+  String get journeyTitle => 'உங்கள் பராமரிப்பு பாதையைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get journeyDescription =>
+      'நீங்கள் பயன்படுத்த விரும்பும் சேவைப் பிரிவைத் தேர்ந்தெடுக்கவும்.\nஎப்போது வேண்டுமானாலும் மாற்றலாம்.';
+
+  @override
+  String get adultCare => 'வயது வந்தோர் / நோயாளர் பராமரிப்பு';
+
+  @override
+  String get adultCareDescription =>
+      'இரத்த தானம், பராமரிப்பாளர்கள், மருந்துகள், போக்குவரத்து, உபகரணங்கள் மற்றும் பல.';
+
+  @override
+  String get childCare => 'சிசு / குழந்தைப் பராமரிப்பு';
+
+  @override
+  String get childCareDescription =>
+      'குழந்தைப் பராமரிப்பு, குழந்தை மருத்துவ சேவைகள், மருந்துகள், உபகரணங்கள் மற்றும் பல.';
 }

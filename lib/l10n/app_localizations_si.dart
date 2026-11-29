@@ -43,4 +43,62 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get appVersion => 'අනුවාදය 1.0.0';
+
+  @override
+  String get splashTagline => 'සෞඛ්‍ය සම්පන්න ජනතාවක්\nශක්තිමත් පවුල්';
+
+  @override
+  String get splashDescription =>
+      'වැඩිහිටි රෝගීන් සහ ළදරු හා ළමා රැකවරණ සේවා සඳහා ඒකාබද්ධ වේදිකාවක්.';
+
+  @override
+  String get onboardingCareTitle => 'ඔබට අවශ්‍ය සියලු රැකවරණ සේවා\nඑකම තැනකින්';
+
+  @override
+  String get onboardingCareDescription =>
+      'ඔබට සහ ඔබේ පවුලට විශ්වාසදායක පුද්ගලයන්, සේවා සහ සම්පත් සොයා ගන්න.';
+
+  @override
+  String get onboardingProvidersTitle => 'විශ්වාසදායක රැකවරණ සේවා සපයන්නන්';
+
+  @override
+  String get onboardingProvidersDescription =>
+      'ඔබ අසල සිටින රැකවරණ සපයන්නන්, හෙදියන්, ඖෂධහල් සහ සෞඛ්‍ය සේවා සමඟ සම්බන්ධ වන්න.';
+
+  @override
+  String get onboardingFamilyTitle => 'මුළු පවුලටම රැකවරණය';
+
+  @override
+  String get onboardingFamilyDescription =>
+      'වැඩිහිටි රැකවරණය සහ ළමා සෞඛ්‍ය සේවා එකම ස්ථානයකින් කළමනාකරණය කරන්න.';
+
+  @override
+  String get skip => 'මඟ හරින්න';
+
+  @override
+  String get getStarted => 'ආරම්භ කරන්න';
+
+  @override
+  String get next => 'ඊළඟ';
+
+  @override
+  String get journeyTitle => 'ඔබේ රැකවරණ සේවා මාර්ගය තෝරන්න';
+
+  @override
+  String get journeyDescription =>
+      'ඔබට අවශ්‍ය සේවා අංශය තෝරන්න.\nඕනෑම වේලාවක වෙනස් කළ හැකිය.';
+
+  @override
+  String get adultCare => 'වැඩිහිටි / රෝගී රැකවරණය';
+
+  @override
+  String get adultCareDescription =>
+      'රුධිර පරිත්‍යාග, රැකවරණ සපයන්නන්, ඖෂධ, ප්‍රවාහන, උපකරණ සහ තවත් සේවා.';
+
+  @override
+  String get childCare => 'ළදරු / ළමා රැකවරණය';
+
+  @override
+  String get childCareDescription =>
+      'ළමා රැකවරණය, ළමා වෛද්‍ය සේවා, ඖෂධ, උපකරණ සහ තවත් සේවා.';
 }
