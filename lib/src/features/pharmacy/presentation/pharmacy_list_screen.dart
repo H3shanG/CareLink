@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_colors.dart';
-import '../../../core/utils/launcher_helper.dart';
 import '../../../models/pharmacy.dart';
+import 'all_pharmacies_screen.dart';
 import 'medicine_search_screen.dart';
-
-const Color _kGreen = Color(0xFF2E9E5B);
+import 'pharmacy_card.dart';
 
 /// Medicine & Pharmacy (Member 5): search, filters and nearby pharmacies.
 class PharmacyListScreen extends StatefulWidget {
@@ -56,6 +55,13 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
           pharmacyName: pharmacyName,
         ),
       ),
+    );
+  }
+
+  void _openAllPharmacies() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AllPharmaciesScreen()),
     );
   }
 
@@ -151,7 +157,7 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
                         fontWeight: FontWeight.bold,
                         color: AppColors.textPrimary)),
                 TextButton(
-                  onPressed: () => setState(() => _filter = 'All'),
+                  onPressed: _openAllPharmacies,
                   child: const Text('See All', style: TextStyle(fontSize: 12)),
                 ),
               ],
@@ -191,7 +197,7 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
                   : ListView.builder(
                       padding: const EdgeInsets.only(bottom: 16),
                       itemCount: pharmacies.length,
-                      itemBuilder: (_, i) => _PharmacyCard(
+                      itemBuilder: (_, i) => PharmacyCard(
                         pharmacy: pharmacies[i],
                         onOrder: () => _openMedicineSearch(pharmacyName: pharmacies[i].name),
                       ),
@@ -199,126 +205,6 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _PharmacyCard extends StatelessWidget {
-  final Pharmacy pharmacy;
-  final VoidCallback onOrder;
-
-  const _PharmacyCard({required this.pharmacy, required this.onOrder});
-
-  Widget _placeholder() {
-    return Container(
-      width: 64,
-      height: 64,
-      color: const Color(0xFFE8F5EE),
-      child: const Icon(Icons.local_pharmacy, color: _kGreen, size: 32),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final statusColor = pharmacy.isOpen ? _kGreen : const Color(0xFFE53935);
-    final path = pharmacy.imagePath;
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE8EDF3)),
-        boxShadow: const [
-          BoxShadow(color: Color(0x0F000000), blurRadius: 8, offset: Offset(0, 3)),
-        ],
-      ),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: path == null
-                ? _placeholder()
-                : Image.asset(
-                    path,
-                    width: 64,
-                    height: 64,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) => _placeholder(),
-                  ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(pharmacy.name,
-                    style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary)),
-                const SizedBox(height: 3),
-                Row(
-                  children: [
-                    Text('${pharmacy.distanceKm} km  •  ',
-                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-                    Text(pharmacy.statusText,
-                        style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: statusColor)),
-                  ],
-                ),
-                const SizedBox(height: 3),
-                Row(
-                  children: [
-                    const Icon(Icons.star, size: 14, color: Color(0xFFFFB300)),
-                    const SizedBox(width: 3),
-                    Text('${pharmacy.rating} (${pharmacy.reviews})',
-                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              ElevatedButton(
-                onPressed: pharmacy.isOpen ? onOrder : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _kGreen,
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                ),
-                child: const Text('Order', style: TextStyle(fontWeight: FontWeight.w600)),
-              ),
-              const SizedBox(height: 4),
-              InkWell(
-                onTap: () => callNumber(context, pharmacy.phone),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.call, size: 14, color: AppColors.primary),
-                      const SizedBox(width: 4),
-                      Text('Call',
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primary)),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }
