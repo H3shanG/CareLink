@@ -9,6 +9,7 @@ import 'baby_equipment_rental_screen.dart';
 import 'pediatrician_locator_screen.dart';
 import 'emergency_transport_screen.dart';
 import '../../messages/presentation/messages_screen.dart';
+import '../../../core/widgets/care_mode_switcher.dart';
 
 class ChildHomeScreen extends StatelessWidget {
   const ChildHomeScreen({super.key});
@@ -86,7 +87,8 @@ class ChildHomeScreen extends StatelessWidget {
               ),
 
               const SizedBox(height: 20),
-
+              const CareModeSwitcher(isAdult: false),
+              const SizedBox(height: 12),
               // Search bar
               TextField(
                 decoration: InputDecoration(
