@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../../../core/constants/app_colors.dart';
-import '../../../core/utils/launcher_helper.dart';
 import '../../../models/pharmacy.dart';
 import '../../blood_donation/data/donor_location.dart';
 import '../data/pharmacy_repository.dart';
+import 'all_pharmacies_screen.dart';
 import 'medicine_search_screen.dart';
-
-const Color _kGreen = Color(0xFF2E9E5B);
+import 'pharmacy_card.dart';
 
 /// Medicine & Pharmacy (Member 5): search, filters and nearby pharmacies.
 class PharmacyListScreen extends StatefulWidget {
@@ -93,6 +92,13 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
           pharmacyName: pharmacyName,
         ),
       ),
+    );
+  }
+
+  void _openAllPharmacies() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AllPharmaciesScreen()),
     );
   }
 
@@ -186,7 +192,7 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
                         fontWeight: FontWeight.bold,
                         color: AppColors.textPrimary)),
                 TextButton(
-                  onPressed: () => setState(() => _filter = 'All'),
+                  onPressed: _openAllPharmacies,
                   child: const Text('See All', style: TextStyle(fontSize: 12)),
                 ),
               ],
