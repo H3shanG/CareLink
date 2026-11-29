@@ -1,3 +1,5 @@
+import 'package:carelink/l10n/app_localizations.dart';
+import 'package:carelink/src/core/localization/booking_labels.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -11,18 +13,18 @@ class MyBookingsScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Cancel booking?'),
-        content: const Text('Are you sure you want to cancel this booking?'),
+        title: Text(AppLocalizations.of(context)!.bookingBatch17),
+        content: Text(AppLocalizations.of(context)!.bookingBatch18),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('No'),
+            child: Text(AppLocalizations.of(context)!.bookingBatch19),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text(
-              'Yes, cancel',
-              style: TextStyle(color: Colors.red),
+            child: Text(
+              AppLocalizations.of(context)!.bookingBatch20,
+              style: const TextStyle(color: Colors.red),
             ),
           ),
         ],
@@ -37,53 +39,35 @@ class MyBookingsScreen extends StatelessWidget {
       if (!context.mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Booking cancelled successfully.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.bookingBatch23)),
       );
     } catch (_) {
       if (!context.mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Unable to cancel booking.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.bookingBatch24)),
       );
     }
   }
 
-  String _formatDate(dynamic value) {
+  String _formatDate(BuildContext context, dynamic value) {
     if (value is! Timestamp) {
-      return 'Date unavailable';
+      return AppLocalizations.of(context)!.bookingBatch25;
     }
 
     final date = value.toDate();
 
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-
-    return '${date.day} ${months[date.month - 1]} ${date.year}';
+    return MaterialLocalizations.of(context).formatMediumDate(date);
   }
 
-  String _formatTime(dynamic minutes) {
+  String _formatTime(BuildContext context, dynamic minutes) {
     if (minutes is! int) {
-      return 'Time unavailable';
+      return AppLocalizations.of(context)!.bookingBatch26;
     }
 
     final hour = minutes ~/ 60;
     final minute = minutes % 60;
-    final period = hour < 12 ? 'AM' : 'PM';
-    final displayHour = hour % 12 == 0 ? 12 : hour % 12;
-
-    return '$displayHour:${minute.toString().padLeft(2, '0')} $period';
+    return TimeOfDay(hour: hour, minute: minute).format(context);
   }
 
   @override
@@ -91,9 +75,12 @@ class MyBookingsScreen extends StatelessWidget {
     final user = FirebaseAuth.instance.currentUser;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My Bookings'), centerTitle: true),
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.bookingBatch27),
+        centerTitle: true,
+      ),
       body: user == null
-          ? const Center(child: Text('Please log in to view your bookings.'))
+          ? Center(child: Text(AppLocalizations.of(context)!.bookingBatch28))
           : StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
               stream: FirebaseFirestore.instance
                   .collection('bookings')
@@ -105,36 +92,36 @@ class MyBookingsScreen extends StatelessWidget {
                 }
 
                 if (snapshot.hasError) {
-                  return const Center(
-                    child: Text('Could not load your bookings.'),
+                  return Center(
+                    child: Text(AppLocalizations.of(context)!.bookingBatch29),
                   );
                 }
 
                 final bookings = snapshot.data?.docs ?? [];
 
                 if (bookings.isEmpty) {
-                  return const Center(
+                  return Center(
                     child: Padding(
-                      padding: EdgeInsets.all(24),
+                      padding: const EdgeInsets.all(24),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.calendar_month_outlined,
                             size: 60,
                             color: Colors.grey,
                           ),
-                          SizedBox(height: 12),
+                          const SizedBox(height: 12),
                           Text(
-                            'No bookings yet',
-                            style: TextStyle(
+                            AppLocalizations.of(context)!.bookingBatch30,
+                            style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          SizedBox(height: 6),
+                          const SizedBox(height: 6),
                           Text(
-                            'Your bookings will appear here.',
+                            AppLocalizations.of(context)!.bookingBatch31,
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -166,8 +153,11 @@ class MyBookingsScreen extends StatelessWidget {
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
-                                    (data['service'] ?? 'Care Service')
-                                        .toString(),
+                                    bookingLabel(
+                                      context,
+                                      (data['service'] ?? 'Care Service')
+                                          .toString(),
+                                    ),
                                     style: const TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.bold,
@@ -176,7 +166,7 @@ class MyBookingsScreen extends StatelessWidget {
                                 ),
                                 Chip(
                                   label: Text(
-                                    status.toUpperCase(),
+                                    bookingLabel(context, status),
                                     style: const TextStyle(fontSize: 10),
                                   ),
                                 ),
@@ -184,26 +174,35 @@ class MyBookingsScreen extends StatelessWidget {
                             ),
                             const Divider(height: 24),
                             _detail(
-                              'Caregiver',
-                              data['caregiverName'] ?? 'Not available',
-                            ),
-                            _detail('Date', _formatDate(data['date'])),
-                            _detail(
-                              'Start time',
-                              _formatTime(data['startMinutes']),
+                              AppLocalizations.of(context)!.bookingBatch10,
+                              data['caregiverName'] ??
+                                  AppLocalizations.of(context)!.bookingBatch33,
                             ),
                             _detail(
-                              'End time',
-                              _formatTime(data['endMinutes']),
+                              AppLocalizations.of(context)!.bookingBatch34,
+                              _formatDate(context, data['date']),
                             ),
                             _detail(
-                              'Address',
-                              data['address'] ?? 'Not available',
+                              AppLocalizations.of(context)!.bookingBatch35,
+                              _formatTime(context, data['startMinutes']),
                             ),
-                            _detail('Total', 'Rs. ${data['total'] ?? 0}'),
                             _detail(
-                              'Booking ID',
-                              data['bookingCode'] ?? 'Not available',
+                              AppLocalizations.of(context)!.bookingBatch36,
+                              _formatTime(context, data['endMinutes']),
+                            ),
+                            _detail(
+                              AppLocalizations.of(context)!.bookingBatch12,
+                              data['address'] ??
+                                  AppLocalizations.of(context)!.bookingBatch33,
+                            ),
+                            _detail(
+                              AppLocalizations.of(context)!.bookingBatch37,
+                              'Rs. ${data['total'] ?? 0}',
+                            ),
+                            _detail(
+                              AppLocalizations.of(context)!.bookingBatch8,
+                              data['bookingCode'] ??
+                                  AppLocalizations.of(context)!.bookingBatch33,
                             ),
 
                             if (status == 'pending' ||
@@ -220,7 +219,10 @@ class MyBookingsScreen extends StatelessWidget {
                                     context,
                                     bookings[index].id,
                                   ),
-                                  child: const Text('Cancel Booking'),
+                                  child: Text(
+                                    AppLocalizations.of(context)!
+                                        .bookingBatch16,
+                                  ),
                                 ),
                               ),
                             ],

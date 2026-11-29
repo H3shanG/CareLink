@@ -1,3 +1,5 @@
+import 'package:carelink/l10n/app_localizations.dart';
+import 'package:carelink/src/core/localization/booking_labels.dart';
 import 'package:flutter/material.dart';
 
 import '../data/caregiver_model.dart';
@@ -79,11 +81,11 @@ class _CaregiverBookingScreenState extends State<CaregiverBookingScreen> {
   Future<void> _confirm() async {
     if (!_formKey.currentState!.validate()) return;
     if (_date == null || _start == null || _end == null) {
-      _showMessage('Please select date, start time and end time');
+      _showMessage(AppLocalizations.of(context)!.bookingBatch46);
       return;
     }
     if (_hours <= 0) {
-      _showMessage('End time must be after start time');
+      _showMessage(AppLocalizations.of(context)!.bookingBatch47);
       return;
     }
 
@@ -114,7 +116,7 @@ class _CaregiverBookingScreenState extends State<CaregiverBookingScreen> {
       );
     } catch (_) {
       if (!mounted) return;
-      _showMessage('Could not save your booking. Please try again');
+      _showMessage(AppLocalizations.of(context)!.bookingBatch48);
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
@@ -128,33 +130,34 @@ class _CaregiverBookingScreenState extends State<CaregiverBookingScreen> {
   Widget build(BuildContext context) {
     final c = widget.caregiver;
     return Scaffold(
-      appBar: AppBar(title: const Text('Book Caregiver'), centerTitle: true),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.bookingBatch40), centerTitle: true),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              '${c.name} • ${c.role}',
+              '${c.name} • ${bookingLabel(context, c.role)}',
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
               initialValue: _service,
-              decoration: const InputDecoration(
-                labelText: 'Service',
-                border: OutlineInputBorder(),
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.bookingBatch9,
+                border: const OutlineInputBorder(),
               ),
               items: _services
-                  .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                  .map((s) => DropdownMenuItem(value: s, child: Text(bookingLabel(context, s))))
                   .toList(),
               onChanged: (v) => setState(() => _service = v!),
             ),
             const SizedBox(height: 12),
             _PickerTile(
               icon: Icons.calendar_today,
-              label: 'Date',
-              value: _date == null ? 'Select date' : formatDate(_date!),
+              label: AppLocalizations.of(context)!.bookingBatch34,
+              value: _date == null ? AppLocalizations.of(context)!.bookingBatch41 : MaterialLocalizations.of(context).formatMediumDate(_date!),
               onTap: _pickDate,
             ),
             const SizedBox(height: 12),
@@ -163,8 +166,8 @@ class _CaregiverBookingScreenState extends State<CaregiverBookingScreen> {
                 Expanded(
                   child: _PickerTile(
                     icon: Icons.access_time,
-                    label: 'Start',
-                    value: _start == null ? 'Select' : _start!.format(context),
+                    label: AppLocalizations.of(context)!.bookingBatch42,
+                    value: _start == null ? AppLocalizations.of(context)!.bookingBatch44 : _start!.format(context),
                     onTap: () => _pickTime(true),
                   ),
                 ),
@@ -172,8 +175,8 @@ class _CaregiverBookingScreenState extends State<CaregiverBookingScreen> {
                 Expanded(
                   child: _PickerTile(
                     icon: Icons.access_time_filled,
-                    label: 'End',
-                    value: _end == null ? 'Select' : _end!.format(context),
+                    label: AppLocalizations.of(context)!.bookingBatch43,
+                    value: _end == null ? AppLocalizations.of(context)!.bookingBatch44 : _end!.format(context),
                     onTap: () => _pickTime(false),
                   ),
                 ),
@@ -183,13 +186,13 @@ class _CaregiverBookingScreenState extends State<CaregiverBookingScreen> {
             TextFormField(
               controller: _addressController,
               maxLines: 2,
-              decoration: const InputDecoration(
-                labelText: 'Address',
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.bookingBatch12,
                 hintText: '123, Galle Road, Colombo 03',
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
               validator: (v) => (v == null || v.trim().isEmpty)
-                  ? 'Please enter your address'
+                  ? AppLocalizations.of(context)!.bookingBatch45
                   : null,
             ),
             const SizedBox(height: 20),
@@ -203,7 +206,7 @@ class _CaregiverBookingScreenState extends State<CaregiverBookingScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    '${_hours.toStringAsFixed(1)} hrs × Rs. ${c.pricePerHour}',
+                    '${_hours.toStringAsFixed(1)} ${AppLocalizations.of(context)!.bookingBatch76} × Rs. ${c.pricePerHour}',
                   ),
                   Text(
                     'Rs. $_total',
@@ -231,7 +234,7 @@ class _CaregiverBookingScreenState extends State<CaregiverBookingScreen> {
                       width: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Confirm Booking'),
+                  : Text(AppLocalizations.of(context)!.bookingBatch49),
             ),
           ),
         ),

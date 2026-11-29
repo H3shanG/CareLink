@@ -577,4 +577,250 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get profileBatch77 => 'முன்பதிவு ரத்து செய்யப்பட்டது';
+
+  @override
+  String get bookingBatch1 => 'முன்பதிவு விவரங்கள்';
+
+  @override
+  String get bookingBatch2 => 'முன்பதிவு ரத்து செய்யப்பட்டது';
+
+  @override
+  String get bookingBatch3 => 'முன்பதிவு உறுதிசெய்யப்பட்டது';
+
+  @override
+  String get bookingBatch4 => 'முன்பதிவு நிலுவையில் உள்ளது';
+
+  @override
+  String get bookingBatch5 => 'இந்த முன்பதிவு ரத்து செய்யப்பட்டுள்ளது.';
+
+  @override
+  String get bookingBatch6 =>
+      'உங்கள் பராமரிப்பாளர் முன்பதிவு உறுதிசெய்யப்பட்டுள்ளது.';
+
+  @override
+  String get bookingBatch7 => 'உறுதிப்படுத்தலுக்காக காத்திருக்கிறது.';
+
+  @override
+  String get bookingBatch8 => 'முன்பதிவு எண்';
+
+  @override
+  String get bookingBatch9 => 'சேவை';
+
+  @override
+  String get bookingBatch10 => 'பராமரிப்பாளர்';
+
+  @override
+  String get bookingBatch11 => 'தேதி மற்றும் நேரம்';
+
+  @override
+  String get bookingBatch12 => 'முகவரி';
+
+  @override
+  String get bookingBatch13 => 'மொத்த விலை';
+
+  @override
+  String get bookingBatch14 => 'மீண்டும் திட்டமிடு';
+
+  @override
+  String get bookingBatch15 => 'ரத்து செய்யப்பட்டது';
+
+  @override
+  String get bookingBatch16 => 'முன்பதிவை ரத்து செய்';
+
+  @override
+  String get bookingBatch17 => 'முன்பதிவை ரத்து செய்யவா?';
+
+  @override
+  String get bookingBatch18 => 'இந்த முன்பதிவை ரத்து செய்ய விரும்புகிறீர்களா?';
+
+  @override
+  String get bookingBatch19 => 'இல்லை';
+
+  @override
+  String get bookingBatch20 => 'ஆம், ரத்து செய்';
+
+  @override
+  String get bookingBatch21 => 'முன்பதிவு ரத்து செய்யப்பட்டது';
+
+  @override
+  String get bookingBatch22 =>
+      'ரத்து செய்ய முடியவில்லை. மீண்டும் முயற்சிக்கவும்';
+
+  @override
+  String get bookingBatch23 => 'முன்பதிவு வெற்றிகரமாக ரத்து செய்யப்பட்டது.';
+
+  @override
+  String get bookingBatch24 => 'முன்பதிவை ரத்து செய்ய முடியவில்லை.';
+
+  @override
+  String get bookingBatch25 => 'தேதி கிடைக்கவில்லை';
+
+  @override
+  String get bookingBatch26 => 'நேரம் கிடைக்கவில்லை';
+
+  @override
+  String get bookingBatch27 => 'என் முன்பதிவுகள்';
+
+  @override
+  String get bookingBatch28 => 'முன்பதிவுகளைப் பார்க்க உள்நுழையவும்.';
+
+  @override
+  String get bookingBatch29 => 'முன்பதிவுகளை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get bookingBatch30 => 'முன்பதிவுகள் இல்லை';
+
+  @override
+  String get bookingBatch31 => 'உங்கள் முன்பதிவுகள் இங்கே தோன்றும்.';
+
+  @override
+  String get bookingBatch32 => 'பராமரிப்பு சேவை';
+
+  @override
+  String get bookingBatch33 => 'கிடைக்கவில்லை';
+
+  @override
+  String get bookingBatch34 => 'தேதி';
+
+  @override
+  String get bookingBatch35 => 'தொடக்க நேரம்';
+
+  @override
+  String get bookingBatch36 => 'முடிவு நேரம்';
+
+  @override
+  String get bookingBatch37 => 'மொத்தம்';
+
+  @override
+  String get bookingBatch38 => 'நிலுவையில்';
+
+  @override
+  String get bookingBatch39 => 'உறுதிசெய்யப்பட்டது';
+
+  @override
+  String get bookingBatch40 => 'பராமரிப்பாளரை முன்பதிவு செய்';
+
+  @override
+  String get bookingBatch41 => 'தேதியைத் தேர்ந்தெடு';
+
+  @override
+  String get bookingBatch42 => 'தொடக்கம்';
+
+  @override
+  String get bookingBatch43 => 'முடிவு';
+
+  @override
+  String get bookingBatch44 => 'தேர்ந்தெடு';
+
+  @override
+  String get bookingBatch45 => 'உங்கள் முகவரியை உள்ளிடவும்';
+
+  @override
+  String get bookingBatch46 =>
+      'தேதி, தொடக்க மற்றும் முடிவு நேரத்தைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get bookingBatch47 =>
+      'முடிவு நேரம் தொடக்க நேரத்திற்குப் பிறகு இருக்க வேண்டும்';
+
+  @override
+  String get bookingBatch48 =>
+      'முன்பதிவை சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்';
+
+  @override
+  String get bookingBatch49 => 'முன்பதிவை சமர்ப்பி';
+
+  @override
+  String get bookingBatch50 => 'பராமரிப்பாளர் / செவிலியர் முன்பதிவு';
+
+  @override
+  String get bookingBatch51 => 'பராமரிப்பாளர்களைத் தேடு...';
+
+  @override
+  String get bookingBatch52 => 'பராமரிப்பாளர்களை ஏற்ற முடியவில்லை';
+
+  @override
+  String get bookingBatch53 => 'பராமரிப்பாளர்கள் கிடைக்கவில்லை';
+
+  @override
+  String get bookingBatch54 => 'சேவை வழங்குநரை சேமி';
+
+  @override
+  String get bookingBatch55 => 'முதலில் உள்நுழையவும்.';
+
+  @override
+  String get bookingBatch56 => 'சேவை வழங்குநர் சேமிக்கப்பட்டார்!';
+
+  @override
+  String get bookingBatch57 => 'சேவை வழங்குநரை சேமிக்க முடியவில்லை';
+
+  @override
+  String get bookingBatch58 => 'பராமரிப்பாளர் சுயவிவரம்';
+
+  @override
+  String get bookingBatch59 => 'அனுபவம்';
+
+  @override
+  String get bookingBatch60 => 'தூரம்';
+
+  @override
+  String get bookingBatch61 => 'கட்டணம்';
+
+  @override
+  String get bookingBatch62 => 'பற்றி';
+
+  @override
+  String get bookingBatch63 => 'சேவைகள்';
+
+  @override
+  String get bookingBatch64 => 'மொழிகள்';
+
+  @override
+  String get bookingBatch65 => 'இப்போது முன்பதிவு செய்';
+
+  @override
+  String get bookingBatch66 => 'அனைத்தும்';
+
+  @override
+  String get bookingBatch67 => 'செவிலியர்';
+
+  @override
+  String get bookingBatch68 => 'வீட்டுப் பராமரிப்பு';
+
+  @override
+  String get bookingBatch69 => 'முதியோர் பராமரிப்பு';
+
+  @override
+  String get bookingBatch70 => 'வீட்டுப் பராமரிப்பு செவிலியர்';
+
+  @override
+  String get bookingBatch71 => 'நோயாளர் பராமரிப்பு';
+
+  @override
+  String get bookingBatch72 => 'அறுவை சிகிச்சைக்குப் பிந்தைய பராமரிப்பு';
+
+  @override
+  String get bookingBatch73 => 'பதிவுசெய்யப்பட்ட செவிலியர்';
+
+  @override
+  String get bookingBatch74 => 'மதிப்புரைகள்';
+
+  @override
+  String get bookingBatch75 => 'ஆண்டுகள்';
+
+  @override
+  String get bookingBatch76 => 'மணி';
+
+  @override
+  String get bookingBatch77 => 'மணி';
+
+  @override
+  String bookingBatch78(String name) {
+    return '$name க்கான உங்கள் முன்பதிவு கோரிக்கை சமர்ப்பிக்கப்பட்டது. உறுதிப்படுத்தலுக்காக காத்திருக்கிறது.';
+  }
+
+  @override
+  String bookingBatch79(String name) {
+    return '$name உடனான உங்கள் முன்பதிவு ரத்து செய்யப்பட்டது.';
+  }
 }

@@ -165,7 +165,18 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 'Booking Cancelled' => AppLocalizations.of(context)!.profileBatch77,
                 _ => rawTitle ?? AppLocalizations.of(context)!.profileBatch47,
               };
-              final message = data['message']?.toString() ?? '';
+              final rawMessage = data['message']?.toString() ?? '';
+              var message = rawMessage;
+              final l10n = AppLocalizations.of(context)!;
+              final submitted = RegExp(r'^Your booking request for (.+) has been submitted and is awaiting confirmation\.$').firstMatch(rawMessage);
+              final cancelled = RegExp(r'^Your booking with (.+) has been successfully cancelled\.$').firstMatch(rawMessage);
+              if (data['type'] == 'booking') {
+                if (submitted != null) {
+                  message = l10n.bookingBatch78(submitted.group(1)!);
+                } else if (cancelled != null) {
+                  message = l10n.bookingBatch79(cancelled.group(1)!);
+                }
+              }
               final type = data['type']?.toString() ?? 'general';
               final isRead = data['isRead'] == true;
 

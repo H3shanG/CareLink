@@ -1,3 +1,4 @@
+import 'package:carelink/src/core/localization/booking_labels.dart';
 import 'package:carelink/l10n/app_localizations.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -114,7 +115,7 @@ class SavedProvidersScreen extends StatelessWidget {
                               ),
                             ),
                             subtitle: Text(
-                              '${caregiver.role}\n'
+                              '${bookingLabel(context, caregiver.role)}\n'
                               '${AppLocalizations.of(context)!.profileBatch74}: ${caregiver.rating}  •  '
                               'Rs. ${caregiver.pricePerHour} (${AppLocalizations.of(context)!.profileBatch75})',
                             ),

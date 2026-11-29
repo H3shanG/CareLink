@@ -1,3 +1,5 @@
+import 'package:carelink/l10n/app_localizations.dart';
+import 'package:carelink/src/core/localization/booking_labels.dart';
 import 'package:flutter/material.dart';
 import '../data/caregiver_model.dart';
 import 'caregiver_booking_screen.dart';
@@ -10,7 +12,7 @@ class CaregiverProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Caregiver Profile'), centerTitle: true),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.bookingBatch58), centerTitle: true),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -28,7 +30,7 @@ class CaregiverProfileScreen extends StatelessWidget {
                     fontSize: 22, fontWeight: FontWeight.bold)),
           ),
           Center(
-            child: Text(caregiver.role,
+            child: Text(bookingLabel(context, caregiver.role),
                 style: const TextStyle(color: Colors.grey)),
           ),
           const SizedBox(height: 6),
@@ -36,39 +38,39 @@ class CaregiverProfileScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Icon(Icons.star, color: Colors.amber, size: 18),
-              Text(' ${caregiver.rating} (${caregiver.reviews} reviews)'),
+              Text(' ${caregiver.rating} (${caregiver.reviews} ${AppLocalizations.of(context)!.bookingBatch74})'),
             ],
           ),
           const SizedBox(height: 20),
           Row(
             children: [
               _InfoBox(
-                  label: 'Experience',
-                  value: '${caregiver.experienceYears} yrs'),
+                  label: AppLocalizations.of(context)!.bookingBatch59,
+                  value: '${caregiver.experienceYears} ${AppLocalizations.of(context)!.bookingBatch75}'),
               const SizedBox(width: 12),
-              _InfoBox(label: 'Distance', value: caregiver.distance),
+              _InfoBox(label: AppLocalizations.of(context)!.bookingBatch60, value: caregiver.distance),
               const SizedBox(width: 12),
               _InfoBox(
-                  label: 'Rate', value: 'Rs. ${caregiver.pricePerHour}/hr'),
+                  label: AppLocalizations.of(context)!.bookingBatch61, value: 'Rs. ${caregiver.pricePerHour}/${AppLocalizations.of(context)!.bookingBatch77}'),
             ],
           ),
           const SizedBox(height: 20),
-          const Text('About',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(AppLocalizations.of(context)!.bookingBatch62,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
           Text(caregiver.about),
           const SizedBox(height: 16),
-          const Text('Services',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(AppLocalizations.of(context)!.bookingBatch63,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
           Wrap(
             spacing: 6,
             children:
-                caregiver.tags.map((t) => Chip(label: Text(t))).toList(),
+                caregiver.tags.map((t) => Chip(label: Text(bookingLabel(context, t)))).toList(),
           ),
           const SizedBox(height: 16),
-          const Text('Languages',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(AppLocalizations.of(context)!.bookingBatch64,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
           Text(caregiver.languages.join(', ')),
         ],
@@ -88,7 +90,7 @@ class CaregiverProfileScreen extends StatelessWidget {
                   ),
                 );
               },
-              child: const Text('Book Now'),
+              child: Text(AppLocalizations.of(context)!.bookingBatch65),
             ),
           ),
         ),
@@ -116,7 +118,7 @@ class _InfoBox extends StatelessWidget {
             Text(value,
                 style: const TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 2),
-            Text(label,
+            Text(label, textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 12, color: Colors.grey)),
           ],
         ),

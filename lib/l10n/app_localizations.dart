@@ -1173,6 +1173,480 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking Cancelled'**
   String get profileBatch77;
+
+  /// No description provided for @bookingBatch1.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking Details'**
+  String get bookingBatch1;
+
+  /// No description provided for @bookingBatch2.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking Cancelled'**
+  String get bookingBatch2;
+
+  /// No description provided for @bookingBatch3.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking Confirmed'**
+  String get bookingBatch3;
+
+  /// No description provided for @bookingBatch4.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking Pending'**
+  String get bookingBatch4;
+
+  /// No description provided for @bookingBatch5.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking has been cancelled.'**
+  String get bookingBatch5;
+
+  /// No description provided for @bookingBatch6.
+  ///
+  /// In en, this message translates to:
+  /// **'Your caregiver booking has been confirmed.'**
+  String get bookingBatch6;
+
+  /// No description provided for @bookingBatch7.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting confirmation.'**
+  String get bookingBatch7;
+
+  /// No description provided for @bookingBatch8.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking ID'**
+  String get bookingBatch8;
+
+  /// No description provided for @bookingBatch9.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get bookingBatch9;
+
+  /// No description provided for @bookingBatch10.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver'**
+  String get bookingBatch10;
+
+  /// No description provided for @bookingBatch11.
+  ///
+  /// In en, this message translates to:
+  /// **'Date & Time'**
+  String get bookingBatch11;
+
+  /// No description provided for @bookingBatch12.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get bookingBatch12;
+
+  /// No description provided for @bookingBatch13.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Price'**
+  String get bookingBatch13;
+
+  /// No description provided for @bookingBatch14.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule'**
+  String get bookingBatch14;
+
+  /// No description provided for @bookingBatch15.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get bookingBatch15;
+
+  /// No description provided for @bookingBatch16.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Booking'**
+  String get bookingBatch16;
+
+  /// No description provided for @bookingBatch17.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking?'**
+  String get bookingBatch17;
+
+  /// No description provided for @bookingBatch18.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to cancel this booking?'**
+  String get bookingBatch18;
+
+  /// No description provided for @bookingBatch19.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get bookingBatch19;
+
+  /// No description provided for @bookingBatch20.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, cancel'**
+  String get bookingBatch20;
+
+  /// No description provided for @bookingBatch21.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled'**
+  String get bookingBatch21;
+
+  /// No description provided for @bookingBatch22.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel the booking. Please try again'**
+  String get bookingBatch22;
+
+  /// No description provided for @bookingBatch23.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled successfully.'**
+  String get bookingBatch23;
+
+  /// No description provided for @bookingBatch24.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to cancel booking.'**
+  String get bookingBatch24;
+
+  /// No description provided for @bookingBatch25.
+  ///
+  /// In en, this message translates to:
+  /// **'Date unavailable'**
+  String get bookingBatch25;
+
+  /// No description provided for @bookingBatch26.
+  ///
+  /// In en, this message translates to:
+  /// **'Time unavailable'**
+  String get bookingBatch26;
+
+  /// No description provided for @bookingBatch27.
+  ///
+  /// In en, this message translates to:
+  /// **'My Bookings'**
+  String get bookingBatch27;
+
+  /// No description provided for @bookingBatch28.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to view your bookings.'**
+  String get bookingBatch28;
+
+  /// No description provided for @bookingBatch29.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your bookings.'**
+  String get bookingBatch29;
+
+  /// No description provided for @bookingBatch30.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings yet'**
+  String get bookingBatch30;
+
+  /// No description provided for @bookingBatch31.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bookings will appear here.'**
+  String get bookingBatch31;
+
+  /// No description provided for @bookingBatch32.
+  ///
+  /// In en, this message translates to:
+  /// **'Care Service'**
+  String get bookingBatch32;
+
+  /// No description provided for @bookingBatch33.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get bookingBatch33;
+
+  /// No description provided for @bookingBatch34.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get bookingBatch34;
+
+  /// No description provided for @bookingBatch35.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get bookingBatch35;
+
+  /// No description provided for @bookingBatch36.
+  ///
+  /// In en, this message translates to:
+  /// **'End time'**
+  String get bookingBatch36;
+
+  /// No description provided for @bookingBatch37.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get bookingBatch37;
+
+  /// No description provided for @bookingBatch38.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get bookingBatch38;
+
+  /// No description provided for @bookingBatch39.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get bookingBatch39;
+
+  /// No description provided for @bookingBatch40.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Caregiver'**
+  String get bookingBatch40;
+
+  /// No description provided for @bookingBatch41.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get bookingBatch41;
+
+  /// No description provided for @bookingBatch42.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get bookingBatch42;
+
+  /// No description provided for @bookingBatch43.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get bookingBatch43;
+
+  /// No description provided for @bookingBatch44.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get bookingBatch44;
+
+  /// No description provided for @bookingBatch45.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your address'**
+  String get bookingBatch45;
+
+  /// No description provided for @bookingBatch46.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select date, start time and end time'**
+  String get bookingBatch46;
+
+  /// No description provided for @bookingBatch47.
+  ///
+  /// In en, this message translates to:
+  /// **'End time must be after start time'**
+  String get bookingBatch47;
+
+  /// No description provided for @bookingBatch48.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your booking. Please try again'**
+  String get bookingBatch48;
+
+  /// No description provided for @bookingBatch49.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Booking'**
+  String get bookingBatch49;
+
+  /// No description provided for @bookingBatch50.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver / Nurse Booking'**
+  String get bookingBatch50;
+
+  /// No description provided for @bookingBatch51.
+  ///
+  /// In en, this message translates to:
+  /// **'Search caregivers, nurses...'**
+  String get bookingBatch51;
+
+  /// No description provided for @bookingBatch52.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load caregivers'**
+  String get bookingBatch52;
+
+  /// No description provided for @bookingBatch53.
+  ///
+  /// In en, this message translates to:
+  /// **'No caregivers found'**
+  String get bookingBatch53;
+
+  /// No description provided for @bookingBatch54.
+  ///
+  /// In en, this message translates to:
+  /// **'Save provider'**
+  String get bookingBatch54;
+
+  /// No description provided for @bookingBatch55.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in first.'**
+  String get bookingBatch55;
+
+  /// No description provided for @bookingBatch56.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider saved successfully!'**
+  String get bookingBatch56;
+
+  /// No description provided for @bookingBatch57.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save provider'**
+  String get bookingBatch57;
+
+  /// No description provided for @bookingBatch58.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver Profile'**
+  String get bookingBatch58;
+
+  /// No description provided for @bookingBatch59.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get bookingBatch59;
+
+  /// No description provided for @bookingBatch60.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get bookingBatch60;
+
+  /// No description provided for @bookingBatch61.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get bookingBatch61;
+
+  /// No description provided for @bookingBatch62.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get bookingBatch62;
+
+  /// No description provided for @bookingBatch63.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get bookingBatch63;
+
+  /// No description provided for @bookingBatch64.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get bookingBatch64;
+
+  /// No description provided for @bookingBatch65.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Now'**
+  String get bookingBatch65;
+
+  /// No description provided for @bookingBatch66.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get bookingBatch66;
+
+  /// No description provided for @bookingBatch67.
+  ///
+  /// In en, this message translates to:
+  /// **'Nurse'**
+  String get bookingBatch67;
+
+  /// No description provided for @bookingBatch68.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Care'**
+  String get bookingBatch68;
+
+  /// No description provided for @bookingBatch69.
+  ///
+  /// In en, this message translates to:
+  /// **'Elder Care'**
+  String get bookingBatch69;
+
+  /// No description provided for @bookingBatch70.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Care Nurse'**
+  String get bookingBatch70;
+
+  /// No description provided for @bookingBatch71.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient Care'**
+  String get bookingBatch71;
+
+  /// No description provided for @bookingBatch72.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-surgery Care'**
+  String get bookingBatch72;
+
+  /// No description provided for @bookingBatch73.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered Nurse'**
+  String get bookingBatch73;
+
+  /// No description provided for @bookingBatch74.
+  ///
+  /// In en, this message translates to:
+  /// **'reviews'**
+  String get bookingBatch74;
+
+  /// No description provided for @bookingBatch75.
+  ///
+  /// In en, this message translates to:
+  /// **'yrs'**
+  String get bookingBatch75;
+
+  /// No description provided for @bookingBatch76.
+  ///
+  /// In en, this message translates to:
+  /// **'hrs'**
+  String get bookingBatch76;
+
+  /// No description provided for @bookingBatch77.
+  ///
+  /// In en, this message translates to:
+  /// **'hr'**
+  String get bookingBatch77;
+
+  /// No description provided for @bookingBatch78.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking request for {name} has been submitted and is awaiting confirmation.'**
+  String bookingBatch78(String name);
+
+  /// No description provided for @bookingBatch79.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking with {name} has been successfully cancelled.'**
+  String bookingBatch79(String name);
 }
 
 class _AppLocalizationsDelegate

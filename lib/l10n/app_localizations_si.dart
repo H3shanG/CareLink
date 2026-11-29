@@ -563,4 +563,245 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get profileBatch77 => 'වෙන්කිරීම අවලංගු කරන ලදී';
+
+  @override
+  String get bookingBatch1 => 'වෙන්කිරීමේ විස්තර';
+
+  @override
+  String get bookingBatch2 => 'වෙන්කිරීම අවලංගුයි';
+
+  @override
+  String get bookingBatch3 => 'වෙන්කිරීම තහවුරුයි';
+
+  @override
+  String get bookingBatch4 => 'වෙන්කිරීම අපේක්ෂිතයි';
+
+  @override
+  String get bookingBatch5 => 'මෙම වෙන්කිරීම අවලංගු කර ඇත.';
+
+  @override
+  String get bookingBatch6 => 'ඔබගේ වෙන්කිරීම තහවුරු කර ඇත.';
+
+  @override
+  String get bookingBatch7 => 'තහවුරු කිරීම බලාපොරොත්තුවෙන්.';
+
+  @override
+  String get bookingBatch8 => 'වෙන්කිරීමේ අංකය';
+
+  @override
+  String get bookingBatch9 => 'සේවාව';
+
+  @override
+  String get bookingBatch10 => 'රැකවරණ සපයන්නා';
+
+  @override
+  String get bookingBatch11 => 'දිනය සහ වේලාව';
+
+  @override
+  String get bookingBatch12 => 'ලිපිනය';
+
+  @override
+  String get bookingBatch13 => 'මුළු මිල';
+
+  @override
+  String get bookingBatch14 => 'නැවත සැලසුම් කරන්න';
+
+  @override
+  String get bookingBatch15 => 'අවලංගුයි';
+
+  @override
+  String get bookingBatch16 => 'වෙන්කිරීම අවලංගු කරන්න';
+
+  @override
+  String get bookingBatch17 => 'වෙන්කිරීම අවලංගු කරන්නද?';
+
+  @override
+  String get bookingBatch18 => 'මෙම වෙන්කිරීම අවලංගු කිරීමට අවශ්‍යද?';
+
+  @override
+  String get bookingBatch19 => 'නැත';
+
+  @override
+  String get bookingBatch20 => 'ඔව්, අවලංගු කරන්න';
+
+  @override
+  String get bookingBatch21 => 'වෙන්කිරීම අවලංගු කරන ලදී';
+
+  @override
+  String get bookingBatch22 => 'අවලංගු කළ නොහැක. නැවත උත්සාහ කරන්න';
+
+  @override
+  String get bookingBatch23 => 'වෙන්කිරීම සාර්ථකව අවලංගු කරන ලදී.';
+
+  @override
+  String get bookingBatch24 => 'වෙන්කිරීම අවලංගු කළ නොහැක.';
+
+  @override
+  String get bookingBatch25 => 'දිනය නොමැත';
+
+  @override
+  String get bookingBatch26 => 'වේලාව නොමැත';
+
+  @override
+  String get bookingBatch27 => 'මගේ වෙන්කිරීම්';
+
+  @override
+  String get bookingBatch28 => 'වෙන්කිරීම් බැලීමට පිවිසෙන්න.';
+
+  @override
+  String get bookingBatch29 => 'වෙන්කිරීම් ලබාගත නොහැක.';
+
+  @override
+  String get bookingBatch30 => 'තවම වෙන්කිරීම් නැත';
+
+  @override
+  String get bookingBatch31 => 'ඔබගේ වෙන්කිරීම් මෙහි පෙන්වනු ඇත.';
+
+  @override
+  String get bookingBatch32 => 'රැකවරණ සේවාව';
+
+  @override
+  String get bookingBatch33 => 'ලබාගත නොහැක';
+
+  @override
+  String get bookingBatch34 => 'දිනය';
+
+  @override
+  String get bookingBatch35 => 'ආරම්භක වේලාව';
+
+  @override
+  String get bookingBatch36 => 'අවසන් වේලාව';
+
+  @override
+  String get bookingBatch37 => 'එකතුව';
+
+  @override
+  String get bookingBatch38 => 'අපේක්ෂිතයි';
+
+  @override
+  String get bookingBatch39 => 'තහවුරුයි';
+
+  @override
+  String get bookingBatch40 => 'රැකවරණ සපයන්නා වෙන්කරන්න';
+
+  @override
+  String get bookingBatch41 => 'දිනය තෝරන්න';
+
+  @override
+  String get bookingBatch42 => 'ආරම්භය';
+
+  @override
+  String get bookingBatch43 => 'අවසානය';
+
+  @override
+  String get bookingBatch44 => 'තෝරන්න';
+
+  @override
+  String get bookingBatch45 => 'ඔබගේ ලිපිනය ඇතුළත් කරන්න';
+
+  @override
+  String get bookingBatch46 => 'දිනය සහ ආරම්භක හා අවසන් වේලාව තෝරන්න';
+
+  @override
+  String get bookingBatch47 => 'අවසන් වේලාව ආරම්භක වේලාවට පසුව විය යුතුය';
+
+  @override
+  String get bookingBatch48 => 'වෙන්කිරීම සුරැකිය නොහැක. නැවත උත්සාහ කරන්න';
+
+  @override
+  String get bookingBatch49 => 'වෙන්කිරීම ඉදිරිපත් කරන්න';
+
+  @override
+  String get bookingBatch50 => 'රැකවරණ හා හෙද සේවා';
+
+  @override
+  String get bookingBatch51 => 'රැකවරණ සපයන්නන් සොයන්න...';
+
+  @override
+  String get bookingBatch52 => 'රැකවරණ සපයන්නන් ලබාගත නොහැක';
+
+  @override
+  String get bookingBatch53 => 'රැකවරණ සපයන්නන් හමු නොවීය';
+
+  @override
+  String get bookingBatch54 => 'සපයන්නා සුරකින්න';
+
+  @override
+  String get bookingBatch55 => 'පළමුව පිවිසෙන්න.';
+
+  @override
+  String get bookingBatch56 => 'සපයන්නා සුරකින ලදී!';
+
+  @override
+  String get bookingBatch57 => 'සපයන්නා සුරැකිය නොහැක';
+
+  @override
+  String get bookingBatch58 => 'රැකවරණ සපයන්නාගේ පැතිකඩ';
+
+  @override
+  String get bookingBatch59 => 'පළපුරුද්ද';
+
+  @override
+  String get bookingBatch60 => 'දුර';
+
+  @override
+  String get bookingBatch61 => 'ගාස්තුව';
+
+  @override
+  String get bookingBatch62 => 'පිළිබඳව';
+
+  @override
+  String get bookingBatch63 => 'සේවා';
+
+  @override
+  String get bookingBatch64 => 'භාෂා';
+
+  @override
+  String get bookingBatch65 => 'දැන් වෙන්කරන්න';
+
+  @override
+  String get bookingBatch66 => 'සියල්ල';
+
+  @override
+  String get bookingBatch67 => 'හෙද නිලධාරී';
+
+  @override
+  String get bookingBatch68 => 'නිවසේ රැකවරණය';
+
+  @override
+  String get bookingBatch69 => 'වැඩිහිටි රැකවරණය';
+
+  @override
+  String get bookingBatch70 => 'නිවසේ හෙද සේවාව';
+
+  @override
+  String get bookingBatch71 => 'රෝගී රැකවරණය';
+
+  @override
+  String get bookingBatch72 => 'ශල්‍යකර්මයෙන් පසු රැකවරණය';
+
+  @override
+  String get bookingBatch73 => 'ලියාපදිංචි හෙද නිලධාරී';
+
+  @override
+  String get bookingBatch74 => 'සමාලෝචන';
+
+  @override
+  String get bookingBatch75 => 'වසර';
+
+  @override
+  String get bookingBatch76 => 'පැය';
+
+  @override
+  String get bookingBatch77 => 'පැය';
+
+  @override
+  String bookingBatch78(String name) {
+    return '$name සඳහා ඔබගේ වෙන්කිරීමේ ඉල්ලීම යවා ඇත. තහවුරු කිරීම බලාපොරොත්තුවෙන්.';
+  }
+
+  @override
+  String bookingBatch79(String name) {
+    return '$name සමඟ ඔබගේ වෙන්කිරීම අවලංගු කර ඇත.';
+  }
 }

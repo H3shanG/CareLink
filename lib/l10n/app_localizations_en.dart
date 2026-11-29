@@ -567,4 +567,245 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileBatch77 => 'Booking Cancelled';
+
+  @override
+  String get bookingBatch1 => 'Booking Details';
+
+  @override
+  String get bookingBatch2 => 'Booking Cancelled';
+
+  @override
+  String get bookingBatch3 => 'Booking Confirmed';
+
+  @override
+  String get bookingBatch4 => 'Booking Pending';
+
+  @override
+  String get bookingBatch5 => 'This booking has been cancelled.';
+
+  @override
+  String get bookingBatch6 => 'Your caregiver booking has been confirmed.';
+
+  @override
+  String get bookingBatch7 => 'Awaiting confirmation.';
+
+  @override
+  String get bookingBatch8 => 'Booking ID';
+
+  @override
+  String get bookingBatch9 => 'Service';
+
+  @override
+  String get bookingBatch10 => 'Caregiver';
+
+  @override
+  String get bookingBatch11 => 'Date & Time';
+
+  @override
+  String get bookingBatch12 => 'Address';
+
+  @override
+  String get bookingBatch13 => 'Total Price';
+
+  @override
+  String get bookingBatch14 => 'Reschedule';
+
+  @override
+  String get bookingBatch15 => 'Cancelled';
+
+  @override
+  String get bookingBatch16 => 'Cancel Booking';
+
+  @override
+  String get bookingBatch17 => 'Cancel booking?';
+
+  @override
+  String get bookingBatch18 => 'Are you sure you want to cancel this booking?';
+
+  @override
+  String get bookingBatch19 => 'No';
+
+  @override
+  String get bookingBatch20 => 'Yes, cancel';
+
+  @override
+  String get bookingBatch21 => 'Booking cancelled';
+
+  @override
+  String get bookingBatch22 => 'Could not cancel the booking. Please try again';
+
+  @override
+  String get bookingBatch23 => 'Booking cancelled successfully.';
+
+  @override
+  String get bookingBatch24 => 'Unable to cancel booking.';
+
+  @override
+  String get bookingBatch25 => 'Date unavailable';
+
+  @override
+  String get bookingBatch26 => 'Time unavailable';
+
+  @override
+  String get bookingBatch27 => 'My Bookings';
+
+  @override
+  String get bookingBatch28 => 'Please log in to view your bookings.';
+
+  @override
+  String get bookingBatch29 => 'Could not load your bookings.';
+
+  @override
+  String get bookingBatch30 => 'No bookings yet';
+
+  @override
+  String get bookingBatch31 => 'Your bookings will appear here.';
+
+  @override
+  String get bookingBatch32 => 'Care Service';
+
+  @override
+  String get bookingBatch33 => 'Not available';
+
+  @override
+  String get bookingBatch34 => 'Date';
+
+  @override
+  String get bookingBatch35 => 'Start time';
+
+  @override
+  String get bookingBatch36 => 'End time';
+
+  @override
+  String get bookingBatch37 => 'Total';
+
+  @override
+  String get bookingBatch38 => 'Pending';
+
+  @override
+  String get bookingBatch39 => 'Confirmed';
+
+  @override
+  String get bookingBatch40 => 'Book Caregiver';
+
+  @override
+  String get bookingBatch41 => 'Select date';
+
+  @override
+  String get bookingBatch42 => 'Start';
+
+  @override
+  String get bookingBatch43 => 'End';
+
+  @override
+  String get bookingBatch44 => 'Select';
+
+  @override
+  String get bookingBatch45 => 'Please enter your address';
+
+  @override
+  String get bookingBatch46 => 'Please select date, start time and end time';
+
+  @override
+  String get bookingBatch47 => 'End time must be after start time';
+
+  @override
+  String get bookingBatch48 => 'Could not save your booking. Please try again';
+
+  @override
+  String get bookingBatch49 => 'Confirm Booking';
+
+  @override
+  String get bookingBatch50 => 'Caregiver / Nurse Booking';
+
+  @override
+  String get bookingBatch51 => 'Search caregivers, nurses...';
+
+  @override
+  String get bookingBatch52 => 'Could not load caregivers';
+
+  @override
+  String get bookingBatch53 => 'No caregivers found';
+
+  @override
+  String get bookingBatch54 => 'Save provider';
+
+  @override
+  String get bookingBatch55 => 'Please log in first.';
+
+  @override
+  String get bookingBatch56 => 'Provider saved successfully!';
+
+  @override
+  String get bookingBatch57 => 'Could not save provider';
+
+  @override
+  String get bookingBatch58 => 'Caregiver Profile';
+
+  @override
+  String get bookingBatch59 => 'Experience';
+
+  @override
+  String get bookingBatch60 => 'Distance';
+
+  @override
+  String get bookingBatch61 => 'Rate';
+
+  @override
+  String get bookingBatch62 => 'About';
+
+  @override
+  String get bookingBatch63 => 'Services';
+
+  @override
+  String get bookingBatch64 => 'Languages';
+
+  @override
+  String get bookingBatch65 => 'Book Now';
+
+  @override
+  String get bookingBatch66 => 'All';
+
+  @override
+  String get bookingBatch67 => 'Nurse';
+
+  @override
+  String get bookingBatch68 => 'Home Care';
+
+  @override
+  String get bookingBatch69 => 'Elder Care';
+
+  @override
+  String get bookingBatch70 => 'Home Care Nurse';
+
+  @override
+  String get bookingBatch71 => 'Patient Care';
+
+  @override
+  String get bookingBatch72 => 'Post-surgery Care';
+
+  @override
+  String get bookingBatch73 => 'Registered Nurse';
+
+  @override
+  String get bookingBatch74 => 'reviews';
+
+  @override
+  String get bookingBatch75 => 'yrs';
+
+  @override
+  String get bookingBatch76 => 'hrs';
+
+  @override
+  String get bookingBatch77 => 'hr';
+
+  @override
+  String bookingBatch78(String name) {
+    return 'Your booking request for $name has been submitted and is awaiting confirmation.';
+  }
+
+  @override
+  String bookingBatch79(String name) {
+    return 'Your booking with $name has been successfully cancelled.';
+  }
 }
