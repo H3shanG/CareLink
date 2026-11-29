@@ -203,6 +203,7 @@ class _MedicineCard extends StatelessWidget {
               ElevatedButton(
                 onPressed: medicine.inStock ? onOrder : null,
                 style: ElevatedButton.styleFrom(
+                  minimumSize: Size.zero,
                   backgroundColor: _kGreen,
                   foregroundColor: Colors.white,
                   elevation: 0,

@@ -10,6 +10,7 @@ import '../../profile/notifications/presentation/notifications_screen.dart';
 import '../../profile/notifications/data/notification_service.dart';
 import '../../requests/presentation/my_requests_screen.dart';
 import '../../messages/presentation/messages_screen.dart';
+import '../../../core/widgets/care_mode_switcher.dart';
 
 const Color _danger = Color(0xFFE53935);
 
@@ -90,6 +91,8 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
           children: [
             _buildHeader(),
+            const SizedBox(height: 12),
+            const CareModeSwitcher(isAdult: true),
             const SizedBox(height: 12),
             _buildSearchBar(),
             const SizedBox(height: 16),
