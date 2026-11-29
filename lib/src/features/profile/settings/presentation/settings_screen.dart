@@ -2,9 +2,60 @@ import 'package:flutter/material.dart';
 import 'package:carelink/l10n/app_localizations.dart';
 
 import '../../../../core/localization/locale_controller.dart';
+import '../../../auth/services/auth_service.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  final AuthService _auth = AuthService();
+
+  bool _pushEnabled = true;
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSettings();
+  }
+
+  // Reads the saved settings from the users document
+  Future<void> _loadSettings() async {
+    try {
+      final profile = await _auth.getUserProfile();
+      final settings = profile?['settings'];
+      if (settings is Map && settings['pushNotifications'] is bool) {
+        _pushEnabled = settings['pushNotifications'] as bool;
+      }
+    } catch (_) {
+      // Keep the default value if the profile cannot be read
+    }
+    if (!mounted) return;
+    setState(() => _loading = false);
+  }
+
+  // Updates the switch immediately and saves it to Firestore
+  Future<void> _setPush(bool value) async {
+    final previous = _pushEnabled;
+    setState(() => _pushEnabled = value);
+
+    try {
+      await _auth.updateUserProfile({
+        'settings': {'pushNotifications': value},
+      });
+    } catch (e) {
+      debugPrint('Saving setting failed: $e');
+      if (!mounted) return;
+      setState(() => _pushEnabled = previous);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not save the setting')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,8 +70,8 @@ class SettingsScreen extends StatelessWidget {
           SwitchListTile(
             title: Text(l10n.pushNotifications),
             subtitle: Text(l10n.receiveNotifications),
-            value: true,
-            onChanged: (value) {},
+            value: _pushEnabled,
+            onChanged: _loading ? null : _setPush,
           ),
 
           const Divider(),
