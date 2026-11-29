@@ -7,6 +7,7 @@ import '../../blood_donation/presentation/blood_donation_screen.dart';
 import '../../equipment_rental/presentation/equipment_rental_screen.dart';
 import '../../organ_donor/presentation/organ_donor_screen.dart';
 import '../../profile/notifications/presentation/notifications_screen.dart';
+import '../../profile/notifications/data/notification_service.dart';
 import '../../requests/presentation/my_requests_screen.dart';
 import '../../messages/presentation/messages_screen.dart';
 
@@ -37,6 +38,7 @@ class _Service {
 
 class _AdultHomeScreenState extends State<AdultHomeScreen> {
   int _navIndex = 0;
+  late final Stream<int> _unreadCount = NotificationService().getUnreadCount();
 
   final List<_Service> _services = const [
     _Service(
@@ -121,17 +123,30 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
             ),
             const Spacer(),
             IconButton(
-onPressed: () {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (_) => const NotificationsScreen(),
-    ),
-  );
-},
-              icon: const Icon(
-                Icons.notifications_none,
-                color: AppColors.textPrimary,
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const NotificationsScreen(),
+                  ),
+                );
+              },
+
+              icon: StreamBuilder<int>(
+                stream: _unreadCount,
+                builder: (context, snapshot) {
+                  final count = snapshot.data ?? 0;
+
+                  return Badge(
+                    isLabelVisible: count > 0,
+                    backgroundColor: Colors.red,
+                    label: Text(count > 99 ? '99+' : '$count'),
+                    child: const Icon(
+                      Icons.notifications_none,
+                      color: AppColors.textPrimary,
+                    ),
+                  );
+                },
               ),
             ),
           ],
@@ -387,13 +402,13 @@ void _showAllServices(BuildContext context) {
       'title': 'Medical Equipment',
       'icon': Icons.accessible,
       'color': Colors.indigo,
-'screen': const EquipmentRentalScreen(),
+      'screen': const EquipmentRentalScreen(),
     },
     {
       'title': 'Organ Donor Registry',
       'icon': Icons.favorite,
       'color': Colors.pink,
-'screen': const OrganDonorScreen(),
+      'screen': const OrganDonorScreen(),
     },
   ];
 
