@@ -82,31 +82,30 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
 
   void _open(String route) => Navigator.pushNamed(context, route);
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-          children: [
-            _buildHeader(),
-            const SizedBox(height: 12),
-            const CareModeSwitcher(isAdult: true),
-            const SizedBox(height: 12),
-            _buildSearchBar(),
-            const SizedBox(height: 16),
-            _buildUrgentBanner(),
-            const SizedBox(height: 20),
-            _buildSectionTitle('Adult Care Services'),
-            const SizedBox(height: 12),
-            _buildServiceGrid(),
-          ],
-        ),
+@override
+Widget build(BuildContext context) {
+  return Scaffold(
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+        children: [
+          _buildHeader(),
+          const SizedBox(height: 12),
+          const CareModeSwitcher(isAdult: true),
+          const SizedBox(height: 12),
+          _buildSearchBar(),
+          const SizedBox(height: 16),
+          _buildUrgentBanner(),
+          const SizedBox(height: 20),
+          _buildSectionTitle('Adult Care Services'),
+          const SizedBox(height: 12),
+          _buildServiceGrid(),
+        ],
       ),
-      bottomNavigationBar: _buildBottomNav(),
-    );
-  }
+    ),
+    bottomNavigationBar: _buildBottomNav(),
+  );
+}
 
   Widget _buildHeader() {
     return Column(
