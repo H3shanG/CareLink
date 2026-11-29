@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -21,11 +22,11 @@ class EmergencyTransportScreen extends StatelessWidget {
         if (snapshot.hasError || snapshot.data == null) {
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Emergency Transport'),
+              title: Text(AppLocalizations.of(context)!.emergencyBatch1),
               backgroundColor: const Color(0xFFFFE7EA),
             ),
-            body: const Center(
-              child: Text('Please log in to access demo requests.'),
+            body: Center(
+              child: Text(AppLocalizations.of(context)!.emergencyBatch2),
             ),
           );
         }
@@ -183,23 +184,25 @@ class _EmergencyTransportContentState
 
       _showMessage(
         requestId != null
-            ? 'Demo request updated successfully!'
-            : 'Demo request saved to history only!',
+            ? AppLocalizations.of(context)!.emergencyBatch3
+            : AppLocalizations.of(context)!.emergencyBatch4,
       );
     } on FirebaseException catch (e) {
       debugPrint('Emergency transport Firebase error: ${e.code}');
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied. Check Firebase rules.'
-            : 'Unable to save demo request.',
+            ? AppLocalizations.of(context)!.emergencyBatch5
+            : AppLocalizations.of(context)!.emergencyBatch6,
       );
     } on ArgumentError catch (e) {
-      _showMessage(e.message?.toString() ?? 'Invalid request details.');
+      _showMessage(
+        e.message?.toString() ?? AppLocalizations.of(context)!.emergencyBatch7,
+      );
     } on StateError catch (e) {
       _showMessage(e.message);
     } catch (_) {
-      _showMessage('Something went wrong. Please try again.');
+      _showMessage(AppLocalizations.of(context)!.emergencyBatch8);
     } finally {
       if (mounted) {
         setState(() {
@@ -220,23 +223,23 @@ class _EmergencyTransportContentState
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Delete Request'),
-          content: const Text(
-            'Are you sure you want to delete '
-            'this demo transport request?',
-          ),
+          title: Text(AppLocalizations.of(context)!.emergencyBatch9),
+          content: Text(AppLocalizations.of(context)!.emergencyBatch10),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, false);
               },
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context)!.emergencyBatch11),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, true);
               },
-              child: const Text('Delete', style: TextStyle(color: Colors.red)),
+              child: Text(
+                AppLocalizations.of(context)!.emergencyBatch12,
+                style: TextStyle(color: Colors.red),
+              ),
             ),
           ],
         );
@@ -260,19 +263,19 @@ class _EmergencyTransportContentState
         _clearForm();
       }
 
-      _showMessage('Demo request deleted!');
+      _showMessage(AppLocalizations.of(context)!.emergencyBatch13);
     } on FirebaseException catch (e) {
       debugPrint('Emergency transport delete error: ${e.code}');
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied.'
-            : 'Unable to delete request.',
+            ? AppLocalizations.of(context)!.emergencyBatch14
+            : AppLocalizations.of(context)!.emergencyBatch15,
       );
     } on StateError catch (e) {
       _showMessage(e.message);
     } catch (_) {
-      _showMessage('Unable to delete demo request.');
+      _showMessage(AppLocalizations.of(context)!.emergencyBatch16);
     } finally {
       if (mounted) {
         setState(() {
@@ -291,7 +294,7 @@ class _EmergencyTransportContentState
       return value.toDate().toLocal().toString().substring(0, 16);
     }
 
-    return 'Pending synchronization';
+    return AppLocalizations.of(context)!.emergencyBatch17;
   }
 
   // ==========================================
@@ -302,7 +305,7 @@ class _EmergencyTransportContentState
     final contact = value?.trim() ?? '';
 
     if (contact.isEmpty) {
-      return 'Please enter contact number';
+      return AppLocalizations.of(context)!.emergencyBatch18;
     }
 
     final validPhone = RegExp(r'^\+?[0-9][0-9\s-]*$').hasMatch(contact);
@@ -313,7 +316,7 @@ class _EmergencyTransportContentState
         digitCount < 7 ||
         digitCount > 15 ||
         contact.length > 30) {
-      return 'Please enter a valid contact number';
+      return AppLocalizations.of(context)!.emergencyBatch19;
     }
 
     return null;
@@ -334,13 +337,12 @@ class _EmergencyTransportContentState
             debugPrint('Emergency request history error: ${error.code}');
           }
 
-          return const Padding(
-            padding: EdgeInsets.all(12),
+          return Padding(
+            padding: const EdgeInsets.all(12),
             child: Text(
-              'Unable to load request history. '
-              'Check your connection and Firebase permissions.',
+              AppLocalizations.of(context)!.emergencyBatch20,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.red),
+              style: const TextStyle(color: Colors.red),
             ),
           );
         }
@@ -375,8 +377,8 @@ class _EmergencyTransportContentState
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Request History',
+            Text(
+              AppLocalizations.of(context)!.emergencyBatch21,
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
 
@@ -394,7 +396,7 @@ class _EmergencyTransportContentState
                     children: [
                       IconButton(
                         icon: const Icon(Icons.edit, color: Colors.blue),
-                        tooltip: 'Edit Request',
+                        tooltip: AppLocalizations.of(context)!.emergencyBatch22,
                         onPressed: _isBusy
                             ? null
                             : () {
@@ -404,7 +406,7 @@ class _EmergencyTransportContentState
 
                       IconButton(
                         icon: const Icon(Icons.delete, color: Colors.red),
-                        tooltip: 'Delete Request',
+                        tooltip: AppLocalizations.of(context)!.emergencyBatch9,
                         onPressed: _isBusy
                             ? null
                             : () {
@@ -414,21 +416,27 @@ class _EmergencyTransportContentState
                     ],
                   ),
 
-                  title: Text('Pickup: ${request['location'] ?? ''}'),
+                  title: Text(
+                    '${AppLocalizations.of(context)!.emergencyBatch23} ${request['location'] ?? ''}',
+                  ),
 
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Contact: ${request['contact'] ?? ''}'),
-
-                      Text('Details: ${request['details'] ?? ''}'),
+                      Text(
+                        '${AppLocalizations.of(context)!.emergencyBatch24} ${request['contact'] ?? ''}',
+                      ),
 
                       Text(
-                        'Submitted: '
+                        '${AppLocalizations.of(context)!.emergencyBatch25} ${request['details'] ?? ''}',
+                      ),
+
+                      Text(
+                        '${AppLocalizations.of(context)!.emergencyBatch26} '
                         '${_formatDate(request['createdAt'])}',
                       ),
 
-                      const Text('Status: Demo Only'),
+                      Text(AppLocalizations.of(context)!.emergencyBatch27),
                     ],
                   ),
                 ),
@@ -448,7 +456,7 @@ class _EmergencyTransportContentState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Emergency Transport'),
+        title: Text(AppLocalizations.of(context)!.emergencyBatch1),
         backgroundColor: const Color(0xFFFFE7EA),
       ),
 
@@ -466,20 +474,16 @@ class _EmergencyTransportContentState
 
               const SizedBox(height: 12),
 
-              const Text(
-                'Emergency Transport Request',
+              Text(
+                AppLocalizations.of(context)!.emergencyBatch28,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 12),
 
-              const Text(
-                'DEMO ONLY - This form does not contact '
-                'an ambulance or emergency service. '
-                'For a real emergency in Sri Lanka, '
-                'call 1990 directly. '
-                'Use fictional information only.',
+              Text(
+                AppLocalizations.of(context)!.emergencyBatch29,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.red,
@@ -494,19 +498,19 @@ class _EmergencyTransportContentState
                 controller: _locationController,
                 enabled: !_isBusy,
 
-                decoration: const InputDecoration(
-                  labelText: 'Pickup Location',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.emergencyBatch30,
                   prefixIcon: Icon(Icons.location_on),
                   border: OutlineInputBorder(),
                 ),
 
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'Please enter pickup location';
+                    return AppLocalizations.of(context)!.emergencyBatch31;
                   }
 
                   if (value.trim().length > 500) {
-                    return 'Pickup location is too long';
+                    return AppLocalizations.of(context)!.emergencyBatch32;
                   }
 
                   return null;
@@ -521,8 +525,8 @@ class _EmergencyTransportContentState
                 enabled: !_isBusy,
                 keyboardType: TextInputType.phone,
 
-                decoration: const InputDecoration(
-                  labelText: 'Contact Number',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.emergencyBatch33,
                   prefixIcon: Icon(Icons.phone),
                   border: OutlineInputBorder(),
                 ),
@@ -538,15 +542,15 @@ class _EmergencyTransportContentState
                 enabled: !_isBusy,
                 maxLines: 3,
 
-                decoration: const InputDecoration(
-                  labelText: 'Emergency Details (Optional)',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.emergencyBatch34,
                   prefixIcon: Icon(Icons.description),
                   border: OutlineInputBorder(),
                 ),
 
                 validator: (value) {
                   if ((value?.trim().length ?? 0) > 2000) {
-                    return 'Emergency details are too long';
+                    return AppLocalizations.of(context)!.emergencyBatch35;
                   }
 
                   return null;
@@ -563,10 +567,10 @@ class _EmergencyTransportContentState
 
                 label: Text(
                   _isBusy
-                      ? 'Saving...'
+                      ? AppLocalizations.of(context)!.emergencyBatch36
                       : _editingRequestId == null
-                      ? 'Submit Demo Request'
-                      : 'Save Changes',
+                      ? AppLocalizations.of(context)!.emergencyBatch37
+                      : AppLocalizations.of(context)!.emergencyBatch38,
                 ),
 
                 style: ElevatedButton.styleFrom(
@@ -580,7 +584,7 @@ class _EmergencyTransportContentState
               if (_editingRequestId != null)
                 TextButton(
                   onPressed: _isBusy ? null : _clearForm,
-                  child: const Text('Cancel Editing'),
+                  child: Text(AppLocalizations.of(context)!.emergencyBatch39),
                 ),
 
               if (_isBusy)

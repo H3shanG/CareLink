@@ -1256,4 +1256,145 @@ class AppLocalizationsSi extends AppLocalizations {
   String pharmacyMessage7(String value) {
     return 'ඖෂධ අතර \"$value\" සොයන්න';
   }
+
+  @override
+  String get emergencyBatch1 => 'හදිසි ප්‍රවාහනය';
+
+  @override
+  String get emergencyBatch2 => 'ආදර්ශ ඉල්ලීම් සඳහා පිවිසෙන්න.';
+
+  @override
+  String get emergencyBatch3 => 'ආදර්ශ ඉල්ලීම යාවත්කාලීන විය!';
+
+  @override
+  String get emergencyBatch4 => 'ආදර්ශ ඉල්ලීම ඉතිහාසයට පමණක් සුරැකිණි!';
+
+  @override
+  String get emergencyBatch5 => 'අවසර නැත. Firebase නීති පරීක්ෂා කරන්න.';
+
+  @override
+  String get emergencyBatch6 => 'ආදර්ශ ඉල්ලීම සුරැකිය නොහැක.';
+
+  @override
+  String get emergencyBatch7 => 'වලංගු නොවන ඉල්ලීම් විස්තර.';
+
+  @override
+  String get emergencyBatch8 => 'දෝෂයක් ඇති විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get emergencyBatch9 => 'ඉල්ලීම මකන්න';
+
+  @override
+  String get emergencyBatch10 =>
+      'මෙම ආදර්ශ ප්‍රවාහන ඉල්ලීම මකා දැමීමට අවශ්‍යද?';
+
+  @override
+  String get emergencyBatch11 => 'අවලංගු කරන්න';
+
+  @override
+  String get emergencyBatch12 => 'මකන්න';
+
+  @override
+  String get emergencyBatch13 => 'ආදර්ශ ඉල්ලීම මකා දැමිණි!';
+
+  @override
+  String get emergencyBatch14 => 'අවසර නැත.';
+
+  @override
+  String get emergencyBatch15 => 'ඉල්ලීම මැකිය නොහැක.';
+
+  @override
+  String get emergencyBatch16 => 'ආදර්ශ ඉල්ලීම මැකිය නොහැක.';
+
+  @override
+  String get emergencyBatch17 => 'සමමුහුර්ත කිරීම අපේක්ෂිතයි';
+
+  @override
+  String get emergencyBatch18 => 'සම්බන්ධතා අංකය ඇතුළත් කරන්න';
+
+  @override
+  String get emergencyBatch19 => 'වලංගු සම්බන්ධතා අංකයක් ඇතුළත් කරන්න';
+
+  @override
+  String get emergencyBatch20 =>
+      'ඉල්ලීම් ඉතිහාසය පූරණය කළ නොහැක. සම්බන්ධතාවය සහ Firebase අවසර පරීක්ෂා කරන්න.';
+
+  @override
+  String get emergencyBatch21 => 'ඉල්ලීම් ඉතිහාසය';
+
+  @override
+  String get emergencyBatch22 => 'ඉල්ලීම සංස්කරණය කරන්න';
+
+  @override
+  String get emergencyBatch23 => 'රැගෙන යන ස්ථානය:';
+
+  @override
+  String get emergencyBatch24 => 'සම්බන්ධතාවය:';
+
+  @override
+  String get emergencyBatch25 => 'විස්තර:';
+
+  @override
+  String get emergencyBatch26 => 'ඉදිරිපත් කළ දිනය:';
+
+  @override
+  String get emergencyBatch27 => 'තත්ත්වය: ආදර්ශයක් පමණි';
+
+  @override
+  String get emergencyBatch28 => 'හදිසි ප්‍රවාහන ඉල්ලීම';
+
+  @override
+  String get emergencyBatch29 =>
+      'ආදර්ශයක් පමණි - මෙම පෝරමය ගිලන් රථයක් හෝ හදිසි සේවාවක් සම්බන්ධ කරන්නේ නැත. ශ්‍රී ලංකාවේ සැබෑ හදිසි අවස්ථාවකදී 1990 අංකයට සෘජුව අමතන්න. මනඃකල්පිත තොරතුරු පමණක් භාවිත කරන්න.';
+
+  @override
+  String get emergencyBatch30 => 'රැගෙන යන ස්ථානය';
+
+  @override
+  String get emergencyBatch31 => 'රැගෙන යන ස්ථානය ඇතුළත් කරන්න';
+
+  @override
+  String get emergencyBatch32 => 'ස්ථානයේ විස්තර දිග වැඩියි';
+
+  @override
+  String get emergencyBatch33 => 'සම්බන්ධතා අංකය';
+
+  @override
+  String get emergencyBatch34 => 'හදිසි අවස්ථා විස්තර (විකල්ප)';
+
+  @override
+  String get emergencyBatch35 => 'හදිසි අවස්ථා විස්තර දිග වැඩියි';
+
+  @override
+  String get emergencyBatch36 => 'සුරකිමින්...';
+
+  @override
+  String get emergencyBatch37 => 'ආදර්ශ ඉල්ලීම යවන්න';
+
+  @override
+  String get emergencyBatch38 => 'වෙනස්කම් සුරකින්න';
+
+  @override
+  String get emergencyBatch39 => 'සංස්කරණය අවලංගු කරන්න';
+
+  @override
+  String get emergencyBatch40 => 'ජාතික රෝහල\nකොළඹ';
+
+  @override
+  String get emergencyBatch41 => 'ගිලන් රථය පැමිණෙමින් ඇත';
+
+  @override
+  String get emergencyBatch42 => 'මිනිත්තු 5 ක් දුරින්';
+
+  @override
+  String get emergencyBatch43 => 'සජීවී';
+
+  @override
+  String get emergencyBatch44 => 'ගිලන් රථය  •  WP ABC 1234';
+
+  @override
+  String get emergencyBatch45 => 'අමතන්න';
+
+  @override
+  String get emergencyBatch46 => 'පණිවිඩය';
 }

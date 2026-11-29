@@ -1281,4 +1281,147 @@ class AppLocalizationsTa extends AppLocalizations {
   String pharmacyMessage7(String value) {
     return 'மருந்துகளில் \"$value\" தேடுங்கள்';
   }
+
+  @override
+  String get emergencyBatch1 => 'அவசர போக்குவரத்து';
+
+  @override
+  String get emergencyBatch2 => 'மாதிரி கோரிக்கைகளை அணுக உள்நுழையவும்.';
+
+  @override
+  String get emergencyBatch3 => 'மாதிரி கோரிக்கை புதுப்பிக்கப்பட்டது!';
+
+  @override
+  String get emergencyBatch4 =>
+      'மாதிரி கோரிக்கை வரலாற்றில் மட்டும் சேமிக்கப்பட்டது!';
+
+  @override
+  String get emergencyBatch5 =>
+      'அனுமதி மறுக்கப்பட்டது. Firebase விதிகளைச் சரிபார்க்கவும்.';
+
+  @override
+  String get emergencyBatch6 => 'மாதிரி கோரிக்கையைச் சேமிக்க முடியவில்லை.';
+
+  @override
+  String get emergencyBatch7 => 'தவறான கோரிக்கை விவரங்கள்.';
+
+  @override
+  String get emergencyBatch8 => 'பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get emergencyBatch9 => 'கோரிக்கையை நீக்கு';
+
+  @override
+  String get emergencyBatch10 =>
+      'இந்த மாதிரி போக்குவரத்து கோரிக்கையை நீக்க விரும்புகிறீர்களா?';
+
+  @override
+  String get emergencyBatch11 => 'ரத்துசெய்';
+
+  @override
+  String get emergencyBatch12 => 'நீக்கு';
+
+  @override
+  String get emergencyBatch13 => 'மாதிரி கோரிக்கை நீக்கப்பட்டது!';
+
+  @override
+  String get emergencyBatch14 => 'அனுமதி மறுக்கப்பட்டது.';
+
+  @override
+  String get emergencyBatch15 => 'கோரிக்கையை நீக்க முடியவில்லை.';
+
+  @override
+  String get emergencyBatch16 => 'மாதிரி கோரிக்கையை நீக்க முடியவில்லை.';
+
+  @override
+  String get emergencyBatch17 => 'ஒத்திசைவு நிலுவையில் உள்ளது';
+
+  @override
+  String get emergencyBatch18 => 'தொடர்பு எண்ணை உள்ளிடவும்';
+
+  @override
+  String get emergencyBatch19 => 'சரியான தொடர்பு எண்ணை உள்ளிடவும்';
+
+  @override
+  String get emergencyBatch20 =>
+      'கோரிக்கை வரலாற்றை ஏற்ற முடியவில்லை. இணைப்பையும் Firebase அனுமதிகளையும் சரிபார்க்கவும்.';
+
+  @override
+  String get emergencyBatch21 => 'கோரிக்கை வரலாறு';
+
+  @override
+  String get emergencyBatch22 => 'கோரிக்கையைத் திருத்து';
+
+  @override
+  String get emergencyBatch23 => 'ஏற்றும் இடம்:';
+
+  @override
+  String get emergencyBatch24 => 'தொடர்பு:';
+
+  @override
+  String get emergencyBatch25 => 'விவரங்கள்:';
+
+  @override
+  String get emergencyBatch26 => 'சமர்ப்பித்த தேதி:';
+
+  @override
+  String get emergencyBatch27 => 'நிலை: மாதிரி மட்டும்';
+
+  @override
+  String get emergencyBatch28 => 'அவசர போக்குவரத்து கோரிக்கை';
+
+  @override
+  String get emergencyBatch29 =>
+      'மாதிரி மட்டும் - இந்தப் படிவம் ஆம்புலன்ஸ் அல்லது அவசர சேவையைத் தொடர்புகொள்ளாது. இலங்கையில் உண்மையான அவசரநிலையில் 1990 எண்ணை நேரடியாக அழைக்கவும். கற்பனைத் தகவல்களை மட்டும் பயன்படுத்தவும்.';
+
+  @override
+  String get emergencyBatch30 => 'ஏற்றும் இடம்';
+
+  @override
+  String get emergencyBatch31 => 'ஏற்றும் இடத்தை உள்ளிடவும்';
+
+  @override
+  String get emergencyBatch32 => 'இடத்தின் விவரம் மிக நீளமானது';
+
+  @override
+  String get emergencyBatch33 => 'தொடர்பு எண்';
+
+  @override
+  String get emergencyBatch34 => 'அவசர விவரங்கள் (விருப்பம்)';
+
+  @override
+  String get emergencyBatch35 => 'அவசர விவரங்கள் மிக நீளமானவை';
+
+  @override
+  String get emergencyBatch36 => 'சேமிக்கிறது...';
+
+  @override
+  String get emergencyBatch37 => 'மாதிரி கோரிக்கையைச் சமர்ப்பி';
+
+  @override
+  String get emergencyBatch38 => 'மாற்றங்களைச் சேமி';
+
+  @override
+  String get emergencyBatch39 => 'திருத்தத்தை ரத்துசெய்';
+
+  @override
+  String get emergencyBatch40 => 'தேசிய மருத்துவமனை\nகொழும்பு';
+
+  @override
+  String get emergencyBatch41 => 'ஆம்புலன்ஸ் வந்துகொண்டிருக்கிறது';
+
+  @override
+  String get emergencyBatch42 => '5 நிமிட தூரத்தில்';
+
+  @override
+  String get emergencyBatch43 => 'நேரலை';
+
+  @override
+  String get emergencyBatch44 => 'ஆம்புலன்ஸ்  •  WP ABC 1234';
+
+  @override
+  String get emergencyBatch45 => 'அழை';
+
+  @override
+  String get emergencyBatch46 => 'செய்தி';
 }

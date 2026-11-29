@@ -1260,4 +1260,145 @@ class AppLocalizationsEn extends AppLocalizations {
   String pharmacyMessage7(String value) {
     return 'Search \"$value\" in medicines';
   }
+
+  @override
+  String get emergencyBatch1 => 'Emergency Transport';
+
+  @override
+  String get emergencyBatch2 => 'Please log in to access demo requests.';
+
+  @override
+  String get emergencyBatch3 => 'Demo request updated successfully!';
+
+  @override
+  String get emergencyBatch4 => 'Demo request saved to history only!';
+
+  @override
+  String get emergencyBatch5 => 'Permission denied. Check Firebase rules.';
+
+  @override
+  String get emergencyBatch6 => 'Unable to save demo request.';
+
+  @override
+  String get emergencyBatch7 => 'Invalid request details.';
+
+  @override
+  String get emergencyBatch8 => 'Something went wrong. Please try again.';
+
+  @override
+  String get emergencyBatch9 => 'Delete Request';
+
+  @override
+  String get emergencyBatch10 =>
+      'Are you sure you want to delete this demo transport request?';
+
+  @override
+  String get emergencyBatch11 => 'Cancel';
+
+  @override
+  String get emergencyBatch12 => 'Delete';
+
+  @override
+  String get emergencyBatch13 => 'Demo request deleted!';
+
+  @override
+  String get emergencyBatch14 => 'Permission denied.';
+
+  @override
+  String get emergencyBatch15 => 'Unable to delete request.';
+
+  @override
+  String get emergencyBatch16 => 'Unable to delete demo request.';
+
+  @override
+  String get emergencyBatch17 => 'Pending synchronization';
+
+  @override
+  String get emergencyBatch18 => 'Please enter contact number';
+
+  @override
+  String get emergencyBatch19 => 'Please enter a valid contact number';
+
+  @override
+  String get emergencyBatch20 =>
+      'Unable to load request history. Check your connection and Firebase permissions.';
+
+  @override
+  String get emergencyBatch21 => 'Request History';
+
+  @override
+  String get emergencyBatch22 => 'Edit Request';
+
+  @override
+  String get emergencyBatch23 => 'Pickup:';
+
+  @override
+  String get emergencyBatch24 => 'Contact:';
+
+  @override
+  String get emergencyBatch25 => 'Details:';
+
+  @override
+  String get emergencyBatch26 => 'Submitted:';
+
+  @override
+  String get emergencyBatch27 => 'Status: Demo Only';
+
+  @override
+  String get emergencyBatch28 => 'Emergency Transport Request';
+
+  @override
+  String get emergencyBatch29 =>
+      'DEMO ONLY - This form does not contact an ambulance or emergency service. For a real emergency in Sri Lanka, call 1990 directly. Use fictional information only.';
+
+  @override
+  String get emergencyBatch30 => 'Pickup Location';
+
+  @override
+  String get emergencyBatch31 => 'Please enter pickup location';
+
+  @override
+  String get emergencyBatch32 => 'Pickup location is too long';
+
+  @override
+  String get emergencyBatch33 => 'Contact Number';
+
+  @override
+  String get emergencyBatch34 => 'Emergency Details (Optional)';
+
+  @override
+  String get emergencyBatch35 => 'Emergency details are too long';
+
+  @override
+  String get emergencyBatch36 => 'Saving...';
+
+  @override
+  String get emergencyBatch37 => 'Submit Demo Request';
+
+  @override
+  String get emergencyBatch38 => 'Save Changes';
+
+  @override
+  String get emergencyBatch39 => 'Cancel Editing';
+
+  @override
+  String get emergencyBatch40 => 'National Hospital\nColombo';
+
+  @override
+  String get emergencyBatch41 => 'Ambulance on the way';
+
+  @override
+  String get emergencyBatch42 => '5 min away';
+
+  @override
+  String get emergencyBatch43 => 'Live';
+
+  @override
+  String get emergencyBatch44 => 'Ambulance  •  WP ABC 1234';
+
+  @override
+  String get emergencyBatch45 => 'Call';
+
+  @override
+  String get emergencyBatch46 => 'Message';
 }

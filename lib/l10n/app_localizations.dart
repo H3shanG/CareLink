@@ -2487,6 +2487,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search \"{value}\" in medicines'**
   String pharmacyMessage7(String value);
+
+  /// No description provided for @emergencyBatch1.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Transport'**
+  String get emergencyBatch1;
+
+  /// No description provided for @emergencyBatch2.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to access demo requests.'**
+  String get emergencyBatch2;
+
+  /// No description provided for @emergencyBatch3.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo request updated successfully!'**
+  String get emergencyBatch3;
+
+  /// No description provided for @emergencyBatch4.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo request saved to history only!'**
+  String get emergencyBatch4;
+
+  /// No description provided for @emergencyBatch5.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied. Check Firebase rules.'**
+  String get emergencyBatch5;
+
+  /// No description provided for @emergencyBatch6.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save demo request.'**
+  String get emergencyBatch6;
+
+  /// No description provided for @emergencyBatch7.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid request details.'**
+  String get emergencyBatch7;
+
+  /// No description provided for @emergencyBatch8.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get emergencyBatch8;
+
+  /// No description provided for @emergencyBatch9.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Request'**
+  String get emergencyBatch9;
+
+  /// No description provided for @emergencyBatch10.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this demo transport request?'**
+  String get emergencyBatch10;
+
+  /// No description provided for @emergencyBatch11.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get emergencyBatch11;
+
+  /// No description provided for @emergencyBatch12.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get emergencyBatch12;
+
+  /// No description provided for @emergencyBatch13.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo request deleted!'**
+  String get emergencyBatch13;
+
+  /// No description provided for @emergencyBatch14.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied.'**
+  String get emergencyBatch14;
+
+  /// No description provided for @emergencyBatch15.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to delete request.'**
+  String get emergencyBatch15;
+
+  /// No description provided for @emergencyBatch16.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to delete demo request.'**
+  String get emergencyBatch16;
+
+  /// No description provided for @emergencyBatch17.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending synchronization'**
+  String get emergencyBatch17;
+
+  /// No description provided for @emergencyBatch18.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter contact number'**
+  String get emergencyBatch18;
+
+  /// No description provided for @emergencyBatch19.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid contact number'**
+  String get emergencyBatch19;
+
+  /// No description provided for @emergencyBatch20.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load request history. Check your connection and Firebase permissions.'**
+  String get emergencyBatch20;
+
+  /// No description provided for @emergencyBatch21.
+  ///
+  /// In en, this message translates to:
+  /// **'Request History'**
+  String get emergencyBatch21;
+
+  /// No description provided for @emergencyBatch22.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Request'**
+  String get emergencyBatch22;
+
+  /// No description provided for @emergencyBatch23.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup:'**
+  String get emergencyBatch23;
+
+  /// No description provided for @emergencyBatch24.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact:'**
+  String get emergencyBatch24;
+
+  /// No description provided for @emergencyBatch25.
+  ///
+  /// In en, this message translates to:
+  /// **'Details:'**
+  String get emergencyBatch25;
+
+  /// No description provided for @emergencyBatch26.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted:'**
+  String get emergencyBatch26;
+
+  /// No description provided for @emergencyBatch27.
+  ///
+  /// In en, this message translates to:
+  /// **'Status: Demo Only'**
+  String get emergencyBatch27;
+
+  /// No description provided for @emergencyBatch28.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Transport Request'**
+  String get emergencyBatch28;
+
+  /// No description provided for @emergencyBatch29.
+  ///
+  /// In en, this message translates to:
+  /// **'DEMO ONLY - This form does not contact an ambulance or emergency service. For a real emergency in Sri Lanka, call 1990 directly. Use fictional information only.'**
+  String get emergencyBatch29;
+
+  /// No description provided for @emergencyBatch30.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup Location'**
+  String get emergencyBatch30;
+
+  /// No description provided for @emergencyBatch31.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter pickup location'**
+  String get emergencyBatch31;
+
+  /// No description provided for @emergencyBatch32.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup location is too long'**
+  String get emergencyBatch32;
+
+  /// No description provided for @emergencyBatch33.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Number'**
+  String get emergencyBatch33;
+
+  /// No description provided for @emergencyBatch34.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Details (Optional)'**
+  String get emergencyBatch34;
+
+  /// No description provided for @emergencyBatch35.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency details are too long'**
+  String get emergencyBatch35;
+
+  /// No description provided for @emergencyBatch36.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get emergencyBatch36;
+
+  /// No description provided for @emergencyBatch37.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Demo Request'**
+  String get emergencyBatch37;
+
+  /// No description provided for @emergencyBatch38.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get emergencyBatch38;
+
+  /// No description provided for @emergencyBatch39.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Editing'**
+  String get emergencyBatch39;
+
+  /// No description provided for @emergencyBatch40.
+  ///
+  /// In en, this message translates to:
+  /// **'National Hospital\nColombo'**
+  String get emergencyBatch40;
+
+  /// No description provided for @emergencyBatch41.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambulance on the way'**
+  String get emergencyBatch41;
+
+  /// No description provided for @emergencyBatch42.
+  ///
+  /// In en, this message translates to:
+  /// **'5 min away'**
+  String get emergencyBatch42;
+
+  /// No description provided for @emergencyBatch43.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get emergencyBatch43;
+
+  /// No description provided for @emergencyBatch44.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambulance  •  WP ABC 1234'**
+  String get emergencyBatch44;
+
+  /// No description provided for @emergencyBatch45.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get emergencyBatch45;
+
+  /// No description provided for @emergencyBatch46.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get emergencyBatch46;
 }
 
 class _AppLocalizationsDelegate

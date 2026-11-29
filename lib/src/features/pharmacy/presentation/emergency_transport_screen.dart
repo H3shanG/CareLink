@@ -1,10 +1,10 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/launcher_helper.dart';
-
 
 const Color _kDanger = Color(0xFFE53935);
 const Color _kGreen = Color(0xFF2E9E5B);
@@ -31,11 +31,14 @@ class AdultEmergencyTransportScreen extends StatelessWidget {
         elevation: 0,
         foregroundColor: AppColors.textPrimary,
         centerTitle: true,
-        title: Text('Emergency Transport',
-            style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary)),
+        title: Text(
+          AppLocalizations.of(context)!.emergencyBatch1,
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+            color: AppColors.textPrimary,
+          ),
+        ),
       ),
       body: Column(
         children: [
@@ -103,17 +106,25 @@ class _MapArea extends StatelessWidget {
                     BoxShadow(color: Color(0x33000000), blurRadius: 6),
                   ],
                 ),
-                child: const Icon(Icons.local_shipping, color: Colors.white, size: 22),
+                child: const Icon(
+                  Icons.local_shipping,
+                  color: Colors.white,
+                  size: 22,
+                ),
               ),
             ),
             Marker(
               point: _hospitalPos,
-              width: 130,
-              height: 76,
+              width: 170,
+              height: 110,
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(8),
@@ -121,9 +132,14 @@ class _MapArea extends StatelessWidget {
                         BoxShadow(color: Color(0x22000000), blurRadius: 6),
                       ],
                     ),
-                    child: const Text('National Hospital\nColombo',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+                    child: Text(
+                      AppLocalizations.of(context)!.emergencyBatch40,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                   const Icon(Icons.location_on, color: _kDanger, size: 32),
                 ],
@@ -132,9 +148,7 @@ class _MapArea extends StatelessWidget {
           ],
         ),
         const RichAttributionWidget(
-          attributions: [
-            TextSourceAttribution('OpenStreetMap contributors'),
-          ],
+          attributions: [TextSourceAttribution('OpenStreetMap contributors')],
         ),
       ],
     );
@@ -149,7 +163,11 @@ class _BottomPanel extends StatelessWidget {
       decoration: const BoxDecoration(
         color: Colors.white,
         boxShadow: [
-          BoxShadow(color: Color(0x1A000000), blurRadius: 12, offset: Offset(0, -3)),
+          BoxShadow(
+            color: Color(0x1A000000),
+            blurRadius: 12,
+            offset: Offset(0, -3),
+          ),
         ],
       ),
       child: SafeArea(
@@ -168,34 +186,51 @@ class _BottomPanel extends StatelessWidget {
                   const CircleAvatar(
                     radius: 20,
                     backgroundColor: _kGreen,
-                    child: Icon(Icons.local_shipping, color: Colors.white, size: 20),
+                    child: Icon(
+                      Icons.local_shipping,
+                      color: Colors.white,
+                      size: 20,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Ambulance on the way',
-                            style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.textPrimary)),
-                        Text('5 min away',
-                            style: TextStyle(
-                                fontSize: 13, color: AppColors.textSecondary)),
+                        Text(
+                          AppLocalizations.of(context)!.emergencyBatch41,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        Text(
+                          AppLocalizations.of(context)!.emergencyBatch42,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                       ],
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFDDF1E5),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Text('Live',
-                        style: TextStyle(
-                            color: _kGreen,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600)),
+                    child: Text(
+                      AppLocalizations.of(context)!.emergencyBatch43,
+                      style: TextStyle(
+                        color: _kGreen,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -213,23 +248,38 @@ class _BottomPanel extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(_driverName,
-                          style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.textPrimary)),
+                      Text(
+                        _driverName,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
                       Row(
                         children: [
-                          const Icon(Icons.star, size: 14, color: Color(0xFFFFB300)),
+                          const Icon(
+                            Icons.star,
+                            size: 14,
+                            color: Color(0xFFFFB300),
+                          ),
                           const SizedBox(width: 3),
-                          Text('4.8 (210)',
-                              style: TextStyle(
-                                  fontSize: 12, color: AppColors.textSecondary)),
+                          Text(
+                            '4.8 (210)',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
                         ],
                       ),
-                      Text('Ambulance  •  WP ABC 1234',
-                          style: TextStyle(
-                              fontSize: 12, color: AppColors.textSecondary)),
+                      Text(
+                        AppLocalizations.of(context)!.emergencyBatch44,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -242,13 +292,14 @@ class _BottomPanel extends StatelessWidget {
                   child: OutlinedButton.icon(
                     onPressed: () => callNumber(context, _driverPhone),
                     icon: const Icon(Icons.call, size: 18),
-                    label: const Text('Call'),
+                    label: Text(AppLocalizations.of(context)!.emergencyBatch45),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.primary,
                       side: BorderSide(color: AppColors.primary),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12)),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                   ),
                 ),
@@ -257,13 +308,14 @@ class _BottomPanel extends StatelessWidget {
                   child: OutlinedButton.icon(
                     onPressed: () => messageNumber(context, _driverPhone),
                     icon: const Icon(Icons.message_outlined, size: 18),
-                    label: const Text('Message'),
+                    label: Text(AppLocalizations.of(context)!.emergencyBatch46),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.primary,
                       side: BorderSide(color: AppColors.primary),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12)),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                   ),
                 ),
