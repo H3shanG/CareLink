@@ -416,5 +416,98 @@
         "type": "String"
       }
     }
+  },
+  "pharmacyBatch1": "All Pharmacies",
+  "pharmacyBatch2": "Search pharmacy...",
+  "pharmacyBatch3": "No pharmacies found",
+  "pharmacyBatch4": "My Orders",
+  "pharmacyBatch5": "No orders yet",
+  "pharmacyBatch6": "View",
+  "pharmacyBatch7": "Search Medicine",
+  "pharmacyBatch8": "Search medicine...",
+  "pharmacyBatch9": "No medicines found",
+  "pharmacyBatch10": "In stock",
+  "pharmacyBatch11": "Out of stock",
+  "pharmacyBatch12": "Order",
+  "pharmacyBatch13": "Quantity",
+  "pharmacyBatch14": "Delivery address",
+  "pharmacyBatch15": "Enter delivery address",
+  "pharmacyBatch16": "Contact number",
+  "pharmacyBatch17": "Enter contact number",
+  "pharmacyBatch18": "Enter a valid number",
+  "pharmacyBatch19": "Total",
+  "pharmacyBatch20": "Confirm Order",
+  "pharmacyBatch21": "Call",
+  "pharmacyBatch22": "Could not load demo data",
+  "pharmacyBatch23": "Medicine & Pharmacy",
+  "pharmacyBatch24": "Colombo, Sri Lanka",
+  "pharmacyBatch25": "Search medicine, pharmacy...",
+  "pharmacyBatch26": "Nearby Pharmacies",
+  "pharmacyBatch27": "See All",
+  "pharmacyBatch28": "Could not load pharmacies",
+  "pharmacyBatch29": "No pharmacies yet",
+  "pharmacyBatch30": "Load demo pharmacies",
+  "pharmacyBatch31": "All",
+  "pharmacyBatch32": "Nearby",
+  "pharmacyBatch33": "Express Delivery",
+  "pharmacyBatch34": "Open 24/7",
+  "pharmacyBatch35": "Open now",
+  "pharmacyBatch36": "Closed",
+  "pharmacyBatch37": "Placed",
+  "pharmacyMessage1": "{value} pharmacies found",
+  "@pharmacyMessage1": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyMessage2": "{value} result(s)",
+  "@pharmacyMessage2": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyMessage3": "Deliver to: {value}",
+  "@pharmacyMessage3": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyMessage4": "Contact: {value}",
+  "@pharmacyMessage4": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyMessage5": "Order {value} placed",
+  "@pharmacyMessage5": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyMessage6": "Order {value}",
+  "@pharmacyMessage6": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyMessage7": "Search \"{value}\" in medicines",
+  "@pharmacyMessage7": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

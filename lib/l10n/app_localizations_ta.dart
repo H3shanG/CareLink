@@ -1135,4 +1135,150 @@ class AppLocalizationsTa extends AppLocalizations {
   String donationBatch96(String name) {
     return 'நன்றி, $name!\n\nஉங்கள் பதிவு சேமிக்கப்பட்டது.';
   }
+
+  @override
+  String get pharmacyBatch1 => 'அனைத்து மருந்தகங்கள்';
+
+  @override
+  String get pharmacyBatch2 => 'மருந்தகத்தைத் தேடுங்கள்...';
+
+  @override
+  String get pharmacyBatch3 => 'மருந்தகங்கள் கிடைக்கவில்லை';
+
+  @override
+  String get pharmacyBatch4 => 'எனது ஆர்டர்கள்';
+
+  @override
+  String get pharmacyBatch5 => 'இதுவரை ஆர்டர்கள் இல்லை';
+
+  @override
+  String get pharmacyBatch6 => 'பார்க்க';
+
+  @override
+  String get pharmacyBatch7 => 'மருந்து தேடல்';
+
+  @override
+  String get pharmacyBatch8 => 'மருந்தைத் தேடுங்கள்...';
+
+  @override
+  String get pharmacyBatch9 => 'மருந்துகள் கிடைக்கவில்லை';
+
+  @override
+  String get pharmacyBatch10 => 'இருப்பில் உள்ளது';
+
+  @override
+  String get pharmacyBatch11 => 'இருப்பில் இல்லை';
+
+  @override
+  String get pharmacyBatch12 => 'ஆர்டர் செய்';
+
+  @override
+  String get pharmacyBatch13 => 'அளவு';
+
+  @override
+  String get pharmacyBatch14 => 'விநியோக முகவரி';
+
+  @override
+  String get pharmacyBatch15 => 'விநியோக முகவரியை உள்ளிடவும்';
+
+  @override
+  String get pharmacyBatch16 => 'தொடர்பு எண்';
+
+  @override
+  String get pharmacyBatch17 => 'தொடர்பு எண்ணை உள்ளிடவும்';
+
+  @override
+  String get pharmacyBatch18 => 'சரியான எண்ணை உள்ளிடவும்';
+
+  @override
+  String get pharmacyBatch19 => 'மொத்தம்';
+
+  @override
+  String get pharmacyBatch20 => 'ஆர்டரை உறுதிசெய்';
+
+  @override
+  String get pharmacyBatch21 => 'அழைக்கவும்';
+
+  @override
+  String get pharmacyBatch22 => 'மாதிரி தரவை ஏற்ற முடியவில்லை';
+
+  @override
+  String get pharmacyBatch23 => 'மருந்துகள் மற்றும் மருந்தகங்கள்';
+
+  @override
+  String get pharmacyBatch24 => 'கொழும்பு, இலங்கை';
+
+  @override
+  String get pharmacyBatch25 => 'மருந்து, மருந்தகம் தேடுங்கள்...';
+
+  @override
+  String get pharmacyBatch26 => 'அருகிலுள்ள மருந்தகங்கள்';
+
+  @override
+  String get pharmacyBatch27 => 'அனைத்தையும் பார்க்க';
+
+  @override
+  String get pharmacyBatch28 => 'மருந்தகங்களை ஏற்ற முடியவில்லை';
+
+  @override
+  String get pharmacyBatch29 => 'இதுவரை மருந்தகங்கள் இல்லை';
+
+  @override
+  String get pharmacyBatch30 => 'மாதிரி மருந்தகங்களை ஏற்றவும்';
+
+  @override
+  String get pharmacyBatch31 => 'அனைத்தும்';
+
+  @override
+  String get pharmacyBatch32 => 'அருகில்';
+
+  @override
+  String get pharmacyBatch33 => 'விரைவு விநியோகம்';
+
+  @override
+  String get pharmacyBatch34 => '24/7 திறந்திருக்கும்';
+
+  @override
+  String get pharmacyBatch35 => 'இப்போது திறந்துள்ளது';
+
+  @override
+  String get pharmacyBatch36 => 'மூடப்பட்டுள்ளது';
+
+  @override
+  String get pharmacyBatch37 => 'ஆர்டர் செய்யப்பட்டது';
+
+  @override
+  String pharmacyMessage1(int value) {
+    return '$value மருந்தகங்கள் கிடைத்தன';
+  }
+
+  @override
+  String pharmacyMessage2(int value) {
+    return '$value முடிவுகள்';
+  }
+
+  @override
+  String pharmacyMessage3(String value) {
+    return 'விநியோகம்: $value';
+  }
+
+  @override
+  String pharmacyMessage4(String value) {
+    return 'தொடர்பு: $value';
+  }
+
+  @override
+  String pharmacyMessage5(String value) {
+    return '$value ஆர்டர் செய்யப்பட்டது';
+  }
+
+  @override
+  String pharmacyMessage6(String value) {
+    return '$value ஆர்டர் செய்';
+  }
+
+  @override
+  String pharmacyMessage7(String value) {
+    return 'மருந்துகளில் \"$value\" தேடுங்கள்';
+  }
 }

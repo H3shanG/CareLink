@@ -1110,4 +1110,150 @@ class AppLocalizationsSi extends AppLocalizations {
   String donationBatch96(String name) {
     return 'ස්තූතියි, $name!\n\nඔබේ ලියාපදිංචිය සුරකින ලදී.';
   }
+
+  @override
+  String get pharmacyBatch1 => 'සියලු ඖෂධසල්';
+
+  @override
+  String get pharmacyBatch2 => 'ඖෂධසල් සොයන්න...';
+
+  @override
+  String get pharmacyBatch3 => 'ඖෂධසල් හමු නොවීය';
+
+  @override
+  String get pharmacyBatch4 => 'මගේ ඇණවුම්';
+
+  @override
+  String get pharmacyBatch5 => 'තවම ඇණවුම් නැත';
+
+  @override
+  String get pharmacyBatch6 => 'බලන්න';
+
+  @override
+  String get pharmacyBatch7 => 'ඖෂධ සොයන්න';
+
+  @override
+  String get pharmacyBatch8 => 'ඖෂධ සොයන්න...';
+
+  @override
+  String get pharmacyBatch9 => 'ඖෂධ හමු නොවීය';
+
+  @override
+  String get pharmacyBatch10 => 'තොග ඇත';
+
+  @override
+  String get pharmacyBatch11 => 'තොග නැත';
+
+  @override
+  String get pharmacyBatch12 => 'ඇණවුම් කරන්න';
+
+  @override
+  String get pharmacyBatch13 => 'ප්‍රමාණය';
+
+  @override
+  String get pharmacyBatch14 => 'බෙදාහැරීමේ ලිපිනය';
+
+  @override
+  String get pharmacyBatch15 => 'බෙදාහැරීමේ ලිපිනය ඇතුළත් කරන්න';
+
+  @override
+  String get pharmacyBatch16 => 'දුරකථන අංකය';
+
+  @override
+  String get pharmacyBatch17 => 'දුරකථන අංකය ඇතුළත් කරන්න';
+
+  @override
+  String get pharmacyBatch18 => 'වලංගු අංකයක් ඇතුළත් කරන්න';
+
+  @override
+  String get pharmacyBatch19 => 'එකතුව';
+
+  @override
+  String get pharmacyBatch20 => 'ඇණවුම තහවුරු කරන්න';
+
+  @override
+  String get pharmacyBatch21 => 'අමතන්න';
+
+  @override
+  String get pharmacyBatch22 => 'ආදර්ශ දත්ත පූරණය කළ නොහැක';
+
+  @override
+  String get pharmacyBatch23 => 'ඖෂධ සහ ඖෂධසල්';
+
+  @override
+  String get pharmacyBatch24 => 'කොළඹ, ශ්‍රී ලංකාව';
+
+  @override
+  String get pharmacyBatch25 => 'ඖෂධ, ඖෂධසල් සොයන්න...';
+
+  @override
+  String get pharmacyBatch26 => 'අසල ඖෂධසල්';
+
+  @override
+  String get pharmacyBatch27 => 'සියල්ල බලන්න';
+
+  @override
+  String get pharmacyBatch28 => 'ඖෂධසල් පූරණය කළ නොහැක';
+
+  @override
+  String get pharmacyBatch29 => 'තවම ඖෂධසල් නැත';
+
+  @override
+  String get pharmacyBatch30 => 'ආදර්ශ ඖෂධසල් පූරණය කරන්න';
+
+  @override
+  String get pharmacyBatch31 => 'සියල්ල';
+
+  @override
+  String get pharmacyBatch32 => 'අසල';
+
+  @override
+  String get pharmacyBatch33 => 'වේගවත් බෙදාහැරීම';
+
+  @override
+  String get pharmacyBatch34 => 'පැය 24 පුරා විවෘතයි';
+
+  @override
+  String get pharmacyBatch35 => 'දැන් විවෘතයි';
+
+  @override
+  String get pharmacyBatch36 => 'වසා ඇත';
+
+  @override
+  String get pharmacyBatch37 => 'ඇණවුම් කර ඇත';
+
+  @override
+  String pharmacyMessage1(int value) {
+    return 'ඖෂධසල් $valueක් හමු විය';
+  }
+
+  @override
+  String pharmacyMessage2(int value) {
+    return 'ප්‍රතිඵල $value';
+  }
+
+  @override
+  String pharmacyMessage3(String value) {
+    return 'බෙදාහැරීම: $value';
+  }
+
+  @override
+  String pharmacyMessage4(String value) {
+    return 'දුරකථනය: $value';
+  }
+
+  @override
+  String pharmacyMessage5(String value) {
+    return '$value ඇණවුම යොමු කරන ලදී';
+  }
+
+  @override
+  String pharmacyMessage6(String value) {
+    return '$value ඇණවුම් කරන්න';
+  }
+
+  @override
+  String pharmacyMessage7(String value) {
+    return 'ඖෂධ අතර \"$value\" සොයන්න';
+  }
 }

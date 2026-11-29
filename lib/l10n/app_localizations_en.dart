@@ -1114,4 +1114,150 @@ class AppLocalizationsEn extends AppLocalizations {
   String donationBatch96(String name) {
     return 'Thank you, $name!\n\nYour registration has been saved.';
   }
+
+  @override
+  String get pharmacyBatch1 => 'All Pharmacies';
+
+  @override
+  String get pharmacyBatch2 => 'Search pharmacy...';
+
+  @override
+  String get pharmacyBatch3 => 'No pharmacies found';
+
+  @override
+  String get pharmacyBatch4 => 'My Orders';
+
+  @override
+  String get pharmacyBatch5 => 'No orders yet';
+
+  @override
+  String get pharmacyBatch6 => 'View';
+
+  @override
+  String get pharmacyBatch7 => 'Search Medicine';
+
+  @override
+  String get pharmacyBatch8 => 'Search medicine...';
+
+  @override
+  String get pharmacyBatch9 => 'No medicines found';
+
+  @override
+  String get pharmacyBatch10 => 'In stock';
+
+  @override
+  String get pharmacyBatch11 => 'Out of stock';
+
+  @override
+  String get pharmacyBatch12 => 'Order';
+
+  @override
+  String get pharmacyBatch13 => 'Quantity';
+
+  @override
+  String get pharmacyBatch14 => 'Delivery address';
+
+  @override
+  String get pharmacyBatch15 => 'Enter delivery address';
+
+  @override
+  String get pharmacyBatch16 => 'Contact number';
+
+  @override
+  String get pharmacyBatch17 => 'Enter contact number';
+
+  @override
+  String get pharmacyBatch18 => 'Enter a valid number';
+
+  @override
+  String get pharmacyBatch19 => 'Total';
+
+  @override
+  String get pharmacyBatch20 => 'Confirm Order';
+
+  @override
+  String get pharmacyBatch21 => 'Call';
+
+  @override
+  String get pharmacyBatch22 => 'Could not load demo data';
+
+  @override
+  String get pharmacyBatch23 => 'Medicine & Pharmacy';
+
+  @override
+  String get pharmacyBatch24 => 'Colombo, Sri Lanka';
+
+  @override
+  String get pharmacyBatch25 => 'Search medicine, pharmacy...';
+
+  @override
+  String get pharmacyBatch26 => 'Nearby Pharmacies';
+
+  @override
+  String get pharmacyBatch27 => 'See All';
+
+  @override
+  String get pharmacyBatch28 => 'Could not load pharmacies';
+
+  @override
+  String get pharmacyBatch29 => 'No pharmacies yet';
+
+  @override
+  String get pharmacyBatch30 => 'Load demo pharmacies';
+
+  @override
+  String get pharmacyBatch31 => 'All';
+
+  @override
+  String get pharmacyBatch32 => 'Nearby';
+
+  @override
+  String get pharmacyBatch33 => 'Express Delivery';
+
+  @override
+  String get pharmacyBatch34 => 'Open 24/7';
+
+  @override
+  String get pharmacyBatch35 => 'Open now';
+
+  @override
+  String get pharmacyBatch36 => 'Closed';
+
+  @override
+  String get pharmacyBatch37 => 'Placed';
+
+  @override
+  String pharmacyMessage1(int value) {
+    return '$value pharmacies found';
+  }
+
+  @override
+  String pharmacyMessage2(int value) {
+    return '$value result(s)';
+  }
+
+  @override
+  String pharmacyMessage3(String value) {
+    return 'Deliver to: $value';
+  }
+
+  @override
+  String pharmacyMessage4(String value) {
+    return 'Contact: $value';
+  }
+
+  @override
+  String pharmacyMessage5(String value) {
+    return 'Order $value placed';
+  }
+
+  @override
+  String pharmacyMessage6(String value) {
+    return 'Order $value';
+  }
+
+  @override
+  String pharmacyMessage7(String value) {
+    return 'Search \"$value\" in medicines';
+  }
 }

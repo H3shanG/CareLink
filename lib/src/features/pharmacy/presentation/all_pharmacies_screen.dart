@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -65,7 +66,7 @@ class _AllPharmaciesScreenState extends State<AllPharmaciesScreen> {
         elevation: 0,
         foregroundColor: AppColors.textPrimary,
         centerTitle: true,
-        title: Text('All Pharmacies',
+        title: Text(AppLocalizations.of(context)!.pharmacyBatch1,
             style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
@@ -80,7 +81,7 @@ class _AllPharmaciesScreenState extends State<AllPharmaciesScreen> {
               controller: _searchCtrl,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
-                hintText: 'Search pharmacy...',
+                hintText: AppLocalizations.of(context)!.pharmacyBatch2,
                 prefixIcon: const Icon(Icons.search),
                 contentPadding: const EdgeInsets.symmetric(vertical: 12),
                 enabledBorder: OutlineInputBorder(
@@ -103,7 +104,7 @@ class _AllPharmaciesScreenState extends State<AllPharmaciesScreen> {
                 itemBuilder: (_, i) {
                   final selected = _filters[i] == _filter;
                   return ChoiceChip(
-                    label: Text(_filters[i]),
+                    label: Text(switch (_filters[i]) { 'All' => AppLocalizations.of(context)!.pharmacyBatch31, 'Nearby' => AppLocalizations.of(context)!.pharmacyBatch32, 'Express Delivery' => AppLocalizations.of(context)!.pharmacyBatch33, _ => _filters[i] }),
                     selected: selected,
                     showCheckmark: false,
                     selectedColor: AppColors.primary,
@@ -119,12 +120,12 @@ class _AllPharmaciesScreenState extends State<AllPharmaciesScreen> {
               ),
             ),
             const SizedBox(height: 14),
-            Text('${pharmacies.length} pharmacies found',
+            Text(AppLocalizations.of(context)!.pharmacyMessage1(pharmacies.length),
                 style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
             const SizedBox(height: 10),
             Expanded(
               child: pharmacies.isEmpty
-                  ? const Center(child: Text('No pharmacies found'))
+                  ? Center(child: Text(AppLocalizations.of(context)!.pharmacyBatch3))
                   : ListView.builder(
                       padding: const EdgeInsets.only(bottom: 16),
                       itemCount: pharmacies.length,

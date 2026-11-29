@@ -2223,6 +2223,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Thank you, {name}!\n\nYour registration has been saved.'**
   String donationBatch96(String name);
+
+  /// No description provided for @pharmacyBatch1.
+  ///
+  /// In en, this message translates to:
+  /// **'All Pharmacies'**
+  String get pharmacyBatch1;
+
+  /// No description provided for @pharmacyBatch2.
+  ///
+  /// In en, this message translates to:
+  /// **'Search pharmacy...'**
+  String get pharmacyBatch2;
+
+  /// No description provided for @pharmacyBatch3.
+  ///
+  /// In en, this message translates to:
+  /// **'No pharmacies found'**
+  String get pharmacyBatch3;
+
+  /// No description provided for @pharmacyBatch4.
+  ///
+  /// In en, this message translates to:
+  /// **'My Orders'**
+  String get pharmacyBatch4;
+
+  /// No description provided for @pharmacyBatch5.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet'**
+  String get pharmacyBatch5;
+
+  /// No description provided for @pharmacyBatch6.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get pharmacyBatch6;
+
+  /// No description provided for @pharmacyBatch7.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Medicine'**
+  String get pharmacyBatch7;
+
+  /// No description provided for @pharmacyBatch8.
+  ///
+  /// In en, this message translates to:
+  /// **'Search medicine...'**
+  String get pharmacyBatch8;
+
+  /// No description provided for @pharmacyBatch9.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicines found'**
+  String get pharmacyBatch9;
+
+  /// No description provided for @pharmacyBatch10.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get pharmacyBatch10;
+
+  /// No description provided for @pharmacyBatch11.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get pharmacyBatch11;
+
+  /// No description provided for @pharmacyBatch12.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get pharmacyBatch12;
+
+  /// No description provided for @pharmacyBatch13.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get pharmacyBatch13;
+
+  /// No description provided for @pharmacyBatch14.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get pharmacyBatch14;
+
+  /// No description provided for @pharmacyBatch15.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter delivery address'**
+  String get pharmacyBatch15;
+
+  /// No description provided for @pharmacyBatch16.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact number'**
+  String get pharmacyBatch16;
+
+  /// No description provided for @pharmacyBatch17.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter contact number'**
+  String get pharmacyBatch17;
+
+  /// No description provided for @pharmacyBatch18.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get pharmacyBatch18;
+
+  /// No description provided for @pharmacyBatch19.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get pharmacyBatch19;
+
+  /// No description provided for @pharmacyBatch20.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Order'**
+  String get pharmacyBatch20;
+
+  /// No description provided for @pharmacyBatch21.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get pharmacyBatch21;
+
+  /// No description provided for @pharmacyBatch22.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load demo data'**
+  String get pharmacyBatch22;
+
+  /// No description provided for @pharmacyBatch23.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine & Pharmacy'**
+  String get pharmacyBatch23;
+
+  /// No description provided for @pharmacyBatch24.
+  ///
+  /// In en, this message translates to:
+  /// **'Colombo, Sri Lanka'**
+  String get pharmacyBatch24;
+
+  /// No description provided for @pharmacyBatch25.
+  ///
+  /// In en, this message translates to:
+  /// **'Search medicine, pharmacy...'**
+  String get pharmacyBatch25;
+
+  /// No description provided for @pharmacyBatch26.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby Pharmacies'**
+  String get pharmacyBatch26;
+
+  /// No description provided for @pharmacyBatch27.
+  ///
+  /// In en, this message translates to:
+  /// **'See All'**
+  String get pharmacyBatch27;
+
+  /// No description provided for @pharmacyBatch28.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load pharmacies'**
+  String get pharmacyBatch28;
+
+  /// No description provided for @pharmacyBatch29.
+  ///
+  /// In en, this message translates to:
+  /// **'No pharmacies yet'**
+  String get pharmacyBatch29;
+
+  /// No description provided for @pharmacyBatch30.
+  ///
+  /// In en, this message translates to:
+  /// **'Load demo pharmacies'**
+  String get pharmacyBatch30;
+
+  /// No description provided for @pharmacyBatch31.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get pharmacyBatch31;
+
+  /// No description provided for @pharmacyBatch32.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get pharmacyBatch32;
+
+  /// No description provided for @pharmacyBatch33.
+  ///
+  /// In en, this message translates to:
+  /// **'Express Delivery'**
+  String get pharmacyBatch33;
+
+  /// No description provided for @pharmacyBatch34.
+  ///
+  /// In en, this message translates to:
+  /// **'Open 24/7'**
+  String get pharmacyBatch34;
+
+  /// No description provided for @pharmacyBatch35.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get pharmacyBatch35;
+
+  /// No description provided for @pharmacyBatch36.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get pharmacyBatch36;
+
+  /// No description provided for @pharmacyBatch37.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get pharmacyBatch37;
+
+  /// No description provided for @pharmacyMessage1.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} pharmacies found'**
+  String pharmacyMessage1(int value);
+
+  /// No description provided for @pharmacyMessage2.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} result(s)'**
+  String pharmacyMessage2(int value);
+
+  /// No description provided for @pharmacyMessage3.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver to: {value}'**
+  String pharmacyMessage3(String value);
+
+  /// No description provided for @pharmacyMessage4.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact: {value}'**
+  String pharmacyMessage4(String value);
+
+  /// No description provided for @pharmacyMessage5.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {value} placed'**
+  String pharmacyMessage5(String value);
+
+  /// No description provided for @pharmacyMessage6.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {value}'**
+  String pharmacyMessage6(String value);
+
+  /// No description provided for @pharmacyMessage7.
+  ///
+  /// In en, this message translates to:
+  /// **'Search \"{value}\" in medicines'**
+  String pharmacyMessage7(String value);
 }
 
 class _AppLocalizationsDelegate
