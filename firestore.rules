@@ -31,7 +31,17 @@ service cloud.firestore {
       allow update, delete: if signedIn()
                             && resource.data.userId == request.auth.uid;
     }
-
+    // Pharmacies and medicines: readable by signed-in users.
+    // Writes are open only while the demo data is being loaded.
+    // After that, change both write rules to: allow write: if false;
+    match /pharmacies/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+    }
+    match /medicines/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+    }
     // Providers
     match /caregivers/{id} {
       allow read: if signedIn();

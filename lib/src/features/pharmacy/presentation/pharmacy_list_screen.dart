@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/launcher_helper.dart';
 import '../../../models/pharmacy.dart';
+import '../../blood_donation/data/donor_location.dart';
+import '../data/pharmacy_repository.dart';
 import 'medicine_search_screen.dart';
 
 const Color _kGreen = Color(0xFF2E9E5B);
@@ -19,7 +22,17 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
   static const List<String> _filters = ['All', 'Nearby', '24/7', 'Express Delivery'];
 
   final TextEditingController _searchCtrl = TextEditingController();
+  final PharmacyRepository _repo = PharmacyRepository();
+  late final Stream<List<Pharmacy>> _stream = _repo.watchPharmacies();
+
   String _filter = 'All';
+  Position? _position;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPosition();
+  }
 
   @override
   void dispose() {
@@ -27,11 +40,18 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
     super.dispose();
   }
 
-  List<Pharmacy> get _filtered {
-    Iterable<Pharmacy> list = samplePharmacies;
+  Future<void> _loadPosition() async {
+    final pos = await DonorLocation.currentPosition();
+    if (!mounted) return;
+    setState(() => _position = pos);
+  }
+
+  // Adds distances, applies the chip filter and the search text, sorts by distance
+  List<Pharmacy> _applyFilters(List<Pharmacy> all) {
+    Iterable<Pharmacy> list = PharmacyRepository.withDistance(all, _position);
     switch (_filter) {
       case 'Nearby':
-        list = list.where((p) => p.distanceKm <= 3);
+        list = list.where((p) => (p.distanceKm ?? double.infinity) <= 3);
         break;
       case '24/7':
         list = list.where((p) => p.open24h);
@@ -44,7 +64,24 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
     if (q.isNotEmpty) {
       list = list.where((p) => p.name.toLowerCase().contains(q));
     }
-    return list.toList();
+
+    final result = list.toList();
+    result.sort((a, b) => (a.distanceKm ?? double.infinity)
+        .compareTo(b.distanceKm ?? double.infinity));
+    return result;
+  }
+
+  // Temporary helper: fills Firestore with the demo pharmacies and medicines
+  Future<void> _loadDemoData() async {
+    try {
+      await _repo.seedDemoData();
+    } catch (e) {
+      debugPrint('Loading demo data failed: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not load demo data')),
+      );
+    }
   }
 
   void _openMedicineSearch({String? pharmacyName}) {
@@ -61,8 +98,6 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final pharmacies = _filtered;
-
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -186,16 +221,48 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
                 ),
               ),
             Expanded(
-              child: pharmacies.isEmpty
-                  ? const Center(child: Text('No pharmacies found'))
-                  : ListView.builder(
-                      padding: const EdgeInsets.only(bottom: 16),
-                      itemCount: pharmacies.length,
-                      itemBuilder: (_, i) => _PharmacyCard(
-                        pharmacy: pharmacies[i],
-                        onOrder: () => _openMedicineSearch(pharmacyName: pharmacies[i].name),
+              child: StreamBuilder<List<Pharmacy>>(
+                stream: _stream,
+                builder: (context, snapshot) {
+                  if (snapshot.hasError) {
+                    return const Center(child: Text('Could not load pharmacies'));
+                  }
+                  if (!snapshot.hasData) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  final all = snapshot.data!;
+                  if (all.isEmpty) {
+                    return Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Text('No pharmacies yet'),
+                          TextButton(
+                            onPressed: _loadDemoData,
+                            child: const Text('Load demo pharmacies'),
+                          ),
+                        ],
                       ),
+                    );
+                  }
+
+                  final pharmacies = _applyFilters(all);
+                  if (pharmacies.isEmpty) {
+                    return const Center(child: Text('No pharmacies found'));
+                  }
+
+                  return ListView.builder(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    itemCount: pharmacies.length,
+                    itemBuilder: (_, i) => _PharmacyCard(
+                      pharmacy: pharmacies[i],
+                      onOrder: () =>
+                          _openMedicineSearch(pharmacyName: pharmacies[i].name),
                     ),
+                  );
+                },
+              ),
             ),
           ],
         ),
@@ -262,8 +329,10 @@ class _PharmacyCard extends StatelessWidget {
                 const SizedBox(height: 3),
                 Row(
                   children: [
-                    Text('${pharmacy.distanceKm} km  •  ',
-                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                    if (pharmacy.distanceKm != null)
+                      Text('${pharmacy.distanceKm} km  •  ',
+                          style: TextStyle(
+                              fontSize: 12, color: AppColors.textSecondary)),
                     Text(pharmacy.statusText,
                         style: TextStyle(
                             fontSize: 12,
@@ -289,6 +358,7 @@ class _PharmacyCard extends StatelessWidget {
               ElevatedButton(
                 onPressed: pharmacy.isOpen ? onOrder : null,
                 style: ElevatedButton.styleFrom(
+                  minimumSize: Size.zero,
                   backgroundColor: _kGreen,
                   foregroundColor: Colors.white,
                   elevation: 0,

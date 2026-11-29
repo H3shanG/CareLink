@@ -78,6 +78,7 @@ class AppTheme {
       // -----------------------------------------------------------------------
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
+      
           minimumSize: const Size(double.infinity, AppSizes.buttonHeight),
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
