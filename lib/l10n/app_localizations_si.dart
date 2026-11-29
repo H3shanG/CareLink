@@ -101,4 +101,152 @@ class AppLocalizationsSi extends AppLocalizations {
   @override
   String get childCareDescription =>
       'ළමා රැකවරණය, ළමා වෛද්‍ය සේවා, ඖෂධ, උපකරණ සහ තවත් සේවා.';
+
+  @override
+  String get welcomeBack => 'නැවත සාදරයෙන් පිළිගනිමු';
+
+  @override
+  String get signInDescription => 'CareLink වෙත පිවිසීමට පුරනය වන්න';
+
+  @override
+  String get email => 'විද්‍යුත් තැපෑල';
+
+  @override
+  String get enterEmail => 'ඔබගේ විද්‍යුත් තැපෑල ඇතුළත් කරන්න';
+
+  @override
+  String get emailRequired => 'කරුණාකර විද්‍යුත් තැපෑල ඇතුළත් කරන්න';
+
+  @override
+  String get invalidEmail => 'වලංගු විද්‍යුත් තැපෑලක් ඇතුළත් කරන්න';
+
+  @override
+  String get password => 'මුරපදය';
+
+  @override
+  String get enterPassword => 'ඔබගේ මුරපදය ඇතුළත් කරන්න';
+
+  @override
+  String get passwordRequired => 'කරුණාකර මුරපදය ඇතුළත් කරන්න';
+
+  @override
+  String get passwordLength => 'මුරපදයට අවම වශයෙන් අක්ෂර 6ක් තිබිය යුතුය';
+
+  @override
+  String get forgotPassword => 'මුරපදය අමතකද?';
+
+  @override
+  String get login => 'පුරනය වන්න';
+
+  @override
+  String get noAccount => 'ගිණුමක් නැද්ද?';
+
+  @override
+  String get createAccount => 'ගිණුමක් සාදන්න';
+
+  @override
+  String get joinCareLink => 'අදම CareLink සමඟ එක්වන්න';
+
+  @override
+  String get fullName => 'සම්පූර්ණ නම';
+
+  @override
+  String get enterFullName => 'ඔබගේ සම්පූර්ණ නම ඇතුළත් කරන්න';
+
+  @override
+  String get fullNameRequired => 'කරුණාකර සම්පූර්ණ නම ඇතුළත් කරන්න';
+
+  @override
+  String get phoneNumber => 'දුරකථන අංකය';
+
+  @override
+  String get enterPhone => 'ඔබගේ දුරකථන අංකය ඇතුළත් කරන්න';
+
+  @override
+  String get phoneRequired => 'කරුණාකර දුරකථන අංකය ඇතුළත් කරන්න';
+
+  @override
+  String get invalidPhone => 'වලංගු දුරකථන අංකයක් ඇතුළත් කරන්න';
+
+  @override
+  String get createPassword => 'මුරපදයක් සාදන්න';
+
+  @override
+  String get newPasswordRequired => 'කරුණාකර මුරපදයක් ඇතුළත් කරන්න';
+
+  @override
+  String get confirmPassword => 'මුරපදය තහවුරු කරන්න';
+
+  @override
+  String get reenterPassword => 'මුරපදය නැවත ඇතුළත් කරන්න';
+
+  @override
+  String get confirmPasswordRequired => 'කරුණාකර මුරපදය තහවුරු කරන්න';
+
+  @override
+  String get passwordMismatch => 'මුරපද නොගැළපේ';
+
+  @override
+  String get register => 'ලියාපදිංචි වන්න';
+
+  @override
+  String get alreadyAccount => 'දැනටමත් ගිණුමක් තිබේද?';
+
+  @override
+  String get resetDescription =>
+      'ඔබගේ විද්‍යුත් තැපෑල ඇතුළත් කරන්න. මුරපදය නැවත සැකසීමට සබැඳියක් එවන්නෙමු.';
+
+  @override
+  String get sendResetLink => 'මුරපදය නැවත සැකසීමේ සබැඳිය යවන්න';
+
+  @override
+  String get rememberPassword => 'මුරපදය මතකද?';
+
+  @override
+  String get resetLinkSent => 'සබැඳිය යවන ලදී. විද්‍යුත් තැපෑල පරීක්ෂා කරන්න.';
+
+  @override
+  String get roleTitle => 'ඔබ CareLink භාවිත කරන්නේ කෙසේද?';
+
+  @override
+  String get roleDescription => 'ඔබගේ අවශ්‍යතාවයට ගැළපෙන භූමිකාව තෝරන්න.';
+
+  @override
+  String get careSeeker => 'රැකවරණය සොයන්නා';
+
+  @override
+  String get careSeekerDescription => 'මා හෝ මගේ පවුල සඳහා රැකවරණය සොයමි.';
+
+  @override
+  String get caregiverNurse => 'රැකවරණ සපයන්නා / හෙද නිලධාරී';
+
+  @override
+  String get caregiverDescription => 'අන් අයට රැකවරණ සේවා සපයමි.';
+
+  @override
+  String get continueAction => 'ඉදිරියට';
+
+  @override
+  String get authInvalidEmail => 'වලංගු විද්‍යුත් තැපැල් ලිපිනයක් ඇතුළත් කරන්න';
+
+  @override
+  String get authIncorrectCredentials => 'විද්‍යුත් තැපෑල හෝ මුරපදය වැරදියි';
+
+  @override
+  String get authDisabled => 'මෙම ගිණුම අක්‍රිය කර ඇත';
+
+  @override
+  String get authTooManyAttempts => 'උත්සාහ වාර වැඩියි. පසුව නැවත උත්සාහ කරන්න';
+
+  @override
+  String get authNoInternet => 'අන්තර්ජාල සම්බන්ධතාවයක් නැත';
+
+  @override
+  String get authEmailInUse => 'මෙම විද්‍යුත් තැපෑල සඳහා දැනටමත් ගිණුමක් ඇත';
+
+  @override
+  String get authWeakPassword => 'මුරපදය ඉතා දුර්වලයි';
+
+  @override
+  String get authGenericError => 'දෝෂයක් ඇති විය. නැවත උත්සාහ කරන්න';
 }

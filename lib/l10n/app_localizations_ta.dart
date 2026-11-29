@@ -102,4 +102,158 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get childCareDescription =>
       'குழந்தைப் பராமரிப்பு, குழந்தை மருத்துவ சேவைகள், மருந்துகள், உபகரணங்கள் மற்றும் பல.';
+
+  @override
+  String get welcomeBack => 'மீண்டும் வரவேற்கிறோம்';
+
+  @override
+  String get signInDescription => 'CareLink ஐ தொடர உள்நுழையவும்';
+
+  @override
+  String get email => 'மின்னஞ்சல்';
+
+  @override
+  String get enterEmail => 'உங்கள் மின்னஞ்சலை உள்ளிடவும்';
+
+  @override
+  String get emailRequired => 'மின்னஞ்சலை உள்ளிடவும்';
+
+  @override
+  String get invalidEmail => 'சரியான மின்னஞ்சலை உள்ளிடவும்';
+
+  @override
+  String get password => 'கடவுச்சொல்';
+
+  @override
+  String get enterPassword => 'உங்கள் கடவுச்சொல்லை உள்ளிடவும்';
+
+  @override
+  String get passwordRequired => 'கடவுச்சொல்லை உள்ளிடவும்';
+
+  @override
+  String get passwordLength =>
+      'கடவுச்சொல்லில் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்';
+
+  @override
+  String get forgotPassword => 'கடவுச்சொல் மறந்துவிட்டதா?';
+
+  @override
+  String get login => 'உள்நுழையவும்';
+
+  @override
+  String get noAccount => 'கணக்கு இல்லையா?';
+
+  @override
+  String get createAccount => 'கணக்கை உருவாக்கவும்';
+
+  @override
+  String get joinCareLink => 'இன்றே CareLink உடன் இணையுங்கள்';
+
+  @override
+  String get fullName => 'முழுப் பெயர்';
+
+  @override
+  String get enterFullName => 'உங்கள் முழுப் பெயரை உள்ளிடவும்';
+
+  @override
+  String get fullNameRequired => 'முழுப் பெயரை உள்ளிடவும்';
+
+  @override
+  String get phoneNumber => 'தொலைபேசி எண்';
+
+  @override
+  String get enterPhone => 'உங்கள் தொலைபேசி எண்ணை உள்ளிடவும்';
+
+  @override
+  String get phoneRequired => 'தொலைபேசி எண்ணை உள்ளிடவும்';
+
+  @override
+  String get invalidPhone => 'சரியான தொலைபேசி எண்ணை உள்ளிடவும்';
+
+  @override
+  String get createPassword => 'கடவுச்சொல்லை உருவாக்கவும்';
+
+  @override
+  String get newPasswordRequired => 'ஒரு கடவுச்சொல்லை உள்ளிடவும்';
+
+  @override
+  String get confirmPassword => 'கடவுச்சொல்லை உறுதிப்படுத்தவும்';
+
+  @override
+  String get reenterPassword => 'கடவுச்சொல்லை மீண்டும் உள்ளிடவும்';
+
+  @override
+  String get confirmPasswordRequired => 'கடவுச்சொல்லை உறுதிப்படுத்தவும்';
+
+  @override
+  String get passwordMismatch => 'கடவுச்சொற்கள் பொருந்தவில்லை';
+
+  @override
+  String get register => 'பதிவு செய்யவும்';
+
+  @override
+  String get alreadyAccount => 'ஏற்கனவே கணக்கு உள்ளதா?';
+
+  @override
+  String get resetDescription =>
+      'உங்கள் மின்னஞ்சலை உள்ளிடவும். கடவுச்சொல்லை மீட்டமைக்க இணைப்பை அனுப்புவோம்.';
+
+  @override
+  String get sendResetLink => 'மீட்டமைப்பு இணைப்பை அனுப்பவும்';
+
+  @override
+  String get rememberPassword => 'கடவுச்சொல் நினைவில் உள்ளதா?';
+
+  @override
+  String get resetLinkSent =>
+      'இணைப்பு அனுப்பப்பட்டது. மின்னஞ்சலைச் சரிபார்க்கவும்.';
+
+  @override
+  String get roleTitle => 'CareLink ஐ எவ்வாறு பயன்படுத்துவீர்கள்?';
+
+  @override
+  String get roleDescription =>
+      'உங்கள் அனுபவத்தைத் தனிப்பயனாக்க பங்கைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get careSeeker => 'பராமரிப்பு தேடுபவர்';
+
+  @override
+  String get careSeekerDescription =>
+      'எனக்கோ என் குடும்பத்திற்கோ பராமரிப்பைத் தேடுகிறேன்.';
+
+  @override
+  String get caregiverNurse => 'பராமரிப்பாளர் / செவிலியர்';
+
+  @override
+  String get caregiverDescription =>
+      'மற்றவர்களுக்குப் பராமரிப்பு சேவைகளை வழங்குகிறேன்.';
+
+  @override
+  String get continueAction => 'தொடரவும்';
+
+  @override
+  String get authInvalidEmail => 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்';
+
+  @override
+  String get authIncorrectCredentials => 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறானது';
+
+  @override
+  String get authDisabled => 'இந்தக் கணக்கு முடக்கப்பட்டுள்ளது';
+
+  @override
+  String get authTooManyAttempts =>
+      'அதிக முயற்சிகள். பின்னர் மீண்டும் முயலவும்';
+
+  @override
+  String get authNoInternet => 'இணைய இணைப்பு இல்லை';
+
+  @override
+  String get authEmailInUse => 'இந்த மின்னஞ்சலுக்கு ஏற்கனவே கணக்கு உள்ளது';
+
+  @override
+  String get authWeakPassword => 'கடவுச்சொல் மிகவும் பலவீனமானது';
+
+  @override
+  String get authGenericError => 'பிழை ஏற்பட்டது. மீண்டும் முயலவும்';
 }

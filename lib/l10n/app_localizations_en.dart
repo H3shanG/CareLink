@@ -101,4 +101,154 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get childCareDescription =>
       'Childcare, pediatric services, medicine, equipment and more.';
+
+  @override
+  String get welcomeBack => 'Welcome Back';
+
+  @override
+  String get signInDescription => 'Sign in to continue to CareLink';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get enterEmail => 'Enter your email';
+
+  @override
+  String get emailRequired => 'Please enter your email';
+
+  @override
+  String get invalidEmail => 'Please enter a valid email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get enterPassword => 'Enter your password';
+
+  @override
+  String get passwordRequired => 'Please enter your password';
+
+  @override
+  String get passwordLength => 'Password must contain at least 6 characters';
+
+  @override
+  String get forgotPassword => 'Forgot Password?';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get noAccount => 'Don\'t have an account?';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get joinCareLink => 'Join CareLink today';
+
+  @override
+  String get fullName => 'Full Name';
+
+  @override
+  String get enterFullName => 'Enter your full name';
+
+  @override
+  String get fullNameRequired => 'Please enter your full name';
+
+  @override
+  String get phoneNumber => 'Phone Number';
+
+  @override
+  String get enterPhone => 'Enter your phone number';
+
+  @override
+  String get phoneRequired => 'Please enter your phone number';
+
+  @override
+  String get invalidPhone => 'Please enter a valid phone number';
+
+  @override
+  String get createPassword => 'Create a password';
+
+  @override
+  String get newPasswordRequired => 'Please enter a password';
+
+  @override
+  String get confirmPassword => 'Confirm Password';
+
+  @override
+  String get reenterPassword => 'Re-enter your password';
+
+  @override
+  String get confirmPasswordRequired => 'Please confirm your password';
+
+  @override
+  String get passwordMismatch => 'Passwords do not match';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get alreadyAccount => 'Already have an account?';
+
+  @override
+  String get resetDescription =>
+      'Enter your email and we\'ll send you a link to reset your password.';
+
+  @override
+  String get sendResetLink => 'Send Reset Link';
+
+  @override
+  String get rememberPassword => 'Remember your password?';
+
+  @override
+  String get resetLinkSent => 'Reset link sent. Please check your email.';
+
+  @override
+  String get roleTitle => 'How will you use CareLink?';
+
+  @override
+  String get roleDescription =>
+      'Choose your role to personalize your experience.';
+
+  @override
+  String get careSeeker => 'Care Seeker';
+
+  @override
+  String get careSeekerDescription =>
+      'Looking for care for myself or my family.';
+
+  @override
+  String get caregiverNurse => 'Caregiver / Nurse';
+
+  @override
+  String get caregiverDescription => 'Offering care services to others.';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String get authInvalidEmail => 'Please enter a valid email address';
+
+  @override
+  String get authIncorrectCredentials => 'Incorrect email or password';
+
+  @override
+  String get authDisabled => 'This account has been disabled';
+
+  @override
+  String get authTooManyAttempts => 'Too many attempts. Please try again later';
+
+  @override
+  String get authNoInternet => 'No internet connection';
+
+  @override
+  String get authEmailInUse => 'An account already exists for this email';
+
+  @override
+  String get authWeakPassword => 'Password is too weak';
+
+  @override
+  String get authGenericError => 'Something went wrong. Please try again';
 }
