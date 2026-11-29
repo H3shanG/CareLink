@@ -2,8 +2,51 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../data/booking_repository.dart';
+
 class MyBookingsScreen extends StatelessWidget {
   const MyBookingsScreen({super.key});
+
+  Future<void> _cancelBooking(BuildContext context, String docId) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Cancel booking?'),
+        content: const Text('Are you sure you want to cancel this booking?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('No'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text(
+              'Yes, cancel',
+              style: TextStyle(color: Colors.red),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !context.mounted) return;
+
+    try {
+      await BookingRepository().cancelBooking(docId);
+
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Booking cancelled successfully.')),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Unable to cancel booking.')),
+      );
+    }
+  }
 
   String _formatDate(dynamic value) {
     if (value is! Timestamp) {
@@ -162,6 +205,25 @@ class MyBookingsScreen extends StatelessWidget {
                               'Booking ID',
                               data['bookingCode'] ?? 'Not available',
                             ),
+
+                            if (status == 'pending' ||
+                                status == 'confirmed') ...[
+                              const SizedBox(height: 16),
+                              SizedBox(
+                                width: double.infinity,
+                                child: OutlinedButton(
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: Colors.red,
+                                    side: const BorderSide(color: Colors.red),
+                                  ),
+                                  onPressed: () => _cancelBooking(
+                                    context,
+                                    bookings[index].id,
+                                  ),
+                                  child: const Text('Cancel Booking'),
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                       ),
