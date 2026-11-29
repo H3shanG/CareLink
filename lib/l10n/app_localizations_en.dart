@@ -808,4 +808,310 @@ class AppLocalizationsEn extends AppLocalizations {
   String bookingBatch79(String name) {
     return 'Your booking with $name has been successfully cancelled.';
   }
+
+  @override
+  String get donationBatch1 => 'Please choose your blood group';
+
+  @override
+  String get donationBatch2 => 'Please enter a valid phone number';
+
+  @override
+  String get donationBatch3 =>
+      'Saved. Location was not available, so your distance will not be shown.';
+
+  @override
+  String get donationBatch4 => 'You are registered as a donor';
+
+  @override
+  String get donationBatch5 => 'Could not save. Please try again.';
+
+  @override
+  String get donationBatch6 => 'Become a donor';
+
+  @override
+  String get donationBatch7 =>
+      'Your name, blood group and phone number will be visible to signed-in users who are looking for donors.';
+
+  @override
+  String get donationBatch8 => 'Blood group';
+
+  @override
+  String get donationBatch9 => 'Phone number';
+
+  @override
+  String get donationBatch10 => 'Area (optional, e.g. Colombo 03)';
+
+  @override
+  String get donationBatch11 => 'I am available to donate';
+
+  @override
+  String get donationBatch12 => 'Share my location';
+
+  @override
+  String get donationBatch13 => 'Lets people see how far away you are';
+
+  @override
+  String get donationBatch14 => 'Save';
+
+  @override
+  String get donationBatch15 => 'Blood Donation';
+
+  @override
+  String get donationBatch16 => 'Colombo, Sri Lanka';
+
+  @override
+  String get donationBatch17 => 'Find Donors';
+
+  @override
+  String get donationBatch18 => 'Post Request';
+
+  @override
+  String get donationBatch19 => 'Could not load donors';
+
+  @override
+  String get donationBatch20 => 'Filter';
+
+  @override
+  String get donationBatch21 => 'No donors found for this blood group';
+
+  @override
+  String get donationBatch22 => 'View all donors';
+
+  @override
+  String get donationBatch23 => 'Post Blood Request';
+
+  @override
+  String get donationBatch24 => 'Please select the date needed';
+
+  @override
+  String get donationBatch25 => 'Could not post the request. Please try again.';
+
+  @override
+  String get donationBatch26 => 'Blood request posted successfully';
+
+  @override
+  String get donationBatch27 => 'Patient name';
+
+  @override
+  String get donationBatch28 => 'Enter patient name';
+
+  @override
+  String get donationBatch29 => 'Quantity (units)';
+
+  @override
+  String get donationBatch30 => 'Urgency';
+
+  @override
+  String get donationBatch31 => 'Needed by';
+
+  @override
+  String get donationBatch32 => 'Date';
+
+  @override
+  String get donationBatch33 => 'Select date';
+
+  @override
+  String get donationBatch34 => 'Hospital';
+
+  @override
+  String get donationBatch35 => 'Enter hospital';
+
+  @override
+  String get donationBatch36 => 'Contact number';
+
+  @override
+  String get donationBatch37 => 'Enter contact number';
+
+  @override
+  String get donationBatch38 => 'Note (optional)';
+
+  @override
+  String get donationBatch39 => 'Could not open the phone app';
+
+  @override
+  String get donationBatch40 => 'Filter Donors';
+
+  @override
+  String get donationBatch41 => 'Available donors only';
+
+  @override
+  String get donationBatch42 => 'Reset';
+
+  @override
+  String get donationBatch43 => 'Apply';
+
+  @override
+  String get donationBatch44 => 'Distance unavailable';
+
+  @override
+  String get donationBatch45 => 'Available';
+
+  @override
+  String get donationBatch46 => 'Unavailable';
+
+  @override
+  String get donationBatch47 => 'Donor List';
+
+  @override
+  String get donationBatch48 => 'Search donors by name';
+
+  @override
+  String get donationBatch49 => 'All';
+
+  @override
+  String get donationBatch50 => 'No donors match your filters';
+
+  @override
+  String get donationBatch51 => 'Organ Donor Registry';
+
+  @override
+  String get donationBatch52 => 'Become an Organ Donor';
+
+  @override
+  String get donationBatch53 =>
+      'Register your interest in becoming an organ donor and help save lives.';
+
+  @override
+  String get donationBatch54 => 'Personal Information';
+
+  @override
+  String get donationBatch55 => 'Full Name';
+
+  @override
+  String get donationBatch56 => 'Enter your full name';
+
+  @override
+  String get donationBatch57 => 'Please enter your name';
+
+  @override
+  String get donationBatch58 => 'Age';
+
+  @override
+  String get donationBatch59 => 'Enter your age';
+
+  @override
+  String get donationBatch60 => 'Please enter a valid age (18 or above)';
+
+  @override
+  String get donationBatch61 => 'Phone Number';
+
+  @override
+  String get donationBatch62 => 'Enter your phone number';
+
+  @override
+  String get donationBatch63 => 'Please enter your phone number';
+
+  @override
+  String get donationBatch64 => 'Address';
+
+  @override
+  String get donationBatch65 => 'Enter your home address';
+
+  @override
+  String get donationBatch66 => 'Please enter your address';
+
+  @override
+  String get donationBatch67 => 'Gender';
+
+  @override
+  String get donationBatch68 => 'Male';
+
+  @override
+  String get donationBatch69 => 'Female';
+
+  @override
+  String get donationBatch70 => 'Other';
+
+  @override
+  String get donationBatch71 => 'Please select your gender';
+
+  @override
+  String get donationBatch72 => 'Organ Donation Information';
+
+  @override
+  String get donationBatch73 => 'Select Organs You Wish to Donate';
+
+  @override
+  String get donationBatch74 => 'Kidneys';
+
+  @override
+  String get donationBatch75 => 'Liver';
+
+  @override
+  String get donationBatch76 => 'Heart';
+
+  @override
+  String get donationBatch77 => 'Lungs';
+
+  @override
+  String get donationBatch78 => 'Pancreas';
+
+  @override
+  String get donationBatch79 => 'Corneas';
+
+  @override
+  String get donationBatch80 =>
+      'I confirm that I understand organ donation and agree to register my interest.';
+
+  @override
+  String get donationBatch81 => 'Register as an Organ Donor';
+
+  @override
+  String get donationBatch82 =>
+      'Your information is stored securely and is only visible to you.';
+
+  @override
+  String get donationBatch83 => 'Please select at least one organ.';
+
+  @override
+  String get donationBatch84 => 'Please confirm your consent.';
+
+  @override
+  String get donationBatch85 =>
+      'Could not save your registration. Please try again.';
+
+  @override
+  String get donationBatch86 => 'Registration Completed';
+
+  @override
+  String get donationBatch87 => 'OK';
+
+  @override
+  String get donationBatch88 => 'Normal';
+
+  @override
+  String get donationBatch89 => 'Urgent';
+
+  @override
+  String get donationBatch90 => 'Critical';
+
+  @override
+  String donationBatch91(String count) {
+    return '$count donors found';
+  }
+
+  @override
+  String donationBatch92(String count) {
+    return '$count donors found near you';
+  }
+
+  @override
+  String donationBatch93(String count) {
+    return 'Maximum distance: $count km';
+  }
+
+  @override
+  String donationBatch94(String count) {
+    return '$count km away';
+  }
+
+  @override
+  String donationBatch95(String count) {
+    return '$count units';
+  }
+
+  @override
+  String donationBatch96(String name) {
+    return 'Thank you, $name!\n\nYour registration has been saved.';
+  }
 }

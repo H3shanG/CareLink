@@ -278,5 +278,143 @@
         "type": "String"
       }
     }
+  },
+  "donationBatch1": "Please choose your blood group",
+  "donationBatch2": "Please enter a valid phone number",
+  "donationBatch3": "Saved. Location was not available, so your distance will not be shown.",
+  "donationBatch4": "You are registered as a donor",
+  "donationBatch5": "Could not save. Please try again.",
+  "donationBatch6": "Become a donor",
+  "donationBatch7": "Your name, blood group and phone number will be visible to signed-in users who are looking for donors.",
+  "donationBatch8": "Blood group",
+  "donationBatch9": "Phone number",
+  "donationBatch10": "Area (optional, e.g. Colombo 03)",
+  "donationBatch11": "I am available to donate",
+  "donationBatch12": "Share my location",
+  "donationBatch13": "Lets people see how far away you are",
+  "donationBatch14": "Save",
+  "donationBatch15": "Blood Donation",
+  "donationBatch16": "Colombo, Sri Lanka",
+  "donationBatch17": "Find Donors",
+  "donationBatch18": "Post Request",
+  "donationBatch19": "Could not load donors",
+  "donationBatch20": "Filter",
+  "donationBatch21": "No donors found for this blood group",
+  "donationBatch22": "View all donors",
+  "donationBatch23": "Post Blood Request",
+  "donationBatch24": "Please select the date needed",
+  "donationBatch25": "Could not post the request. Please try again.",
+  "donationBatch26": "Blood request posted successfully",
+  "donationBatch27": "Patient name",
+  "donationBatch28": "Enter patient name",
+  "donationBatch29": "Quantity (units)",
+  "donationBatch30": "Urgency",
+  "donationBatch31": "Needed by",
+  "donationBatch32": "Date",
+  "donationBatch33": "Select date",
+  "donationBatch34": "Hospital",
+  "donationBatch35": "Enter hospital",
+  "donationBatch36": "Contact number",
+  "donationBatch37": "Enter contact number",
+  "donationBatch38": "Note (optional)",
+  "donationBatch39": "Could not open the phone app",
+  "donationBatch40": "Filter Donors",
+  "donationBatch41": "Available donors only",
+  "donationBatch42": "Reset",
+  "donationBatch43": "Apply",
+  "donationBatch44": "Distance unavailable",
+  "donationBatch45": "Available",
+  "donationBatch46": "Unavailable",
+  "donationBatch47": "Donor List",
+  "donationBatch48": "Search donors by name",
+  "donationBatch49": "All",
+  "donationBatch50": "No donors match your filters",
+  "donationBatch51": "Organ Donor Registry",
+  "donationBatch52": "Become an Organ Donor",
+  "donationBatch53": "Register your interest in becoming an organ donor and help save lives.",
+  "donationBatch54": "Personal Information",
+  "donationBatch55": "Full Name",
+  "donationBatch56": "Enter your full name",
+  "donationBatch57": "Please enter your name",
+  "donationBatch58": "Age",
+  "donationBatch59": "Enter your age",
+  "donationBatch60": "Please enter a valid age (18 or above)",
+  "donationBatch61": "Phone Number",
+  "donationBatch62": "Enter your phone number",
+  "donationBatch63": "Please enter your phone number",
+  "donationBatch64": "Address",
+  "donationBatch65": "Enter your home address",
+  "donationBatch66": "Please enter your address",
+  "donationBatch67": "Gender",
+  "donationBatch68": "Male",
+  "donationBatch69": "Female",
+  "donationBatch70": "Other",
+  "donationBatch71": "Please select your gender",
+  "donationBatch72": "Organ Donation Information",
+  "donationBatch73": "Select Organs You Wish to Donate",
+  "donationBatch74": "Kidneys",
+  "donationBatch75": "Liver",
+  "donationBatch76": "Heart",
+  "donationBatch77": "Lungs",
+  "donationBatch78": "Pancreas",
+  "donationBatch79": "Corneas",
+  "donationBatch80": "I confirm that I understand organ donation and agree to register my interest.",
+  "donationBatch81": "Register as an Organ Donor",
+  "donationBatch82": "Your information is stored securely and is only visible to you.",
+  "donationBatch83": "Please select at least one organ.",
+  "donationBatch84": "Please confirm your consent.",
+  "donationBatch85": "Could not save your registration. Please try again.",
+  "donationBatch86": "Registration Completed",
+  "donationBatch87": "OK",
+  "donationBatch88": "Normal",
+  "donationBatch89": "Urgent",
+  "donationBatch90": "Critical",
+  "donationBatch91": "{count} donors found",
+  "@donationBatch91": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "donationBatch92": "{count} donors found near you",
+  "@donationBatch92": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "donationBatch93": "Maximum distance: {count} km",
+  "@donationBatch93": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "donationBatch94": "{count} km away",
+  "@donationBatch94": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "donationBatch95": "{count} units",
+  "@donationBatch95": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "donationBatch96": "Thank you, {name}!\n\nYour registration has been saved.",
+  "@donationBatch96": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

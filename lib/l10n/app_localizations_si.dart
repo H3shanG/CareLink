@@ -804,4 +804,310 @@ class AppLocalizationsSi extends AppLocalizations {
   String bookingBatch79(String name) {
     return '$name සමඟ ඔබගේ වෙන්කිරීම අවලංගු කර ඇත.';
   }
+
+  @override
+  String get donationBatch1 => 'කරුණාකර ඔබේ රුධිර කාණ්ඩය තෝරන්න';
+
+  @override
+  String get donationBatch2 => 'වලංගු දුරකථන අංකයක් ඇතුළත් කරන්න';
+
+  @override
+  String get donationBatch3 =>
+      'සුරකින ලදී. ස්ථානය නොලැබුණු නිසා දුර නොපෙන්වයි.';
+
+  @override
+  String get donationBatch4 => 'ඔබ දායකයෙකු ලෙස ලියාපදිංචි වී ඇත';
+
+  @override
+  String get donationBatch5 => 'සුරැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get donationBatch6 => 'රුධිර දායකයෙකු වන්න';
+
+  @override
+  String get donationBatch7 =>
+      'දායකයන් සොයන පුරනය වූ පරිශීලකයන්ට ඔබේ නම, රුධිර කාණ්ඩය සහ දුරකථන අංකය පෙනෙනු ඇත.';
+
+  @override
+  String get donationBatch8 => 'රුධිර කාණ්ඩය';
+
+  @override
+  String get donationBatch9 => 'දුරකථන අංකය';
+
+  @override
+  String get donationBatch10 => 'ප්‍රදේශය (විකල්ප, උදා. කොළඹ 03)';
+
+  @override
+  String get donationBatch11 => 'මම රුධිරය දීමට සූදානම්';
+
+  @override
+  String get donationBatch12 => 'මගේ ස්ථානය බෙදාගන්න';
+
+  @override
+  String get donationBatch13 => 'ඔබ සිටින දුර අන් අයට දැකිය හැකිය';
+
+  @override
+  String get donationBatch14 => 'සුරකින්න';
+
+  @override
+  String get donationBatch15 => 'රුධිර පරිත්‍යාගය';
+
+  @override
+  String get donationBatch16 => 'කොළඹ, ශ්‍රී ලංකාව';
+
+  @override
+  String get donationBatch17 => 'දායකයන් සොයන්න';
+
+  @override
+  String get donationBatch18 => 'ඉල්ලීම පළ කරන්න';
+
+  @override
+  String get donationBatch19 => 'දායකයන් පූරණය කළ නොහැක';
+
+  @override
+  String get donationBatch20 => 'පෙරහන';
+
+  @override
+  String get donationBatch21 => 'මෙම රුධිර කාණ්ඩයට දායකයන් හමු නොවීය';
+
+  @override
+  String get donationBatch22 => 'සියලු දායකයන් බලන්න';
+
+  @override
+  String get donationBatch23 => 'රුධිර ඉල්ලීම පළ කරන්න';
+
+  @override
+  String get donationBatch24 => 'අවශ්‍ය දිනය තෝරන්න';
+
+  @override
+  String get donationBatch25 => 'ඉල්ලීම පළ කළ නොහැක. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get donationBatch26 => 'රුධිර ඉල්ලීම සාර්ථකව පළ කරන ලදී';
+
+  @override
+  String get donationBatch27 => 'රෝගියාගේ නම';
+
+  @override
+  String get donationBatch28 => 'රෝගියාගේ නම ඇතුළත් කරන්න';
+
+  @override
+  String get donationBatch29 => 'ප්‍රමාණය (ඒකක)';
+
+  @override
+  String get donationBatch30 => 'හදිසිභාවය';
+
+  @override
+  String get donationBatch31 => 'අවශ්‍ය දිනය';
+
+  @override
+  String get donationBatch32 => 'දිනය';
+
+  @override
+  String get donationBatch33 => 'දිනය තෝරන්න';
+
+  @override
+  String get donationBatch34 => 'රෝහල';
+
+  @override
+  String get donationBatch35 => 'රෝහල ඇතුළත් කරන්න';
+
+  @override
+  String get donationBatch36 => 'සම්බන්ධතා අංකය';
+
+  @override
+  String get donationBatch37 => 'සම්බන්ධතා අංකය ඇතුළත් කරන්න';
+
+  @override
+  String get donationBatch38 => 'සටහන (විකල්ප)';
+
+  @override
+  String get donationBatch39 => 'දුරකථන යෙදුම විවෘත කළ නොහැක';
+
+  @override
+  String get donationBatch40 => 'දායකයන් පෙරහන් කරන්න';
+
+  @override
+  String get donationBatch41 => 'ලබාගත හැකි දායකයන් පමණි';
+
+  @override
+  String get donationBatch42 => 'යළි සකසන්න';
+
+  @override
+  String get donationBatch43 => 'යොදන්න';
+
+  @override
+  String get donationBatch44 => 'දුර ලබාගත නොහැක';
+
+  @override
+  String get donationBatch45 => 'ලබාගත හැකිය';
+
+  @override
+  String get donationBatch46 => 'ලබාගත නොහැක';
+
+  @override
+  String get donationBatch47 => 'දායක ලැයිස්තුව';
+
+  @override
+  String get donationBatch48 => 'නමින් දායකයන් සොයන්න';
+
+  @override
+  String get donationBatch49 => 'සියල්ල';
+
+  @override
+  String get donationBatch50 => 'පෙරහන්වලට ගැළපෙන දායකයන් නැත';
+
+  @override
+  String get donationBatch51 => 'අවයව දායක ලේඛනය';
+
+  @override
+  String get donationBatch52 => 'අවයව දායකයෙකු වන්න';
+
+  @override
+  String get donationBatch53 =>
+      'අවයව දායකයෙකු වීමට ඔබේ කැමැත්ත ලියාපදිංචි කර ජීවිත බේරා ගැනීමට උපකාර කරන්න.';
+
+  @override
+  String get donationBatch54 => 'පෞද්ගලික තොරතුරු';
+
+  @override
+  String get donationBatch55 => 'සම්පූර්ණ නම';
+
+  @override
+  String get donationBatch56 => 'ඔබේ සම්පූර්ණ නම ඇතුළත් කරන්න';
+
+  @override
+  String get donationBatch57 => 'ඔබේ නම ඇතුළත් කරන්න';
+
+  @override
+  String get donationBatch58 => 'වයස';
+
+  @override
+  String get donationBatch59 => 'ඔබේ වයස ඇතුළත් කරන්න';
+
+  @override
+  String get donationBatch60 => 'වලංගු වයසක් ඇතුළත් කරන්න (18 හෝ වැඩි)';
+
+  @override
+  String get donationBatch61 => 'දුරකථන අංකය';
+
+  @override
+  String get donationBatch62 => 'ඔබේ දුරකථන අංකය ඇතුළත් කරන්න';
+
+  @override
+  String get donationBatch63 => 'කරුණාකර දුරකථන අංකය ඇතුළත් කරන්න';
+
+  @override
+  String get donationBatch64 => 'ලිපිනය';
+
+  @override
+  String get donationBatch65 => 'නිවසේ ලිපිනය ඇතුළත් කරන්න';
+
+  @override
+  String get donationBatch66 => 'ඔබේ ලිපිනය ඇතුළත් කරන්න';
+
+  @override
+  String get donationBatch67 => 'ස්ත්‍රී පුරුෂ භාවය';
+
+  @override
+  String get donationBatch68 => 'පුරුෂ';
+
+  @override
+  String get donationBatch69 => 'ස්ත්‍රී';
+
+  @override
+  String get donationBatch70 => 'වෙනත්';
+
+  @override
+  String get donationBatch71 => 'ස්ත්‍රී පුරුෂ භාවය තෝරන්න';
+
+  @override
+  String get donationBatch72 => 'අවයව පරිත්‍යාග තොරතුරු';
+
+  @override
+  String get donationBatch73 => 'පරිත්‍යාග කිරීමට කැමති අවයව තෝරන්න';
+
+  @override
+  String get donationBatch74 => 'වකුගඩු';
+
+  @override
+  String get donationBatch75 => 'අක්මාව';
+
+  @override
+  String get donationBatch76 => 'හෘදය';
+
+  @override
+  String get donationBatch77 => 'පෙනහළු';
+
+  @override
+  String get donationBatch78 => 'අග්න්‍යාශය';
+
+  @override
+  String get donationBatch79 => 'අක්ෂි කෝනියා';
+
+  @override
+  String get donationBatch80 =>
+      'අවයව පරිත්‍යාගය පිළිබඳ අවබෝධයක් ඇති බවත් මගේ කැමැත්ත ලියාපදිංචි කිරීමට එකඟ බවත් තහවුරු කරමි.';
+
+  @override
+  String get donationBatch81 => 'අවයව දායකයෙකු ලෙස ලියාපදිංචි වන්න';
+
+  @override
+  String get donationBatch82 =>
+      'ඔබේ තොරතුරු ආරක්ෂිතව ගබඩා කර ඇති අතර ඔබට පමණක් පෙනේ.';
+
+  @override
+  String get donationBatch83 => 'අවම වශයෙන් එක් අවයවයක් තෝරන්න.';
+
+  @override
+  String get donationBatch84 => 'ඔබේ එකඟතාව තහවුරු කරන්න.';
+
+  @override
+  String get donationBatch85 =>
+      'ලියාපදිංචිය සුරැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get donationBatch86 => 'ලියාපදිංචිය සම්පූර්ණයි';
+
+  @override
+  String get donationBatch87 => 'හරි';
+
+  @override
+  String get donationBatch88 => 'සාමාන්‍ය';
+
+  @override
+  String get donationBatch89 => 'හදිසි';
+
+  @override
+  String get donationBatch90 => 'අති හදිසි';
+
+  @override
+  String donationBatch91(String count) {
+    return 'දායකයන් $count ක් හමු විය';
+  }
+
+  @override
+  String donationBatch92(String count) {
+    return 'ඔබ අසල දායකයන් $count ක් හමු විය';
+  }
+
+  @override
+  String donationBatch93(String count) {
+    return 'උපරිම දුර: $count km';
+  }
+
+  @override
+  String donationBatch94(String count) {
+    return '$count km දුරින්';
+  }
+
+  @override
+  String donationBatch95(String count) {
+    return 'ඒකක $count';
+  }
+
+  @override
+  String donationBatch96(String name) {
+    return 'ස්තූතියි, $name!\n\nඔබේ ලියාපදිංචිය සුරකින ලදී.';
+  }
 }

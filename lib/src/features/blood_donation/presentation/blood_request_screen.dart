@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -19,9 +20,9 @@ class BloodRequestScreen extends StatelessWidget {
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
         centerTitle: true,
-        title: const Text(
-          'Post Blood Request',
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+        title: Text(
+          AppLocalizations.of(context)!.donationBatch23,
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
         ),
       ),
       body: BloodRequestForm(onSubmitted: (_) => Navigator.pop(context)),
@@ -76,7 +77,7 @@ class _BloodRequestFormState extends State<BloodRequestForm> {
     if (!_formKey.currentState!.validate()) return;
     if (_neededBy == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select the date needed')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.donationBatch24)),
       );
       return;
     }
@@ -101,8 +102,8 @@ class _BloodRequestFormState extends State<BloodRequestForm> {
       if (!mounted) return;
       setState(() => _submitting = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not post the request. Please try again.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.donationBatch25),
         ),
       );
       return;
@@ -110,7 +111,7 @@ class _BloodRequestFormState extends State<BloodRequestForm> {
 
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Blood request posted successfully')),
+      SnackBar(content: Text(AppLocalizations.of(context)!.donationBatch26)),
     );
 
     // Clear the form
@@ -162,12 +163,12 @@ class _BloodRequestFormState extends State<BloodRequestForm> {
         children: [
           TextFormField(
             controller: _patientCtrl,
-            decoration: _decoration('Patient name', icon: Icons.person_outline),
+            decoration: _decoration(AppLocalizations.of(context)!.donationBatch27, icon: Icons.person_outline),
             validator: (v) =>
-                (v == null || v.trim().isEmpty) ? 'Enter patient name' : null,
+                (v == null || v.trim().isEmpty) ? AppLocalizations.of(context)!.donationBatch28 : null,
           ),
 
-          _label('Blood group'),
+          _label(AppLocalizations.of(context)!.donationBatch8),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -190,7 +191,7 @@ class _BloodRequestFormState extends State<BloodRequestForm> {
             ],
           ),
 
-          _label('Quantity (units)'),
+          _label(AppLocalizations.of(context)!.donationBatch29),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
@@ -207,7 +208,7 @@ class _BloodRequestFormState extends State<BloodRequestForm> {
                 Expanded(
                   child: Center(
                     child: Text(
-                      '$_units unit${_units > 1 ? 's' : ''}',
+                      AppLocalizations.of(context)!.donationBatch95(_units.toString()),
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
@@ -225,13 +226,13 @@ class _BloodRequestFormState extends State<BloodRequestForm> {
             ),
           ),
 
-          _label('Urgency'),
+          _label(AppLocalizations.of(context)!.donationBatch30),
           Wrap(
             spacing: 8,
             children: [
               for (final u in Urgency.values)
                 ChoiceChip(
-                  label: Text(u.label),
+                  label: Text(switch (u.label) { 'Normal' => AppLocalizations.of(context)!.donationBatch88, 'Urgent' => AppLocalizations.of(context)!.donationBatch89, 'Critical' => AppLocalizations.of(context)!.donationBatch90, _ => u.label }),
                   selected: _urgency == u,
                   showCheckmark: false,
                   selectedColor: _danger,
@@ -245,15 +246,15 @@ class _BloodRequestFormState extends State<BloodRequestForm> {
             ],
           ),
 
-          _label('Needed by'),
+          _label(AppLocalizations.of(context)!.donationBatch31),
           InkWell(
             onTap: _pickDate,
             borderRadius: BorderRadius.circular(12),
             child: InputDecorator(
-              decoration: _decoration('Date', icon: Icons.calendar_today),
+              decoration: _decoration(AppLocalizations.of(context)!.donationBatch32, icon: Icons.calendar_today),
               child: Text(
                 _neededBy == null
-                    ? 'Select date'
+                    ? AppLocalizations.of(context)!.donationBatch33
                     : '${_neededBy!.year}-'
                           '${_neededBy!.month.toString().padLeft(2, '0')}-'
                           '${_neededBy!.day.toString().padLeft(2, '0')}',
@@ -265,11 +266,11 @@ class _BloodRequestFormState extends State<BloodRequestForm> {
           TextFormField(
             controller: _hospitalCtrl,
             decoration: _decoration(
-              'Hospital',
+              AppLocalizations.of(context)!.donationBatch34,
               icon: Icons.local_hospital_outlined,
             ),
             validator: (v) =>
-                (v == null || v.trim().isEmpty) ? 'Enter hospital' : null,
+                (v == null || v.trim().isEmpty) ? AppLocalizations.of(context)!.donationBatch35 : null,
           ),
 
           const SizedBox(height: 16),
@@ -277,18 +278,18 @@ class _BloodRequestFormState extends State<BloodRequestForm> {
             controller: _contactCtrl,
             keyboardType: TextInputType.phone,
             decoration: _decoration(
-              'Contact number',
+              AppLocalizations.of(context)!.donationBatch36,
               icon: Icons.phone_outlined,
             ),
             validator: (v) =>
-                (v == null || v.trim().isEmpty) ? 'Enter contact number' : null,
+                (v == null || v.trim().isEmpty) ? AppLocalizations.of(context)!.donationBatch37 : null,
           ),
 
           const SizedBox(height: 16),
           TextFormField(
             controller: _noteCtrl,
             maxLines: 3,
-            decoration: _decoration('Note (optional)', icon: Icons.notes),
+            decoration: _decoration(AppLocalizations.of(context)!.donationBatch38, icon: Icons.notes),
           ),
 
           const SizedBox(height: 24),
@@ -312,8 +313,8 @@ class _BloodRequestFormState extends State<BloodRequestForm> {
                         color: Colors.white,
                       ),
                     )
-                  : const Text(
-                      'Post Request',
+                  : Text(
+                      AppLocalizations.of(context)!.donationBatch18,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,

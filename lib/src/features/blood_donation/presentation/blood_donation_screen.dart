@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -70,17 +71,17 @@ class _BloodDonationScreenState extends State<BloodDonationScreen> {
         elevation: 0,
         centerTitle: true,
         title: Column(
-          children: const [
-            Text('Blood Donation',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+          children: [
+            Text(AppLocalizations.of(context)!.donationBatch15,
+                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
             SizedBox(height: 2),
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.location_on, size: 12, color: _danger),
                 SizedBox(width: 2),
-                Text('Colombo, Sri Lanka',
-                    style: TextStyle(
+                Text(AppLocalizations.of(context)!.donationBatch16,
+                    style: const TextStyle(
                         fontSize: 11, color: AppColors.textSecondary)),
                 Icon(Icons.keyboard_arrow_down,
                     size: 14, color: AppColors.textSecondary),
@@ -133,9 +134,9 @@ class _BloodDonationScreenState extends State<BloodDonationScreen> {
       color: Colors.white,
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
       child: Row(children: [
-        tab('Find Donors', 0),
+        tab(AppLocalizations.of(context)!.donationBatch17, 0),
         const SizedBox(width: 8),
-        tab('Post Request', 1),
+        tab(AppLocalizations.of(context)!.donationBatch18, 1),
       ]),
     );
   }
@@ -145,9 +146,9 @@ class _BloodDonationScreenState extends State<BloodDonationScreen> {
       stream: _donorStream,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return const Center(
-            child: Text('Could not load donors',
-                style: TextStyle(color: AppColors.textSecondary)),
+          return Center(
+            child: Text(AppLocalizations.of(context)!.donationBatch19,
+                style: const TextStyle(color: AppColors.textSecondary)),
           );
         }
         if (!snapshot.hasData) {
@@ -188,8 +189,8 @@ class _BloodDonationScreenState extends State<BloodDonationScreen> {
               children: [
                 Text(
                   _position == null
-                      ? '${donors.length} donors found'
-                      : '${donors.length} donors found near you',
+                      ? AppLocalizations.of(context)!.donationBatch91(donors.length.toString())
+                      : AppLocalizations.of(context)!.donationBatch92(donors.length.toString()),
                   style: const TextStyle(
                       fontSize: 13, fontWeight: FontWeight.w600),
                 ),
@@ -197,7 +198,7 @@ class _BloodDonationScreenState extends State<BloodDonationScreen> {
                 OutlinedButton.icon(
                   onPressed: _openFilter,
                   icon: const Icon(Icons.tune, size: 16),
-                  label: const Text('Filter'),
+                  label: Text(AppLocalizations.of(context)!.donationBatch20),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.primary,
                     minimumSize: Size.zero,
@@ -212,11 +213,11 @@ class _BloodDonationScreenState extends State<BloodDonationScreen> {
             ),
             const SizedBox(height: 8),
             if (donors.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 24),
                 child: Center(
-                  child: Text('No donors found for this blood group',
-                      style: TextStyle(color: AppColors.textSecondary)),
+                  child: Text(AppLocalizations.of(context)!.donationBatch21,
+                      style: const TextStyle(color: AppColors.textSecondary)),
                 ),
               )
             else
@@ -233,13 +234,13 @@ class _BloodDonationScreenState extends State<BloodDonationScreen> {
                       builder: (_) =>
                           DonorListScreen(initialBloodGroup: _group)),
                 ),
-                child: const Text('View all donors'),
+                child: Text(AppLocalizations.of(context)!.donationBatch22),
               ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => showBecomeDonorSheet(context),
               icon: const Icon(Icons.volunteer_activism, size: 18),
-              label: const Text('Become a donor'),
+              label: Text(AppLocalizations.of(context)!.donationBatch6),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 12),

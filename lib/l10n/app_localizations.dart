@@ -1647,6 +1647,582 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your booking with {name} has been successfully cancelled.'**
   String bookingBatch79(String name);
+
+  /// No description provided for @donationBatch1.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose your blood group'**
+  String get donationBatch1;
+
+  /// No description provided for @donationBatch2.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid phone number'**
+  String get donationBatch2;
+
+  /// No description provided for @donationBatch3.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Location was not available, so your distance will not be shown.'**
+  String get donationBatch3;
+
+  /// No description provided for @donationBatch4.
+  ///
+  /// In en, this message translates to:
+  /// **'You are registered as a donor'**
+  String get donationBatch4;
+
+  /// No description provided for @donationBatch5.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Please try again.'**
+  String get donationBatch5;
+
+  /// No description provided for @donationBatch6.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a donor'**
+  String get donationBatch6;
+
+  /// No description provided for @donationBatch7.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, blood group and phone number will be visible to signed-in users who are looking for donors.'**
+  String get donationBatch7;
+
+  /// No description provided for @donationBatch8.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood group'**
+  String get donationBatch8;
+
+  /// No description provided for @donationBatch9.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get donationBatch9;
+
+  /// No description provided for @donationBatch10.
+  ///
+  /// In en, this message translates to:
+  /// **'Area (optional, e.g. Colombo 03)'**
+  String get donationBatch10;
+
+  /// No description provided for @donationBatch11.
+  ///
+  /// In en, this message translates to:
+  /// **'I am available to donate'**
+  String get donationBatch11;
+
+  /// No description provided for @donationBatch12.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location'**
+  String get donationBatch12;
+
+  /// No description provided for @donationBatch13.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets people see how far away you are'**
+  String get donationBatch13;
+
+  /// No description provided for @donationBatch14.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get donationBatch14;
+
+  /// No description provided for @donationBatch15.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Donation'**
+  String get donationBatch15;
+
+  /// No description provided for @donationBatch16.
+  ///
+  /// In en, this message translates to:
+  /// **'Colombo, Sri Lanka'**
+  String get donationBatch16;
+
+  /// No description provided for @donationBatch17.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Donors'**
+  String get donationBatch17;
+
+  /// No description provided for @donationBatch18.
+  ///
+  /// In en, this message translates to:
+  /// **'Post Request'**
+  String get donationBatch18;
+
+  /// No description provided for @donationBatch19.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load donors'**
+  String get donationBatch19;
+
+  /// No description provided for @donationBatch20.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get donationBatch20;
+
+  /// No description provided for @donationBatch21.
+  ///
+  /// In en, this message translates to:
+  /// **'No donors found for this blood group'**
+  String get donationBatch21;
+
+  /// No description provided for @donationBatch22.
+  ///
+  /// In en, this message translates to:
+  /// **'View all donors'**
+  String get donationBatch22;
+
+  /// No description provided for @donationBatch23.
+  ///
+  /// In en, this message translates to:
+  /// **'Post Blood Request'**
+  String get donationBatch23;
+
+  /// No description provided for @donationBatch24.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select the date needed'**
+  String get donationBatch24;
+
+  /// No description provided for @donationBatch25.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not post the request. Please try again.'**
+  String get donationBatch25;
+
+  /// No description provided for @donationBatch26.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood request posted successfully'**
+  String get donationBatch26;
+
+  /// No description provided for @donationBatch27.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient name'**
+  String get donationBatch27;
+
+  /// No description provided for @donationBatch28.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter patient name'**
+  String get donationBatch28;
+
+  /// No description provided for @donationBatch29.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity (units)'**
+  String get donationBatch29;
+
+  /// No description provided for @donationBatch30.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgency'**
+  String get donationBatch30;
+
+  /// No description provided for @donationBatch31.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed by'**
+  String get donationBatch31;
+
+  /// No description provided for @donationBatch32.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get donationBatch32;
+
+  /// No description provided for @donationBatch33.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get donationBatch33;
+
+  /// No description provided for @donationBatch34.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital'**
+  String get donationBatch34;
+
+  /// No description provided for @donationBatch35.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter hospital'**
+  String get donationBatch35;
+
+  /// No description provided for @donationBatch36.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact number'**
+  String get donationBatch36;
+
+  /// No description provided for @donationBatch37.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter contact number'**
+  String get donationBatch37;
+
+  /// No description provided for @donationBatch38.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get donationBatch38;
+
+  /// No description provided for @donationBatch39.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the phone app'**
+  String get donationBatch39;
+
+  /// No description provided for @donationBatch40.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Donors'**
+  String get donationBatch40;
+
+  /// No description provided for @donationBatch41.
+  ///
+  /// In en, this message translates to:
+  /// **'Available donors only'**
+  String get donationBatch41;
+
+  /// No description provided for @donationBatch42.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get donationBatch42;
+
+  /// No description provided for @donationBatch43.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get donationBatch43;
+
+  /// No description provided for @donationBatch44.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance unavailable'**
+  String get donationBatch44;
+
+  /// No description provided for @donationBatch45.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get donationBatch45;
+
+  /// No description provided for @donationBatch46.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get donationBatch46;
+
+  /// No description provided for @donationBatch47.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor List'**
+  String get donationBatch47;
+
+  /// No description provided for @donationBatch48.
+  ///
+  /// In en, this message translates to:
+  /// **'Search donors by name'**
+  String get donationBatch48;
+
+  /// No description provided for @donationBatch49.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get donationBatch49;
+
+  /// No description provided for @donationBatch50.
+  ///
+  /// In en, this message translates to:
+  /// **'No donors match your filters'**
+  String get donationBatch50;
+
+  /// No description provided for @donationBatch51.
+  ///
+  /// In en, this message translates to:
+  /// **'Organ Donor Registry'**
+  String get donationBatch51;
+
+  /// No description provided for @donationBatch52.
+  ///
+  /// In en, this message translates to:
+  /// **'Become an Organ Donor'**
+  String get donationBatch52;
+
+  /// No description provided for @donationBatch53.
+  ///
+  /// In en, this message translates to:
+  /// **'Register your interest in becoming an organ donor and help save lives.'**
+  String get donationBatch53;
+
+  /// No description provided for @donationBatch54.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Information'**
+  String get donationBatch54;
+
+  /// No description provided for @donationBatch55.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get donationBatch55;
+
+  /// No description provided for @donationBatch56.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get donationBatch56;
+
+  /// No description provided for @donationBatch57.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name'**
+  String get donationBatch57;
+
+  /// No description provided for @donationBatch58.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get donationBatch58;
+
+  /// No description provided for @donationBatch59.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your age'**
+  String get donationBatch59;
+
+  /// No description provided for @donationBatch60.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid age (18 or above)'**
+  String get donationBatch60;
+
+  /// No description provided for @donationBatch61.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get donationBatch61;
+
+  /// No description provided for @donationBatch62.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number'**
+  String get donationBatch62;
+
+  /// No description provided for @donationBatch63.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your phone number'**
+  String get donationBatch63;
+
+  /// No description provided for @donationBatch64.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get donationBatch64;
+
+  /// No description provided for @donationBatch65.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your home address'**
+  String get donationBatch65;
+
+  /// No description provided for @donationBatch66.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your address'**
+  String get donationBatch66;
+
+  /// No description provided for @donationBatch67.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get donationBatch67;
+
+  /// No description provided for @donationBatch68.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get donationBatch68;
+
+  /// No description provided for @donationBatch69.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get donationBatch69;
+
+  /// No description provided for @donationBatch70.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get donationBatch70;
+
+  /// No description provided for @donationBatch71.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your gender'**
+  String get donationBatch71;
+
+  /// No description provided for @donationBatch72.
+  ///
+  /// In en, this message translates to:
+  /// **'Organ Donation Information'**
+  String get donationBatch72;
+
+  /// No description provided for @donationBatch73.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Organs You Wish to Donate'**
+  String get donationBatch73;
+
+  /// No description provided for @donationBatch74.
+  ///
+  /// In en, this message translates to:
+  /// **'Kidneys'**
+  String get donationBatch74;
+
+  /// No description provided for @donationBatch75.
+  ///
+  /// In en, this message translates to:
+  /// **'Liver'**
+  String get donationBatch75;
+
+  /// No description provided for @donationBatch76.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart'**
+  String get donationBatch76;
+
+  /// No description provided for @donationBatch77.
+  ///
+  /// In en, this message translates to:
+  /// **'Lungs'**
+  String get donationBatch77;
+
+  /// No description provided for @donationBatch78.
+  ///
+  /// In en, this message translates to:
+  /// **'Pancreas'**
+  String get donationBatch78;
+
+  /// No description provided for @donationBatch79.
+  ///
+  /// In en, this message translates to:
+  /// **'Corneas'**
+  String get donationBatch79;
+
+  /// No description provided for @donationBatch80.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm that I understand organ donation and agree to register my interest.'**
+  String get donationBatch80;
+
+  /// No description provided for @donationBatch81.
+  ///
+  /// In en, this message translates to:
+  /// **'Register as an Organ Donor'**
+  String get donationBatch81;
+
+  /// No description provided for @donationBatch82.
+  ///
+  /// In en, this message translates to:
+  /// **'Your information is stored securely and is only visible to you.'**
+  String get donationBatch82;
+
+  /// No description provided for @donationBatch83.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select at least one organ.'**
+  String get donationBatch83;
+
+  /// No description provided for @donationBatch84.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your consent.'**
+  String get donationBatch84;
+
+  /// No description provided for @donationBatch85.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your registration. Please try again.'**
+  String get donationBatch85;
+
+  /// No description provided for @donationBatch86.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration Completed'**
+  String get donationBatch86;
+
+  /// No description provided for @donationBatch87.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get donationBatch87;
+
+  /// No description provided for @donationBatch88.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get donationBatch88;
+
+  /// No description provided for @donationBatch89.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get donationBatch89;
+
+  /// No description provided for @donationBatch90.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get donationBatch90;
+
+  /// No description provided for @donationBatch91.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} donors found'**
+  String donationBatch91(String count);
+
+  /// No description provided for @donationBatch92.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} donors found near you'**
+  String donationBatch92(String count);
+
+  /// No description provided for @donationBatch93.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum distance: {count} km'**
+  String donationBatch93(String count);
+
+  /// No description provided for @donationBatch94.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} km away'**
+  String donationBatch94(String count);
+
+  /// No description provided for @donationBatch95.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} units'**
+  String donationBatch95(String count);
+
+  /// No description provided for @donationBatch96.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you, {name}!\n\nYour registration has been saved.'**
+  String donationBatch96(String name);
 }
 
 class _AppLocalizationsDelegate

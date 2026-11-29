@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -73,11 +74,11 @@ class _BecomeDonorSheetState extends State<_BecomeDonorSheet> {
   Future<void> _save() async {
     final phone = _phoneCtrl.text.trim();
     if (_group == null) {
-      setState(() => _error = 'Please choose your blood group');
+      setState(() => _error = AppLocalizations.of(context)!.donationBatch1);
       return;
     }
     if (phone.replaceAll(RegExp(r'\D'), '').length < 9) {
-      setState(() => _error = 'Please enter a valid phone number');
+      setState(() => _error = AppLocalizations.of(context)!.donationBatch2);
       return;
     }
 
@@ -115,8 +116,8 @@ class _BecomeDonorSheetState extends State<_BecomeDonorSheet> {
         SnackBar(
           content: Text(
             locationMissing
-                ? 'Saved. Location was not available, so your distance will not be shown.'
-                : 'You are registered as a donor',
+                ? AppLocalizations.of(context)!.donationBatch3
+                : AppLocalizations.of(context)!.donationBatch4,
           ),
         ),
       );
@@ -124,7 +125,7 @@ class _BecomeDonorSheetState extends State<_BecomeDonorSheet> {
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _error = 'Could not save. Please try again.';
+        _error = AppLocalizations.of(context)!.donationBatch5;
       });
     }
   }
@@ -145,18 +146,18 @@ class _BecomeDonorSheetState extends State<_BecomeDonorSheet> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Become a donor',
+                  Text(AppLocalizations.of(context)!.donationBatch6,
                       style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                          const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 6),
-                  const Text(
-                    'Your name, blood group and phone number will be visible to signed-in users who are looking for donors.',
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.donationBatch7,
+                    style: const TextStyle(
                         fontSize: 12, color: AppColors.textSecondary),
                   ),
                   const SizedBox(height: 16),
-                  const Text('Blood group',
-                      style: TextStyle(fontWeight: FontWeight.w600)),
+                  Text(AppLocalizations.of(context)!.donationBatch8,
+                      style: const TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -183,32 +184,32 @@ class _BecomeDonorSheetState extends State<_BecomeDonorSheet> {
                   TextField(
                     controller: _phoneCtrl,
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(
-                      labelText: 'Phone number',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: AppLocalizations.of(context)!.donationBatch9,
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _areaCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Area (optional, e.g. Colombo 03)',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: AppLocalizations.of(context)!.donationBatch10,
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('I am available to donate'),
+                    title: Text(AppLocalizations.of(context)!.donationBatch11),
                     value: _available,
                     activeThumbColor: AppColors.primary,
                     onChanged: (v) => setState(() => _available = v),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Share my location'),
-                    subtitle: const Text(
-                      'Lets people see how far away you are',
-                      style: TextStyle(fontSize: 12),
+                    title: Text(AppLocalizations.of(context)!.donationBatch12),
+                    subtitle: Text(
+                      AppLocalizations.of(context)!.donationBatch13,
+                      style: const TextStyle(fontSize: 12),
                     ),
                     value: _shareLocation,
                     activeThumbColor: AppColors.primary,
@@ -236,7 +237,7 @@ class _BecomeDonorSheetState extends State<_BecomeDonorSheet> {
                               child: CircularProgressIndicator(
                                   strokeWidth: 2, color: Colors.white),
                             )
-                          : const Text('Save'),
+                          : Text(AppLocalizations.of(context)!.donationBatch14),
                     ),
                   ),
                 ],
