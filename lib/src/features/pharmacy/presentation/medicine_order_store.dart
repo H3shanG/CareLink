@@ -1,4 +1,8 @@
+import 'package:flutter/foundation.dart';
+
 import '../../../models/pharmacy.dart';
+import '../../auth/services/auth_service.dart';
+import '../data/medicine_order_repository.dart';
 
 class MedicineOrder {
   final String id;
@@ -24,10 +28,11 @@ class MedicineOrder {
   });
 }
 
-/// In-memory store (same pattern as the other request stores in the project).
-/// TODO: replace with Firestore writes when the backend collections are ready.
+/// Keeps orders in memory for the UI and saves each new order to Firestore
+/// (collection: medicine_orders) in the background.
 class MedicineOrderStore {
   static final List<MedicineOrder> orders = [];
+  static final MedicineOrderRepository _repo = MedicineOrderRepository();
 
   static MedicineOrder place({
     required Medicine medicine,
@@ -46,6 +51,24 @@ class MedicineOrderStore {
       placedAt: DateTime.now(),
     );
     orders.insert(0, order);
+
+    if (AuthService.currentUserId != null) {
+      _repo.saveOrder(order).catchError((Object e) {
+        debugPrint('Saving medicine order failed: $e');
+      });
+    }
     return order;
+  }
+
+  /// Loads the signed-in user's saved orders from Firestore into the list.
+  static Future<void> loadFromFirestore() async {
+    try {
+      final saved = await _repo.loadMyOrders();
+      orders
+        ..clear()
+        ..addAll(saved);
+    } catch (e) {
+      debugPrint('Loading medicine orders failed: $e');
+    }
   }
 }

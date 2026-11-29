@@ -5,9 +5,21 @@ import 'medicine_order_store.dart';
 
 const Color _kGreen = Color(0xFF2E9E5B);
 
-
-class MedicineOrdersScreen extends StatelessWidget {
+class MedicineOrdersScreen extends StatefulWidget {
   const MedicineOrdersScreen({super.key});
+
+  @override
+  State<MedicineOrdersScreen> createState() => _MedicineOrdersScreenState();
+}
+
+class _MedicineOrdersScreenState extends State<MedicineOrdersScreen> {
+  @override
+  void initState() {
+    super.initState();
+    MedicineOrderStore.loadFromFirestore().then((_) {
+      if (mounted) setState(() {});
+    });
+  }
 
   String _two(int n) => n.toString().padLeft(2, '0');
 
@@ -55,7 +67,8 @@ class MedicineOrdersScreen extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.textPrimary)),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 3),
                             decoration: BoxDecoration(
                               color: const Color(0xFFDDF1E5),
                               borderRadius: BorderRadius.circular(20),
@@ -70,21 +83,27 @@ class MedicineOrdersScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text('${o.medicine} x ${o.quantity}',
-                          style: TextStyle(fontSize: 15, color: AppColors.textPrimary)),
+                          style: TextStyle(
+                              fontSize: 15, color: AppColors.textPrimary)),
                       Text(o.pharmacy,
-                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                          style: TextStyle(
+                              fontSize: 12, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       Text('Deliver to: ${o.address}',
-                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                          style: TextStyle(
+                              fontSize: 12, color: AppColors.textSecondary)),
                       Text('Contact: ${o.phone}',
-                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                          style: TextStyle(
+                              fontSize: 12, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
                               '${d.year}-${_two(d.month)}-${_two(d.day)}  ${_two(d.hour)}:${_two(d.minute)}',
-                              style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textSecondary)),
                           Text('Rs. ${o.total}',
                               style: TextStyle(
                                   fontWeight: FontWeight.bold,
