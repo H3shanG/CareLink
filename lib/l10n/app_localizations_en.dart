@@ -251,4 +251,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authGenericError => 'Something went wrong. Please try again';
+
+  @override
+  String get homeAdult => 'Adult';
+
+  @override
+  String get homeChild => 'Child';
+
+  @override
+  String get homeLocation => 'Colombo, Sri Lanka';
+
+  @override
+  String get homeSearch => 'Search services, providers...';
+
+  @override
+  String get homeBlood => 'Blood Donation';
+
+  @override
+  String get homeCaregiver => 'Caregiver Booking';
+
+  @override
+  String get homePharmacy => 'Medicine & Pharmacy';
+
+  @override
+  String get homeEmergency => 'Emergency Transport';
+
+  @override
+  String get homeEquipment => 'Medical Equipment';
+
+  @override
+  String get homeOrgan => 'Organ Donor Registry';
+
+  @override
+  String get homeAdultServices => 'Adult Care Services';
+
+  @override
+  String get homeUrgent => 'Need urgent help?';
+
+  @override
+  String get homeHere => 'We\'re here for you.';
+
+  @override
+  String get homeRequestNow => 'Request Now';
+
+  @override
+  String get homeSeeAll => 'See All';
+
+  @override
+  String get homeNav => 'Home';
+
+  @override
+  String get homeRequests => 'My Requests';
+
+  @override
+  String get homeMessages => 'Messages';
+
+  @override
+  String get homeProfile => 'Profile';
+
+  @override
+  String get homeAllAdult => 'All Adult Care Services';
+
+  @override
+  String homeComingSoon(String service) {
+    return '$service is coming soon';
+  }
+
+  @override
+  String get homeSickChild => 'Sick Child Care';
+
+  @override
+  String get homeBabyRecord => 'Baby Health Record';
+
+  @override
+  String get homePediatricMedicine => 'Pediatric Medicine';
+
+  @override
+  String get homeBabyEquipment => 'Baby Equipment Rental';
+
+  @override
+  String get homePediatrician => 'Pediatrician Locator';
+
+  @override
+  String get homeHappyChild => 'Happy & Healthy Childhood';
+
+  @override
+  String get homeTrustedCare => 'Trusted care for your little ones.';
+
+  @override
+  String get homeChildServices => 'Child Care Services';
 }

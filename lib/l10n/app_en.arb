@@ -76,5 +76,41 @@
   "authNoInternet": "No internet connection",
   "authEmailInUse": "An account already exists for this email",
   "authWeakPassword": "Password is too weak",
-  "authGenericError": "Something went wrong. Please try again"
+  "authGenericError": "Something went wrong. Please try again",
+  "homeAdult": "Adult",
+  "homeChild": "Child",
+  "homeLocation": "Colombo, Sri Lanka",
+  "homeSearch": "Search services, providers...",
+  "homeBlood": "Blood Donation",
+  "homeCaregiver": "Caregiver Booking",
+  "homePharmacy": "Medicine & Pharmacy",
+  "homeEmergency": "Emergency Transport",
+  "homeEquipment": "Medical Equipment",
+  "homeOrgan": "Organ Donor Registry",
+  "homeAdultServices": "Adult Care Services",
+  "homeUrgent": "Need urgent help?",
+  "homeHere": "We're here for you.",
+  "homeRequestNow": "Request Now",
+  "homeSeeAll": "See All",
+  "homeNav": "Home",
+  "homeRequests": "My Requests",
+  "homeMessages": "Messages",
+  "homeProfile": "Profile",
+  "homeAllAdult": "All Adult Care Services",
+  "homeComingSoon": "{service} is coming soon",
+  "homeSickChild": "Sick Child Care",
+  "homeBabyRecord": "Baby Health Record",
+  "homePediatricMedicine": "Pediatric Medicine",
+  "homeBabyEquipment": "Baby Equipment Rental",
+  "homePediatrician": "Pediatrician Locator",
+  "homeHappyChild": "Happy & Healthy Childhood",
+  "homeTrustedCare": "Trusted care for your little ones.",
+  "homeChildServices": "Child Care Services",
+  "@homeComingSoon": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  }
 }

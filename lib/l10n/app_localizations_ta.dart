@@ -256,4 +256,93 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get authGenericError => 'பிழை ஏற்பட்டது. மீண்டும் முயலவும்';
+
+  @override
+  String get homeAdult => 'வயது வந்தோர்';
+
+  @override
+  String get homeChild => 'குழந்தை';
+
+  @override
+  String get homeLocation => 'கொழும்பு, இலங்கை';
+
+  @override
+  String get homeSearch => 'சேவைகளைத் தேடுங்கள்...';
+
+  @override
+  String get homeBlood => 'இரத்த தானம்';
+
+  @override
+  String get homeCaregiver => 'பராமரிப்பாளர் முன்பதிவு';
+
+  @override
+  String get homePharmacy => 'மருந்து மற்றும் மருந்தகம்';
+
+  @override
+  String get homeEmergency => 'அவசர போக்குவரத்து';
+
+  @override
+  String get homeEquipment => 'மருத்துவ உபகரணங்கள்';
+
+  @override
+  String get homeOrgan => 'உறுப்பு தானப் பதிவு';
+
+  @override
+  String get homeAdultServices => 'வயது வந்தோர் பராமரிப்பு';
+
+  @override
+  String get homeUrgent => 'அவசர உதவி தேவையா?';
+
+  @override
+  String get homeHere => 'நாங்கள் உங்களுடன் இருக்கிறோம்.';
+
+  @override
+  String get homeRequestNow => 'இப்போது கோருங்கள்';
+
+  @override
+  String get homeSeeAll => 'அனைத்தும்';
+
+  @override
+  String get homeNav => 'முகப்பு';
+
+  @override
+  String get homeRequests => 'என் கோரிக்கைகள்';
+
+  @override
+  String get homeMessages => 'செய்திகள்';
+
+  @override
+  String get homeProfile => 'சுயவிவரம்';
+
+  @override
+  String get homeAllAdult => 'அனைத்து வயது வந்தோர் பராமரிப்பு சேவைகள்';
+
+  @override
+  String homeComingSoon(String service) {
+    return '$service விரைவில் கிடைக்கும்';
+  }
+
+  @override
+  String get homeSickChild => 'நோயுற்ற குழந்தை பராமரிப்பு';
+
+  @override
+  String get homeBabyRecord => 'குழந்தை நலப் பதிவு';
+
+  @override
+  String get homePediatricMedicine => 'குழந்தை மருந்துகள்';
+
+  @override
+  String get homeBabyEquipment => 'குழந்தை உபகரண வாடகை';
+
+  @override
+  String get homePediatrician => 'குழந்தை மருத்துவர் தேடல்';
+
+  @override
+  String get homeHappyChild => 'மகிழ்ச்சியான ஆரோக்கியமான குழந்தைப் பருவம்';
+
+  @override
+  String get homeTrustedCare => 'உங்கள் குழந்தைகளுக்கு நம்பகமான பராமரிப்பு.';
+
+  @override
+  String get homeChildServices => 'குழந்தை பராமரிப்பு சேவைகள்';
 }

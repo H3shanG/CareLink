@@ -249,4 +249,93 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get authGenericError => 'දෝෂයක් ඇති විය. නැවත උත්සාහ කරන්න';
+
+  @override
+  String get homeAdult => 'වැඩිහිටි';
+
+  @override
+  String get homeChild => 'ළමා';
+
+  @override
+  String get homeLocation => 'කොළඹ, ශ්‍රී ලංකාව';
+
+  @override
+  String get homeSearch => 'සේවා, සැපයුම්කරුවන් සොයන්න...';
+
+  @override
+  String get homeBlood => 'රුධිර පරිත්‍යාගය';
+
+  @override
+  String get homeCaregiver => 'රැකවරණ සේවා වෙන් කිරීම';
+
+  @override
+  String get homePharmacy => 'ඖෂධ හා ෆාමසි';
+
+  @override
+  String get homeEmergency => 'හදිසි ප්‍රවාහනය';
+
+  @override
+  String get homeEquipment => 'වෛද්‍ය උපකරණ';
+
+  @override
+  String get homeOrgan => 'අවයව දායක ලේඛනය';
+
+  @override
+  String get homeAdultServices => 'වැඩිහිටි රැකවරණ සේවා';
+
+  @override
+  String get homeUrgent => 'හදිසි උපකාර අවශ්‍යද?';
+
+  @override
+  String get homeHere => 'අපි ඔබ වෙනුවෙන් සිටිමු.';
+
+  @override
+  String get homeRequestNow => 'දැන් ඉල්ලන්න';
+
+  @override
+  String get homeSeeAll => 'සියල්ල බලන්න';
+
+  @override
+  String get homeNav => 'මුල් පිටුව';
+
+  @override
+  String get homeRequests => 'මගේ ඉල්ලීම්';
+
+  @override
+  String get homeMessages => 'පණිවිඩ';
+
+  @override
+  String get homeProfile => 'පැතිකඩ';
+
+  @override
+  String get homeAllAdult => 'සියලු වැඩිහිටි රැකවරණ සේවා';
+
+  @override
+  String homeComingSoon(String service) {
+    return '$service ළඟදීම ලබා ගත හැක';
+  }
+
+  @override
+  String get homeSickChild => 'රෝගී ළමා රැකවරණය';
+
+  @override
+  String get homeBabyRecord => 'ළදරු සෞඛ්‍ය වාර්තා';
+
+  @override
+  String get homePediatricMedicine => 'ළමා ඖෂධ';
+
+  @override
+  String get homeBabyEquipment => 'ළදරු උපකරණ කුලියට';
+
+  @override
+  String get homePediatrician => 'ළමා වෛද්‍යවරු සොයන්න';
+
+  @override
+  String get homeHappyChild => 'සතුටුදායක සෞඛ්‍යමත් ළමා කාලයක්';
+
+  @override
+  String get homeTrustedCare => 'ඔබේ දරුවන්ට විශ්වාසවන්ත රැකවරණය.';
+
+  @override
+  String get homeChildServices => 'ළමා රැකවරණ සේවා';
 }

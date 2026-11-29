@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
 
 import '../../requests/presentation/urgent_request_screen.dart';
 import '../../../core/constants/app_colors.dart';
@@ -41,39 +42,41 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
   int _navIndex = 0;
   late final Stream<int> _unreadCount = NotificationService().getUnreadCount();
 
-  final List<_Service> _services = const [
+  AppLocalizations get l10n => AppLocalizations.of(context)!;
+
+  List<_Service> get _services => [
     _Service(
-      'Blood\nDonation',
+      l10n.homeBlood,
       Icons.water_drop,
       Color(0xFFE53935),
       RouteNames.bloodDonation,
     ),
     _Service(
-      'Caregiver\nBooking',
+      l10n.homeCaregiver,
       Icons.person,
       Color(0xFF43A047),
       RouteNames.caregiverList,
     ),
     _Service(
-      'Medicine &\nPharmacy',
+      l10n.homePharmacy,
       Icons.medication,
       Color(0xFF1E5BB8),
       _Routes.pharmacy,
     ),
     _Service(
-      'Emergency\nTransport',
+      l10n.homeEmergency,
       Icons.local_shipping,
       Color(0xFFE53935),
       _Routes.emergency,
     ),
     _Service(
-      'Medical\nEquipment',
+      l10n.homeEquipment,
       Icons.accessible,
       Color(0xFF1E5BB8),
       _Routes.equipmentRental,
     ),
     _Service(
-      'Organ\nDonor Registry',
+      l10n.homeOrgan,
       Icons.favorite,
       Color(0xFFE91E8C),
       _Routes.organDonor,
@@ -98,7 +101,7 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
             const SizedBox(height: 16),
             _buildUrgentBanner(),
             const SizedBox(height: 20),
-            _buildSectionTitle('Adult Care Services'),
+            _buildSectionTitle(l10n.homeAdultServices),
             const SizedBox(height: 12),
             _buildServiceGrid(),
           ],
@@ -155,14 +158,14 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
           ],
         ),
         Row(
-          children: const [
-            Icon(Icons.location_on, color: _danger, size: 16),
-            SizedBox(width: 4),
+          children: [
+            const Icon(Icons.location_on, color: _danger, size: 16),
+            const SizedBox(width: 4),
             Text(
-              'Colombo, Sri Lanka',
-              style: TextStyle(fontSize: 13, color: AppColors.textPrimary),
+              l10n.homeLocation,
+              style: const TextStyle(fontSize: 13, color: AppColors.textPrimary),
             ),
-            Icon(Icons.keyboard_arrow_down, size: 18),
+            const Icon(Icons.keyboard_arrow_down, size: 18),
           ],
         ),
       ],
@@ -172,7 +175,7 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
   Widget _buildSearchBar() {
     return TextField(
       decoration: InputDecoration(
-        hintText: 'Search services, providers...',
+        hintText: l10n.homeSearch,
         hintStyle: const TextStyle(
           fontSize: 13,
           color: AppColors.textSecondary,
@@ -211,16 +214,16 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Need urgent help?',
+                Text(
+                  l10n.homeUrgent,
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     color: AppColors.textPrimary,
                   ),
                 ),
-                const Text(
-                  "We're here for you.",
+                Text(
+                  l10n.homeHere,
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
@@ -248,9 +251,9 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
                       vertical: 10,
                     ),
                   ),
-                  child: const Text(
-                    'Request Now',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  child: Text(
+                    l10n.homeRequestNow,
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
                 ),
               ],
@@ -271,17 +274,17 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
+        Expanded(child: Text(
           title,
           style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
             color: AppColors.textPrimary,
           ),
-        ),
+        )),
         TextButton(
           onPressed: () => _showAllServices(context),
-          child: const Text('See All', style: TextStyle(fontSize: 12)),
+          child: Text(l10n.homeSeeAll, style: const TextStyle(fontSize: 12)),
         ),
       ],
     );
@@ -296,7 +299,7 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
         crossAxisCount: 3,
         mainAxisSpacing: 12,
         crossAxisSpacing: 12,
-        childAspectRatio: 0.95,
+        childAspectRatio: 0.78,
       ),
       itemBuilder: (context, i) {
         final s = _services[i];
@@ -356,19 +359,19 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
       unselectedItemColor: AppColors.textSecondary,
       selectedFontSize: 11,
       unselectedFontSize: 11,
-      items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+      items: [
+        BottomNavigationBarItem(icon: const Icon(Icons.home), label: l10n.homeNav),
         BottomNavigationBarItem(
-          icon: Icon(Icons.receipt_long_outlined),
-          label: 'My Requests',
+          icon: const Icon(Icons.receipt_long_outlined),
+          label: l10n.homeRequests,
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.chat_bubble_outline),
-          label: 'Messages',
+          icon: const Icon(Icons.chat_bubble_outline),
+          label: l10n.homeMessages,
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.person_outline),
-          label: 'Profile',
+          icon: const Icon(Icons.person_outline),
+          label: l10n.homeProfile,
         ),
       ],
     );
@@ -376,39 +379,40 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
 }
 
 void _showAllServices(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
   final services = <Map<String, dynamic>>[
     {
-      'title': 'Blood Donation',
+      'title': l10n.homeBlood,
       'icon': Icons.bloodtype,
       'color': Colors.red,
       'screen': const BloodDonationScreen(),
     },
     {
-      'title': 'Caregiver Booking',
+      'title': l10n.homeCaregiver,
       'icon': Icons.person,
       'color': Colors.green,
       'screen': null,
     },
     {
-      'title': 'Medicine & Pharmacy',
+      'title': l10n.homePharmacy,
       'icon': Icons.medication,
       'color': Colors.blue,
       'screen': null,
     },
     {
-      'title': 'Emergency Transport',
+      'title': l10n.homeEmergency,
       'icon': Icons.local_shipping,
       'color': Colors.red,
       'screen': null,
     },
     {
-      'title': 'Medical Equipment',
+      'title': l10n.homeEquipment,
       'icon': Icons.accessible,
       'color': Colors.indigo,
       'screen': const EquipmentRentalScreen(),
     },
     {
-      'title': 'Organ Donor Registry',
+      'title': l10n.homeOrgan,
       'icon': Icons.favorite,
       'color': Colors.pink,
       'screen': const OrganDonorScreen(),
@@ -427,9 +431,9 @@ void _showAllServices(BuildContext context) {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'All Adult Care Services',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          Text(
+            l10n.homeAllAdult,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           ...services.map(
@@ -447,7 +451,7 @@ void _showAllServices(BuildContext context) {
                   );
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('${s['title']} is coming soon')),
+                    SnackBar(content: Text(l10n.homeComingSoon(s['title'] as String))),
                   );
                 }
               },

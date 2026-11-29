@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
 
 import '../../../core/routes/route_names.dart';
 import 'child_my_requests_screen.dart';
@@ -16,34 +17,35 @@ class ChildHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final services = [
       {
-        'name': 'Sick Child Care',
+        'name': l10n.homeSickChild,
         'icon': Icons.medical_services_outlined,
         'color': Colors.pink,
       },
       {
-        'name': 'Baby Health Record',
+        'name': l10n.homeBabyRecord,
         'icon': Icons.description_outlined,
         'color': Colors.teal,
       },
       {
-        'name': 'Pediatric Medicine',
+        'name': l10n.homePediatricMedicine,
         'icon': Icons.medication_outlined,
         'color': Colors.purple,
       },
       {
-        'name': 'Baby Equipment Rental',
+        'name': l10n.homeBabyEquipment,
         'icon': Icons.child_friendly,
         'color': Colors.blue,
       },
       {
-        'name': 'Pediatrician Locator',
+        'name': l10n.homePediatrician,
         'icon': Icons.location_on,
         'color': Colors.green,
       },
       {
-        'name': 'Emergency Transport',
+        'name': l10n.homeEmergency,
         'icon': Icons.local_shipping,
         'color': Colors.red,
       },
@@ -77,12 +79,12 @@ class ChildHomeScreen extends StatelessWidget {
 
               const SizedBox(height: 8),
 
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.location_on, size: 17),
-                  SizedBox(width: 5),
-                  Text('Colombo, Sri Lanka'),
-                  Icon(Icons.keyboard_arrow_down),
+                  const Icon(Icons.location_on, size: 17),
+                  const SizedBox(width: 5),
+                  Text(l10n.homeLocation),
+                  const Icon(Icons.keyboard_arrow_down),
                 ],
               ),
 
@@ -92,7 +94,7 @@ class ChildHomeScreen extends StatelessWidget {
               // Search bar
               TextField(
                 decoration: InputDecoration(
-                  hintText: 'Search services, providers...',
+                  hintText: l10n.homeSearch,
                   prefixIcon: const Icon(Icons.search),
                   filled: true,
                   fillColor: Colors.white,
@@ -107,7 +109,7 @@ class ChildHomeScreen extends StatelessWidget {
 
               // Promotional banner
               Container(
-                height: 140,
+                constraints: const BoxConstraints(minHeight: 140),
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: const Color(0xFFFFE7EA),
@@ -115,22 +117,22 @@ class ChildHomeScreen extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Happy & Healthy\nChildhood',
+                            l10n.homeHappyChild,
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          SizedBox(height: 8),
+                          const SizedBox(height: 8),
                           Text(
-                            'Trusted care for your little ones.',
-                            style: TextStyle(fontSize: 12),
+                            l10n.homeTrustedCare,
+                            style: const TextStyle(fontSize: 12),
                           ),
                         ],
                       ),
@@ -154,11 +156,16 @@ class ChildHomeScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Child Care Services',
-                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+                  Expanded(
+                    child: Text(
+                      l10n.homeChildServices,
+                      style: const TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
-                  TextButton(onPressed: () {}, child: const Text('See All')),
+                  TextButton(onPressed: () {}, child: Text(l10n.homeSeeAll)),
                 ],
               ),
 
@@ -173,7 +180,7 @@ class ChildHomeScreen extends StatelessWidget {
                   crossAxisCount: 3,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 0.95,
+                  childAspectRatio: 0.78,
                 ),
 
                 itemBuilder: (context, index) {
@@ -294,19 +301,22 @@ class ChildHomeScreen extends StatelessWidget {
             Navigator.pushNamed(context, RouteNames.profile);
           }
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.assignment_outlined),
-            label: 'My Requests',
+            icon: const Icon(Icons.home),
+            label: l10n.homeNav,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.message_outlined),
-            label: 'Messages',
+            icon: const Icon(Icons.assignment_outlined),
+            label: l10n.homeRequests,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            label: 'Profile',
+            icon: const Icon(Icons.message_outlined),
+            label: l10n.homeMessages,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.person_outline),
+            label: l10n.homeProfile,
           ),
         ],
       ),

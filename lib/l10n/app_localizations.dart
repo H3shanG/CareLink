@@ -561,6 +561,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again'**
   String get authGenericError;
+
+  /// No description provided for @homeAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult'**
+  String get homeAdult;
+
+  /// No description provided for @homeChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Child'**
+  String get homeChild;
+
+  /// No description provided for @homeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Colombo, Sri Lanka'**
+  String get homeLocation;
+
+  /// No description provided for @homeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search services, providers...'**
+  String get homeSearch;
+
+  /// No description provided for @homeBlood.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Donation'**
+  String get homeBlood;
+
+  /// No description provided for @homeCaregiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver Booking'**
+  String get homeCaregiver;
+
+  /// No description provided for @homePharmacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine & Pharmacy'**
+  String get homePharmacy;
+
+  /// No description provided for @homeEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Transport'**
+  String get homeEmergency;
+
+  /// No description provided for @homeEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Equipment'**
+  String get homeEquipment;
+
+  /// No description provided for @homeOrgan.
+  ///
+  /// In en, this message translates to:
+  /// **'Organ Donor Registry'**
+  String get homeOrgan;
+
+  /// No description provided for @homeAdultServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult Care Services'**
+  String get homeAdultServices;
+
+  /// No description provided for @homeUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Need urgent help?'**
+  String get homeUrgent;
+
+  /// No description provided for @homeHere.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re here for you.'**
+  String get homeHere;
+
+  /// No description provided for @homeRequestNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Now'**
+  String get homeRequestNow;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See All'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeNav.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homeNav;
+
+  /// No description provided for @homeRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'My Requests'**
+  String get homeRequests;
+
+  /// No description provided for @homeMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get homeMessages;
+
+  /// No description provided for @homeProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get homeProfile;
+
+  /// No description provided for @homeAllAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'All Adult Care Services'**
+  String get homeAllAdult;
+
+  /// No description provided for @homeComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{service} is coming soon'**
+  String homeComingSoon(String service);
+
+  /// No description provided for @homeSickChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick Child Care'**
+  String get homeSickChild;
+
+  /// No description provided for @homeBabyRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Health Record'**
+  String get homeBabyRecord;
+
+  /// No description provided for @homePediatricMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Pediatric Medicine'**
+  String get homePediatricMedicine;
+
+  /// No description provided for @homeBabyEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Equipment Rental'**
+  String get homeBabyEquipment;
+
+  /// No description provided for @homePediatrician.
+  ///
+  /// In en, this message translates to:
+  /// **'Pediatrician Locator'**
+  String get homePediatrician;
+
+  /// No description provided for @homeHappyChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy & Healthy Childhood'**
+  String get homeHappyChild;
+
+  /// No description provided for @homeTrustedCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted care for your little ones.'**
+  String get homeTrustedCare;
+
+  /// No description provided for @homeChildServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Child Care Services'**
+  String get homeChildServices;
 }
 
 class _AppLocalizationsDelegate
