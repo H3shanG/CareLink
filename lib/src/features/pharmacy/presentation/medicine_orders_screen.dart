@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -32,14 +33,14 @@ class _MedicineOrdersScreenState extends State<MedicineOrdersScreen> {
         elevation: 0,
         foregroundColor: AppColors.textPrimary,
         centerTitle: true,
-        title: Text('My Orders',
+        title: Text(AppLocalizations.of(context)!.pharmacyBatch4,
             style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textPrimary)),
       ),
       body: orders.isEmpty
-          ? const Center(child: Text('No orders yet'))
+          ? Center(child: Text(AppLocalizations.of(context)!.pharmacyBatch5))
           : ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: orders.length,
@@ -71,7 +72,7 @@ class _MedicineOrdersScreenState extends State<MedicineOrdersScreen> {
                               color: const Color(0xFFDDF1E5),
                               borderRadius: BorderRadius.circular(20),
                             ),
-                            child: Text(o.status,
+                            child: Text(o.status == 'Placed' ? AppLocalizations.of(context)!.pharmacyBatch37 : o.status,
                                 style: const TextStyle(
                                     color: _kGreen,
                                     fontSize: 12,
@@ -87,10 +88,10 @@ class _MedicineOrdersScreenState extends State<MedicineOrdersScreen> {
                           style: TextStyle(
                               fontSize: 12, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
-                      Text('Deliver to: ${o.address}',
+                      Text(AppLocalizations.of(context)!.pharmacyMessage3(o.address),
                           style: TextStyle(
                               fontSize: 12, color: AppColors.textSecondary)),
-                      Text('Contact: ${o.phone}',
+                      Text(AppLocalizations.of(context)!.pharmacyMessage4(o.phone),
                           style: TextStyle(
                               fontSize: 12, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),

@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -24,12 +25,12 @@ class _MyHealthRecordsScreenState extends State<MyHealthRecordsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My Health Records'), centerTitle: true),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.profileBatch4), centerTitle: true),
       body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
         stream: _recordsStream,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return const Center(child: Text('Unable to load health records.'));
+            return Center(child: Text(AppLocalizations.of(context)!.profileBatch20));
           }
 
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -39,7 +40,7 @@ class _MyHealthRecordsScreenState extends State<MyHealthRecordsScreen> {
           final records = snapshot.data?.docs ?? [];
 
           if (records.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
                 child: Column(
@@ -52,7 +53,7 @@ class _MyHealthRecordsScreenState extends State<MyHealthRecordsScreen> {
                     ),
                     SizedBox(height: 12),
                     Text(
-                      'No health records saved yet.',
+                      AppLocalizations.of(context)!.profileBatch21,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -60,7 +61,7 @@ class _MyHealthRecordsScreenState extends State<MyHealthRecordsScreen> {
                     ),
                     SizedBox(height: 8),
                     Text(
-                      'Add a baby health record from the Baby Health Record section.',
+                      AppLocalizations.of(context)!.profileBatch22,
                       textAlign: TextAlign.center,
                     ),
                   ],
@@ -88,7 +89,7 @@ class _MyHealthRecordsScreenState extends State<MyHealthRecordsScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              record['name']?.toString() ?? 'Baby',
+                              record['name']?.toString() ?? AppLocalizations.of(context)!.profileBatch23,
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -98,21 +99,21 @@ class _MyHealthRecordsScreenState extends State<MyHealthRecordsScreen> {
                         ],
                       ),
                       const Divider(height: 24),
-                      _detail('Date of Birth', _formatDate(record['dob'])),
-                      _detail('Blood Group', record['bloodGroup']?.toString()),
+                      _detail(AppLocalizations.of(context)!.profileBatch24, _formatDate(record['dob'])),
+                      _detail(AppLocalizations.of(context)!.profileBatch25, record['bloodGroup']?.toString()),
                       _detail(
-                        'Weight',
+                        AppLocalizations.of(context)!.profileBatch26,
                         record['weight'] != null
                             ? '${record['weight']} kg'
                             : null,
                       ),
                       _detail(
-                        'Height',
+                        AppLocalizations.of(context)!.profileBatch27,
                         record['height'] != null
                             ? '${record['height']} cm'
                             : null,
                       ),
-                      _detail('Recorded At', _formatDate(record['createdAt'])),
+                      _detail(AppLocalizations.of(context)!.profileBatch28, _formatDate(record['createdAt'])),
                     ],
                   ),
                 ),
@@ -126,7 +127,7 @@ class _MyHealthRecordsScreenState extends State<MyHealthRecordsScreen> {
 
   String _formatDate(dynamic value) {
     if (value == null) {
-      return 'Not available';
+      return AppLocalizations.of(context)!.profileBatch29;
     }
 
     if (value is Timestamp) {
@@ -147,7 +148,7 @@ class _MyHealthRecordsScreenState extends State<MyHealthRecordsScreen> {
             width: 115,
             child: Text(label, style: const TextStyle(color: Colors.grey)),
           ),
-          Expanded(child: Text(value ?? 'Not available')),
+          Expanded(child: Text(value ?? AppLocalizations.of(context)!.profileBatch29)),
         ],
       ),
     );

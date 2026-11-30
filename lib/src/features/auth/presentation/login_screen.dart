@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/constants/asset_paths.dart';
@@ -56,7 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AuthService.messageFromCode(e.code))),
+        SnackBar(content: Text(AuthService.messageFromCode(e.code, AppLocalizations.of(context)!))),
       );
     } finally {
       if (mounted) {
@@ -69,6 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -94,7 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: AppSizes.lg),
 
                 Text(
-                  'Welcome Back',
+                  l10n.welcomeBack,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineLarge,
                 ),
@@ -102,29 +104,29 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: AppSizes.sm),
 
                 Text(
-                  'Sign in to continue to CareLink',
+                  l10n.signInDescription,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
 
                 const SizedBox(height: 40),
 
-                Text('Email', style: Theme.of(context).textTheme.labelLarge),
+                Text(l10n.email, style: Theme.of(context).textTheme.labelLarge),
 
                 const SizedBox(height: AppSizes.sm),
 
                 AppTextField(
                   controller: _emailController,
-                  hintText: 'Enter your email',
+                  hintText: l10n.enterEmail,
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: Icons.email_outlined,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your email';
+                      return l10n.emailRequired;
                     }
 
                     if (!value.contains('@')) {
-                      return 'Please enter a valid email';
+                      return l10n.invalidEmail;
                     }
 
                     return null;
@@ -133,13 +135,13 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: AppSizes.lg),
 
-                Text('Password', style: Theme.of(context).textTheme.labelLarge),
+                Text(l10n.password, style: Theme.of(context).textTheme.labelLarge),
 
                 const SizedBox(height: AppSizes.sm),
 
                 AppTextField(
                   controller: _passwordController,
-                  hintText: 'Enter your password',
+                  hintText: l10n.enterPassword,
                   prefixIcon: Icons.lock_outline_rounded,
                   obscureText: !_isPasswordVisible,
                   suffixIcon: IconButton(
@@ -156,11 +158,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter your password';
+                      return l10n.passwordRequired;
                     }
 
                     if (value.length < 6) {
-                      return 'Password must contain at least 6 characters';
+                      return l10n.passwordLength;
                     }
 
                     return null;
@@ -175,32 +177,33 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: () {
                       Navigator.pushNamed(context, RouteNames.forgotPassword);
                     },
-                    child: const Text('Forgot Password?'),
+                    child: Text(l10n.forgotPassword),
                   ),
                 ),
 
                 const SizedBox(height: AppSizes.lg),
 
                 PrimaryButton(
-                  text: 'Login',
+                  text: l10n.login,
                   isLoading: _isLoading,
                   onPressed: _login,
                 ),
 
                 const SizedBox(height: AppSizes.xxl),
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      "Don't have an account?",
+                      l10n.noAccount,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     TextButton(
                       onPressed: () {
                         Navigator.pushNamed(context, RouteNames.register);
                       },
-                      child: const Text('Create Account'),
+                      child: Text(l10n.createAccount),
                     ),
                   ],
                 ),

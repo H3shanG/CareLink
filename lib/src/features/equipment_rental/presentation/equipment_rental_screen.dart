@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../data/equipment_rental_repository.dart';
@@ -9,14 +10,14 @@ class EquipmentRentalScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Medical Equipment Rental'),
+        title: Text(AppLocalizations.of(context)!.rentalBatch1),
         centerTitle: true,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'Available Medical Equipment',
+          Text(
+            AppLocalizations.of(context)!.rentalBatch2,
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
@@ -25,7 +26,7 @@ class EquipmentRentalScreen extends StatelessWidget {
             context,
             icon: Icons.accessible,
             name: 'Wheelchair',
-            description: 'Comfortable wheelchair for daily mobility.',
+            description: AppLocalizations.of(context)!.rentalBatch7,
             price: 'Rs. 1,000 / day',
           ),
 
@@ -33,7 +34,7 @@ class EquipmentRentalScreen extends StatelessWidget {
             context,
             icon: Icons.airline_seat_flat,
             name: 'Hospital Bed',
-            description: 'Adjustable bed for home patient care.',
+            description: AppLocalizations.of(context)!.rentalBatch8,
             price: 'Rs. 2,500 / day',
           ),
 
@@ -41,7 +42,7 @@ class EquipmentRentalScreen extends StatelessWidget {
             context,
             icon: Icons.monitor_heart,
             name: 'Oxygen Concentrator',
-            description: 'Equipment to support oxygen therapy.',
+            description: AppLocalizations.of(context)!.rentalBatch9,
             price: 'Rs. 3,000 / day',
           ),
 
@@ -49,7 +50,7 @@ class EquipmentRentalScreen extends StatelessWidget {
             context,
             icon: Icons.health_and_safety,
             name: 'Blood Pressure Monitor',
-            description: 'Monitor blood pressure at home.',
+            description: AppLocalizations.of(context)!.rentalBatch10,
             price: 'Rs. 500 / day',
           ),
         ],
@@ -74,14 +75,14 @@ class EquipmentRentalScreen extends StatelessWidget {
             Icon(icon, size: 40, color: Colors.blue),
             const SizedBox(height: 10),
             Text(
-              name,
+              _equipmentLabel(context, name),
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
             Text(description),
             const SizedBox(height: 10),
             Text(
-              price,
+              _priceLabel(context, price),
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: Colors.green,
@@ -92,7 +93,7 @@ class EquipmentRentalScreen extends StatelessWidget {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () => _openRentSheet(context, name, price),
-                child: const Text('Rent Now'),
+                child: Text(AppLocalizations.of(context)!.rentalBatch11),
               ),
             ),
           ],
@@ -157,8 +158,8 @@ class _RentSheetState extends State<_RentSheet> {
       if (!mounted) return;
       setState(() => _submitting = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not send the request. Please try again.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.rentalBatch18),
         ),
       );
       return;
@@ -166,9 +167,10 @@ class _RentSheetState extends State<_RentSheet> {
 
     if (!mounted) return;
     final messenger = ScaffoldMessenger.of(context);
+    final message = AppLocalizations.of(context)!.rentalBatch64(_equipmentLabel(context, widget.equipment));
     Navigator.pop(context);
     messenger.showSnackBar(
-      SnackBar(content: Text('${widget.equipment} rental request sent')),
+      SnackBar(content: Text(message)),
     );
   }
 
@@ -189,18 +191,17 @@ class _RentSheetState extends State<_RentSheet> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Rent ${widget.equipment}',
+                AppLocalizations.of(context)!.rentalBatch63(_equipmentLabel(context, widget.equipment)),
                 style:
                     const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
-              Text(widget.price,
+              Text(_priceLabel(context, widget.price),
                   style: const TextStyle(color: Colors.green)),
               const SizedBox(height: 16),
               Row(
                 children: [
-                  const Text('Duration (days)'),
-                  const Spacer(),
+                  Expanded(child: Text(AppLocalizations.of(context)!.rentalBatch12)),
                   IconButton(
                     onPressed:
                         _duration > 1 ? () => setState(() => _duration--) : null,
@@ -219,24 +220,24 @@ class _RentSheetState extends State<_RentSheet> {
               const SizedBox(height: 8),
               TextFormField(
                 controller: _addressCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Delivery address',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.rentalBatch13,
                   border: OutlineInputBorder(),
                 ),
                 validator: (v) => (v == null || v.trim().isEmpty)
-                    ? 'Enter delivery address'
+                    ? AppLocalizations.of(context)!.rentalBatch15
                     : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _phoneCtrl,
                 keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(
-                  labelText: 'Phone number',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.rentalBatch14,
                   border: OutlineInputBorder(),
                 ),
                 validator: (v) => (v == null || v.trim().isEmpty)
-                    ? 'Enter phone number'
+                    ? AppLocalizations.of(context)!.rentalBatch16
                     : null,
               ),
               const SizedBox(height: 16),
@@ -251,7 +252,7 @@ class _RentSheetState extends State<_RentSheet> {
                           height: 22,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Send Request'),
+                      : Text(AppLocalizations.of(context)!.rentalBatch17),
                 ),
               ),
             ],
@@ -260,4 +261,16 @@ class _RentSheetState extends State<_RentSheet> {
       ),
     );
   }
+}
+String _equipmentLabel(BuildContext context, String value) => switch (value) {
+  'Wheelchair' => AppLocalizations.of(context)!.rentalBatch3,
+  'Hospital Bed' => AppLocalizations.of(context)!.rentalBatch4,
+  'Oxygen Concentrator' => AppLocalizations.of(context)!.rentalBatch5,
+  'Blood Pressure Monitor' => AppLocalizations.of(context)!.rentalBatch6,
+  _ => value,
+};
+
+String _priceLabel(BuildContext context, String value) {
+  final match = RegExp(r"^Rs\. ([0-9,]+) / day$").firstMatch(value);
+  return match == null ? value : AppLocalizations.of(context)!.rentalBatch65(match.group(1)!);
 }

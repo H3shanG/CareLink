@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -21,11 +22,11 @@ class BabyEquipmentRentalScreen extends StatelessWidget {
         if (snapshot.hasError || snapshot.data == null) {
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Baby Equipment Rental'),
+              title: Text(AppLocalizations.of(context)!.rentalBatch19),
               backgroundColor: const Color(0xFFE3F2FD),
             ),
-            body: const Center(
-              child: Text('Please log in to access rental requests.'),
+            body: Center(
+              child: Text(AppLocalizations.of(context)!.rentalBatch20),
             ),
           );
         }
@@ -147,12 +148,12 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
     final address = _addressController.text.trim();
 
     if (duration == null || duration <= 0) {
-      _showMessage('Enter a valid rental duration.');
+      _showMessage(AppLocalizations.of(context)!.rentalBatch27);
       return;
     }
 
     if (address.isEmpty || address.length > 500) {
-      _showMessage('Enter a valid delivery address.');
+      _showMessage(AppLocalizations.of(context)!.rentalBatch28);
       return;
     }
 
@@ -189,8 +190,8 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
 
       _showMessage(
         isEditing
-            ? 'Rental request updated!'
-            : 'Rental request saved to history!',
+            ? AppLocalizations.of(context)!.rentalBatch29
+            : AppLocalizations.of(context)!.rentalBatch30,
       );
     } on FirebaseException catch (e) {
       if (!mounted) return;
@@ -199,13 +200,13 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied. Check Firebase rules.'
-            : 'Unable to save rental request.',
+            ? AppLocalizations.of(context)!.rentalBatch31
+            : AppLocalizations.of(context)!.rentalBatch32,
       );
     } catch (_) {
       if (!mounted) return;
 
-      _showMessage('Something went wrong. Please try again.');
+      _showMessage(AppLocalizations.of(context)!.rentalBatch33);
     } finally {
       if (mounted) {
         setState(() {
@@ -225,11 +226,10 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete Rental Request'),
+        title: Text(AppLocalizations.of(context)!.rentalBatch34),
 
-        content: const Text(
-          'Are you sure you want to delete '
-          'this rental request?',
+        content: Text(
+          AppLocalizations.of(context)!.rentalBatch35,
         ),
 
         actions: [
@@ -237,14 +237,14 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
             onPressed: () {
               Navigator.pop(dialogContext, false);
             },
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context)!.rentalBatch36),
           ),
 
           TextButton(
             onPressed: () {
               Navigator.pop(dialogContext, true);
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(AppLocalizations.of(context)!.rentalBatch37, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -267,7 +267,7 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
         _cancelEditing();
       }
 
-      _showMessage('Rental request deleted!');
+      _showMessage(AppLocalizations.of(context)!.rentalBatch38);
     } on FirebaseException catch (e) {
       if (!mounted) return;
 
@@ -275,13 +275,13 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied.'
-            : 'Unable to delete rental request.',
+            ? AppLocalizations.of(context)!.rentalBatch39
+            : AppLocalizations.of(context)!.rentalBatch40,
       );
     } catch (_) {
       if (!mounted) return;
 
-      _showMessage('Unable to delete rental request.');
+      _showMessage(AppLocalizations.of(context)!.rentalBatch40);
     } finally {
       if (mounted) {
         setState(() {
@@ -309,8 +309,8 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
             debugPrint('Firestore read error: ${error.code}');
           }
 
-          return const Text(
-            'Unable to load rental requests.',
+          return Text(
+            AppLocalizations.of(context)!.rentalBatch41,
             style: TextStyle(color: Colors.red),
           );
         }
@@ -343,7 +343,7 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
         // Empty request history
 
         if (requests.isEmpty) {
-          return const Text('No rental requests saved yet.');
+          return Text(AppLocalizations.of(context)!.rentalBatch42);
         }
 
         // Display rental cards
@@ -356,7 +356,7 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
 
             final date = createdAt is Timestamp
                 ? createdAt.toDate().toString().substring(0, 16)
-                : 'Pending synchronization';
+                : AppLocalizations.of(context)!.rentalBatch43;
 
             final request = <String, String>{
               'id': doc.id,
@@ -378,19 +378,19 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
               child: ListTile(
                 leading: const Icon(Icons.child_friendly, color: Colors.blue),
 
-                title: Text(request['equipment'] ?? ''),
+                title: Text(_equipmentLabel(context, request['equipment'] ?? '')),
 
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
-                    Text('Duration: ${request['duration']} days'),
+                    Text('${AppLocalizations.of(context)!.rentalBatch58}: ${request['duration']} ${AppLocalizations.of(context)!.rentalBatch62}'),
 
-                    Text('Address: ${request['address']}'),
+                    Text('${AppLocalizations.of(context)!.rentalBatch59}: ${request['address']}'),
 
-                    Text('Status: ${request['status']}'),
+                    Text('${AppLocalizations.of(context)!.rentalBatch60}: ${request['status'] == 'Pending' ? AppLocalizations.of(context)!.rentalBatch44 : request['status']}'),
 
-                    Text('Date: ${request['date']}'),
+                    Text('${AppLocalizations.of(context)!.rentalBatch61}: ${request['date']}'),
                   ],
                 ),
 
@@ -438,7 +438,7 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Baby Equipment Rental'),
+        title: Text(AppLocalizations.of(context)!.rentalBatch19),
         backgroundColor: const Color(0xFFE3F2FD),
       ),
 
@@ -456,8 +456,8 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
 
               const SizedBox(height: 12),
 
-              const Text(
-                'Rent Baby Equipment',
+              Text(
+                AppLocalizations.of(context)!.rentalBatch45,
 
                 textAlign: TextAlign.center,
 
@@ -471,9 +471,10 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
                 key: ValueKey(_selectedEquipment),
 
                 initialValue: _selectedEquipment,
+                isExpanded: true,
 
-                decoration: const InputDecoration(
-                  labelText: 'Select Equipment',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.rentalBatch46,
                   border: OutlineInputBorder(),
 
                   prefixIcon: Icon(Icons.shopping_bag_outlined),
@@ -482,7 +483,7 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
                 items: _equipmentList.map((equipment) {
                   return DropdownMenuItem<String>(
                     value: equipment,
-                    child: Text(equipment),
+                    child: Text(_equipmentLabel(context, equipment)),
                   );
                 }).toList(),
 
@@ -507,9 +508,9 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
 
                 keyboardType: TextInputType.number,
 
-                decoration: const InputDecoration(
-                  labelText: 'Rental Duration (Days)',
-                  hintText: 'Example: 7',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.rentalBatch47,
+                  hintText: AppLocalizations.of(context)!.rentalBatch48,
                   border: OutlineInputBorder(),
 
                   prefixIcon: Icon(Icons.calendar_today),
@@ -519,7 +520,7 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
                   final days = int.tryParse(value?.trim() ?? '');
 
                   if (days == null || days <= 0) {
-                    return 'Enter a valid number of days';
+                    return AppLocalizations.of(context)!.rentalBatch49;
                   }
 
                   return null;
@@ -536,9 +537,9 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
 
                 maxLines: 3,
 
-                decoration: const InputDecoration(
-                  labelText: 'Delivery Address',
-                  hintText: 'Enter delivery address',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.rentalBatch50,
+                  hintText: AppLocalizations.of(context)!.rentalBatch15,
                   border: OutlineInputBorder(),
 
                   prefixIcon: Icon(Icons.location_on_outlined),
@@ -546,11 +547,11 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
 
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'Please enter delivery address';
+                    return AppLocalizations.of(context)!.rentalBatch51;
                   }
 
                   if (value.trim().length > 500) {
-                    return 'Delivery address is too long';
+                    return AppLocalizations.of(context)!.rentalBatch52;
                   }
 
                   return null;
@@ -573,8 +574,8 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
 
                 label: Text(
                   _editingRequest == null
-                      ? 'Submit Rental Request'
-                      : 'Save Changes',
+                      ? AppLocalizations.of(context)!.rentalBatch53
+                      : AppLocalizations.of(context)!.rentalBatch54,
                 ),
 
                 style: ElevatedButton.styleFrom(
@@ -593,7 +594,7 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
 
                   icon: const Icon(Icons.close),
 
-                  label: const Text('Cancel Editing'),
+                  label: Text(AppLocalizations.of(context)!.rentalBatch55),
                 ),
               ],
 
@@ -604,8 +605,8 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
               const SizedBox(height: 12),
 
               // RENTAL HISTORY TITLE
-              const Text(
-                'Rental Request History',
+              Text(
+                AppLocalizations.of(context)!.rentalBatch56,
 
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
@@ -618,13 +619,8 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
               const SizedBox(height: 16),
 
               // DISCLAIMER
-              const Text(
-                'Demo only. Rental requests are saved '
-                'to the database but are not sent to '
-                'equipment providers. '
-                'Use fictional information only. '
-                'Availability, pricing, and safety must '
-                'be confirmed with a real provider.',
+              Text(
+                AppLocalizations.of(context)!.rentalBatch57,
 
                 textAlign: TextAlign.center,
 
@@ -637,3 +633,13 @@ class _BabyEquipmentRentalFormState extends State<_BabyEquipmentRentalForm> {
     );
   }
 }
+
+String _equipmentLabel(BuildContext context, String value) => switch (value) {
+  'Baby Stroller' => AppLocalizations.of(context)!.rentalBatch21,
+  'Baby Crib' => AppLocalizations.of(context)!.rentalBatch22,
+  'Baby Car Seat' => AppLocalizations.of(context)!.rentalBatch23,
+  'Baby Walker' => AppLocalizations.of(context)!.rentalBatch24,
+  'Baby High Chair' => AppLocalizations.of(context)!.rentalBatch25,
+  'Baby Carrier' => AppLocalizations.of(context)!.rentalBatch26,
+  _ => value,
+};

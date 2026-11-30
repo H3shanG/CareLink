@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -61,8 +62,8 @@ class _MedicineSearchScreenState extends State<MedicineSearchScreen> {
     if (order != null && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Order ${order.id} placed'),
-          action: SnackBarAction(label: 'View', onPressed: _openOrders),
+          content: Text(AppLocalizations.of(context)!.pharmacyMessage5(order.id)),
+          action: SnackBarAction(label: AppLocalizations.of(context)!.pharmacyBatch6, onPressed: _openOrders),
         ),
       );
     }
@@ -77,14 +78,14 @@ class _MedicineSearchScreenState extends State<MedicineSearchScreen> {
         elevation: 0,
         foregroundColor: AppColors.textPrimary,
         centerTitle: true,
-        title: Text(widget.pharmacyName ?? 'Search Medicine',
+        title: Text(widget.pharmacyName ?? AppLocalizations.of(context)!.pharmacyBatch7,
             style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textPrimary)),
         actions: [
           IconButton(
-            tooltip: 'My Orders',
+            tooltip: AppLocalizations.of(context)!.pharmacyBatch4,
             onPressed: _openOrders,
             icon: const Icon(Icons.receipt_long),
           ),
@@ -98,7 +99,7 @@ class _MedicineSearchScreenState extends State<MedicineSearchScreen> {
               controller: _ctrl,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
-                hintText: 'Search medicine...',
+                hintText: AppLocalizations.of(context)!.pharmacyBatch8,
                 prefixIcon: const Icon(Icons.search),
                 contentPadding: const EdgeInsets.symmetric(vertical: 12),
                 enabledBorder: OutlineInputBorder(
@@ -114,13 +115,13 @@ class _MedicineSearchScreenState extends State<MedicineSearchScreen> {
             const SizedBox(height: 10),
             Align(
               alignment: Alignment.centerLeft,
-              child: Text('${results.length} result(s)',
+              child: Text(AppLocalizations.of(context)!.pharmacyMessage2(results.length),
                   style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
             ),
             const SizedBox(height: 6),
             Expanded(
               child: results.isEmpty
-                  ? const Center(child: Text('No medicines found'))
+                  ? Center(child: Text(AppLocalizations.of(context)!.pharmacyBatch9))
                   : ListView.builder(
                       padding: const EdgeInsets.only(bottom: 16),
                       itemCount: results.length,
@@ -180,7 +181,7 @@ class _MedicineCard extends StatelessWidget {
                 Text(medicine.pharmacy,
                     style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
                 const SizedBox(height: 3),
-                Text(medicine.inStock ? 'In stock' : 'Out of stock',
+                Text(medicine.inStock ? AppLocalizations.of(context)!.pharmacyBatch10 : AppLocalizations.of(context)!.pharmacyBatch11,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -208,7 +209,7 @@ class _MedicineCard extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
-                child: const Text('Order'),
+                child: Text(AppLocalizations.of(context)!.pharmacyBatch12),
               ),
             ],
           ),
@@ -272,7 +273,7 @@ class _OrderSheetState extends State<_OrderSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Order ${m.name}',
+              Text(AppLocalizations.of(context)!.pharmacyMessage6(m.name),
                   style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -283,7 +284,7 @@ class _OrderSheetState extends State<_OrderSheet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Quantity', style: TextStyle(fontWeight: FontWeight.w600)),
+                  Text(AppLocalizations.of(context)!.pharmacyBatch13, style: const TextStyle(fontWeight: FontWeight.w600)),
                   Row(
                     children: [
                       IconButton(
@@ -303,18 +304,18 @@ class _OrderSheetState extends State<_OrderSheet> {
               const SizedBox(height: 6),
               TextFormField(
                 controller: _addressCtrl,
-                decoration: _decoration('Delivery address', Icons.home_outlined),
+                decoration: _decoration(AppLocalizations.of(context)!.pharmacyBatch14, Icons.home_outlined),
                 validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? 'Enter delivery address' : null,
+                    (v == null || v.trim().isEmpty) ? AppLocalizations.of(context)!.pharmacyBatch15 : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _phoneCtrl,
                 keyboardType: TextInputType.phone,
-                decoration: _decoration('Contact number', Icons.phone),
+                decoration: _decoration(AppLocalizations.of(context)!.pharmacyBatch16, Icons.phone),
                 validator: (v) {
-                  if (v == null || v.trim().isEmpty) return 'Enter contact number';
-                  if (v.trim().length < 10) return 'Enter a valid number';
+                  if (v == null || v.trim().isEmpty) return AppLocalizations.of(context)!.pharmacyBatch17;
+                  if (v.trim().length < 10) return AppLocalizations.of(context)!.pharmacyBatch18;
                   return null;
                 },
               ),
@@ -322,7 +323,7 @@ class _OrderSheetState extends State<_OrderSheet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Total', style: TextStyle(fontWeight: FontWeight.w600)),
+                  Text(AppLocalizations.of(context)!.pharmacyBatch19, style: const TextStyle(fontWeight: FontWeight.w600)),
                   Text('Rs. ${m.price * _qty}',
                       style: TextStyle(
                           fontSize: 18,
@@ -342,8 +343,8 @@ class _OrderSheetState extends State<_OrderSheet> {
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
-                  child: const Text('Confirm Order',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                  child: Text(AppLocalizations.of(context)!.pharmacyBatch20,
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                 ),
               ),
             ],

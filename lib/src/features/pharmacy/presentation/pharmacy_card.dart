@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -11,7 +12,11 @@ class PharmacyCard extends StatelessWidget {
   final Pharmacy pharmacy;
   final VoidCallback onOrder;
 
-  const PharmacyCard({super.key, required this.pharmacy, required this.onOrder});
+  const PharmacyCard({
+    super.key,
+    required this.pharmacy,
+    required this.onOrder,
+  });
 
   Widget _placeholder() {
     return Container(
@@ -35,7 +40,11 @@ class PharmacyCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: const Color(0xFFE8EDF3)),
         boxShadow: const [
-          BoxShadow(color: Color(0x0F000000), blurRadius: 8, offset: Offset(0, 3)),
+          BoxShadow(
+            color: Color(0x0F000000),
+            blurRadius: 8,
+            offset: Offset(0, 3),
+          ),
         ],
       ),
       child: Row(
@@ -57,30 +66,56 @@ class PharmacyCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(pharmacy.name,
-                    style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary)),
+                Text(
+                  pharmacy.name,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
                 const SizedBox(height: 3),
-                Row(
+
+                Wrap(
+                  spacing: 4,
+                  runSpacing: 3,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Text('${pharmacy.distanceKm} km  •  ',
-                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-                    Text(pharmacy.statusText,
+                    if (pharmacy.distanceKm != null)
+                      Text(
+                        '${pharmacy.distanceKm} km',
                         style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: statusColor)),
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    Text(
+                      pharmacy.open24h
+                          ? AppLocalizations.of(context)!.pharmacyBatch34
+                          : pharmacy.openNow
+                          ? AppLocalizations.of(context)!.pharmacyBatch35
+                          : AppLocalizations.of(context)!.pharmacyBatch36,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: statusColor,
+                      ),
+                    ),
                   ],
                 ),
+
                 const SizedBox(height: 3),
                 Row(
                   children: [
                     const Icon(Icons.star, size: 14, color: Color(0xFFFFB300)),
                     const SizedBox(width: 3),
-                    Text('${pharmacy.rating} (${pharmacy.reviews})',
-                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                    Text(
+                      '${pharmacy.rating} (${pharmacy.reviews})',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -98,26 +133,40 @@ class PharmacyCard extends StatelessWidget {
                   // Theme-eke minimumSize (infinite width) nisa Row eka athule
                   // button eka break wenna puluwan, eka nawaththanna:
                   minimumSize: Size.zero,
-                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 8,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
-                child: const Text('Order', style: TextStyle(fontWeight: FontWeight.w600)),
+                child: Text(
+                  AppLocalizations.of(context)!.pharmacyBatch12,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
               ),
               const SizedBox(height: 4),
               InkWell(
                 onTap: () => callNumber(context, pharmacy.phone),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 4,
+                    horizontal: 2,
+                  ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.call, size: 14, color: AppColors.primary),
                       const SizedBox(width: 4),
-                      Text('Call',
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primary)),
+                      Text(
+                        AppLocalizations.of(context)!.pharmacyBatch21,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary,
+                        ),
+                      ),
                     ],
                   ),
                 ),
