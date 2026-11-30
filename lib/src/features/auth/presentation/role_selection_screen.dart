@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -81,6 +82,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -104,7 +106,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
               const SizedBox(height: AppSizes.lg),
 
               Text(
-                'How will you use CareLink?',
+                l10n.roleTitle,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineLarge,
               ),
@@ -112,7 +114,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
               const SizedBox(height: AppSizes.sm),
 
               Text(
-                'Choose your role to personalize your experience.',
+                l10n.roleDescription,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
@@ -122,8 +124,8 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
               _buildRoleCard(
                 id: 'seeker',
                 icon: Icons.favorite_outline,
-                title: 'Care Seeker',
-                description: 'Looking for care for myself or my family.',
+                title: l10n.careSeeker,
+                description: l10n.careSeekerDescription,
               ),
 
               const SizedBox(height: AppSizes.lg),
@@ -131,14 +133,14 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
               _buildRoleCard(
                 id: 'caregiver',
                 icon: Icons.medical_services_outlined,
-                title: 'Caregiver / Nurse',
-                description: 'Offering care services to others.',
+                title: l10n.caregiverNurse,
+                description: l10n.caregiverDescription,
               ),
 
               const SizedBox(height: 32),
 
               PrimaryButton(
-                text: 'Continue',
+                text: l10n.continueAction,
                 onPressed: _selectedRole == null ? null : _continue,
               ),
 

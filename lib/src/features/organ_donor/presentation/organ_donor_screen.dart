@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../data/organ_donor_repository.dart';
@@ -37,7 +38,7 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Organ Donor Registry'),
+        title: Text(AppLocalizations.of(context)!.donationBatch51),
         centerTitle: true,
       ),
       body: Form(
@@ -48,37 +49,36 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
             const Icon(Icons.volunteer_activism, size: 70, color: Colors.red),
             const SizedBox(height: 16),
 
-            const Text(
-              'Become an Organ Donor',
+            Text(
+              AppLocalizations.of(context)!.donationBatch52,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 10),
 
-            const Text(
-              'Register your interest in becoming an organ donor '
-              'and help save lives.',
+            Text(
+              AppLocalizations.of(context)!.donationBatch53,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
 
-            const Text(
-              'Personal Information',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              AppLocalizations.of(context)!.donationBatch54,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
 
             TextFormField(
               controller: _nameController,
-              decoration: const InputDecoration(
-                labelText: 'Full Name',
-                hintText: 'Enter your full name',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.person),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.donationBatch55,
+                hintText: AppLocalizations.of(context)!.donationBatch56,
+                border: const OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.person),
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Please enter your name';
+                  return AppLocalizations.of(context)!.donationBatch57;
                 }
                 return null;
               },
@@ -88,16 +88,16 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
             TextFormField(
               controller: _ageController,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Age',
-                hintText: 'Enter your age',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.donationBatch58,
+                hintText: AppLocalizations.of(context)!.donationBatch59,
+                border: const OutlineInputBorder(),
                 prefixIcon: Icon(Icons.calendar_today),
               ),
               validator: (value) {
                 final age = int.tryParse(value ?? '');
                 if (age == null || age < 18 || age > 120) {
-                  return 'Please enter a valid age (18 or above)';
+                  return AppLocalizations.of(context)!.donationBatch60;
                 }
                 return null;
               },
@@ -107,15 +107,15 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
             TextFormField(
               controller: _phoneController,
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
-                labelText: 'Phone Number',
-                hintText: 'Enter your phone number',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.phone),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.donationBatch61,
+                hintText: AppLocalizations.of(context)!.donationBatch62,
+                border: const OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.phone),
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Please enter your phone number';
+                  return AppLocalizations.of(context)!.donationBatch63;
                 }
                 return null;
               },
@@ -125,15 +125,15 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
             TextFormField(
               controller: _addressController,
               maxLines: 2,
-              decoration: const InputDecoration(
-                labelText: 'Address',
-                hintText: 'Enter your home address',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.home),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.donationBatch64,
+                hintText: AppLocalizations.of(context)!.donationBatch65,
+                border: const OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.home),
               ),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Please enter your address';
+                  return AppLocalizations.of(context)!.donationBatch66;
                 }
                 return null;
               },
@@ -141,16 +141,16 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
             const SizedBox(height: 16),
 
             DropdownButtonFormField<String>(
-              decoration: const InputDecoration(
-                labelText: 'Gender',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.donationBatch67,
+                border: const OutlineInputBorder(),
                 prefixIcon: Icon(Icons.person_outline),
               ),
               initialValue: _selectedGender,
               items: ['Male', 'Female', 'Other']
                   .map(
                     (gender) =>
-                        DropdownMenuItem(value: gender, child: Text(gender)),
+                        DropdownMenuItem(value: gender, child: Text(switch (gender) { 'Male' => AppLocalizations.of(context)!.donationBatch68, 'Female' => AppLocalizations.of(context)!.donationBatch69, 'Other' => AppLocalizations.of(context)!.donationBatch70, _ => gender })),
                   )
                   .toList(),
               onChanged: (value) {
@@ -160,22 +160,22 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
               },
               validator: (value) {
                 if (value == null) {
-                  return 'Please select your gender';
+                  return AppLocalizations.of(context)!.donationBatch71;
                 }
                 return null;
               },
             ),
             const SizedBox(height: 24),
 
-            const Text(
-              'Organ Donation Information',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              AppLocalizations.of(context)!.donationBatch72,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
 
-            const Text(
-              'Select Organs You Wish to Donate',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            Text(
+              AppLocalizations.of(context)!.donationBatch73,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
 
@@ -188,7 +188,7 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
               'Corneas',
             ].map((organ) {
               return CheckboxListTile(
-                title: Text(organ),
+                title: Text(switch (organ) { 'Kidneys' => AppLocalizations.of(context)!.donationBatch74, 'Liver' => AppLocalizations.of(context)!.donationBatch75, 'Heart' => AppLocalizations.of(context)!.donationBatch76, 'Lungs' => AppLocalizations.of(context)!.donationBatch77, 'Pancreas' => AppLocalizations.of(context)!.donationBatch78, 'Corneas' => AppLocalizations.of(context)!.donationBatch79, _ => organ }),
                 value: _selectedOrgans.contains(organ),
                 onChanged: (selected) {
                   setState(() {
@@ -205,9 +205,8 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
             const SizedBox(height: 16),
 
             CheckboxListTile(
-              title: const Text(
-                'I confirm that I understand organ donation and agree '
-                'to register my interest.',
+              title: Text(
+                AppLocalizations.of(context)!.donationBatch80,
               ),
               value: _hasGivenConsent,
               onChanged: (value) {
@@ -229,18 +228,18 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
                         height: 22,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text(
-                        'Register as an Organ Donor',
-                        style: TextStyle(fontSize: 16),
+                    : Text(
+                        AppLocalizations.of(context)!.donationBatch81,
+                        style: const TextStyle(fontSize: 16),
                       ),
               ),
             ),
             const SizedBox(height: 20),
 
-            const Text(
-              'Your information is stored securely and is only visible to you.',
+            Text(
+              AppLocalizations.of(context)!.donationBatch82,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12, color: Colors.grey),
+              style: const TextStyle(fontSize: 12, color: Colors.grey),
             ),
           ],
         ),
@@ -256,14 +255,14 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
 
     if (_selectedOrgans.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select at least one organ.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.donationBatch83)),
       );
       return;
     }
 
     if (!_hasGivenConsent) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please confirm your consent.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.donationBatch84)),
       );
       return;
     }
@@ -286,8 +285,8 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
       if (!mounted) return;
       setState(() => _submitting = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not save your registration. Please try again.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.donationBatch85),
         ),
       );
       return;
@@ -300,17 +299,16 @@ class _OrganDonorScreenState extends State<OrganDonorScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Registration Completed'),
+          title: Text(AppLocalizations.of(context)!.donationBatch86),
           content: Text(
-            'Thank you, ${_nameController.text.trim()}!\n\n'
-            'Your registration has been saved.',
+            AppLocalizations.of(context)!.donationBatch96(_nameController.text.trim()),
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: const Text('OK'),
+              child: Text(AppLocalizations.of(context)!.donationBatch87),
             ),
           ],
         );

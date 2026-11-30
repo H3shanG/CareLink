@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -39,6 +40,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -69,7 +71,7 @@ class _SplashScreenState extends State<SplashScreen> {
               const SizedBox(height: AppSizes.sm),
 
               Text(
-                'Healthier People\nStronger Families',
+                l10n.splashTagline,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyLarge
                     ?.copyWith(color: AppColors.textSecondary),
@@ -88,7 +90,7 @@ class _SplashScreenState extends State<SplashScreen> {
               const SizedBox(height: AppSizes.xl),
 
               Text(
-                'A unified platform for adult patient care & baby/childcare services.',
+                l10n.splashDescription,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),

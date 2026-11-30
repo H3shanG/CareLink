@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
 import '../../../core/routes/route_names.dart';
 import '../../../core/constants/app_sizes.dart';
 
@@ -8,6 +9,7 @@ class JourneySelectionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -29,14 +31,14 @@ class JourneySelectionScreen extends StatelessWidget {
               const SizedBox(height: AppSizes.lg),
 
               Text(
-                'Choose Your Care Journey',
+                l10n.journeyTitle,
                 style: Theme.of(context).textTheme.headlineLarge,
               ),
 
               const SizedBox(height: AppSizes.sm),
 
               Text(
-                'Select the service area you want to use.\nYou can switch anytime.',
+                l10n.journeyDescription,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
 
@@ -45,8 +47,8 @@ class JourneySelectionScreen extends StatelessWidget {
               _JourneyCard(
                 imagePath: 'assets/images/onboarding/adult_care.png',
                 color: const Color(0xFFD5EEE9),
-                title: 'Adult / Patient Care',
-                description: 'Blood donation, caregivers, medicine, transport, equipment and more.',
+                title: l10n.adultCare,
+                description: l10n.adultCareDescription,
                 onTap: () {
                   Navigator.pushNamed(context, RouteNames.adultHome);
                 },
@@ -59,8 +61,8 @@ class JourneySelectionScreen extends StatelessWidget {
               _JourneyCard(
                 imagePath: 'assets/images/onboarding/child_care.png',
                 color: const Color(0xFFDDF0DC),
-                title: 'Baby / Child Care',
-                description: 'Childcare, pediatric services, medicine, equipment and more.',
+                title: l10n.childCare,
+                description: l10n.childCareDescription,
                 onTap: () {
                   Navigator.pushNamed(context, RouteNames.childHome);
                 },

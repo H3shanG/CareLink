@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 
 import 'package:flutter/material.dart';
 
@@ -28,20 +29,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Logout'),
-          content: const Text('Are you sure you want to logout from CareLink?'),
+          title: Text(AppLocalizations.of(context)!.profileBatch9),
+          content: Text(AppLocalizations.of(context)!.profileBatch11),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, false);
               },
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context)!.profileBatch10),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, true);
               },
-              child: const Text('Logout'),
+              child: Text(AppLocalizations.of(context)!.profileBatch9),
             ),
           ],
         );
@@ -75,7 +76,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Logout failed. Please try again.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileBatch12)),
       );
     }
   }
@@ -83,15 +84,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My Profile'), centerTitle: true),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.profileBatch1), centerTitle: true),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const CircleAvatar(radius: 45, child: Icon(Icons.person, size: 50)),
           const SizedBox(height: 12),
-          const Center(
+          Center(
             child: Text(
-              'My Account',
+              AppLocalizations.of(context)!.profileBatch2,
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
           ),
@@ -99,7 +100,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           _buildProfileOption(
             Icons.person_outline,
-            'My Profile',
+            AppLocalizations.of(context)!.profileBatch1,
             onTap: () {
               Navigator.push(
                 context,
@@ -110,7 +111,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           _buildProfileOption(
             Icons.calendar_month,
-            'My Bookings',
+            AppLocalizations.of(context)!.profileBatch3,
             onTap: () {
               Navigator.push(
                 context,
@@ -121,7 +122,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           _buildProfileOption(
             Icons.medical_services_outlined,
-            'My Health Records',
+            AppLocalizations.of(context)!.profileBatch4,
             onTap: () {
               Navigator.push(
                 context,
@@ -134,7 +135,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           _buildProfileOption(
             Icons.favorite_border,
-            'Saved Providers',
+            AppLocalizations.of(context)!.profileBatch5,
             onTap: () {
               Navigator.push(
                 context,
@@ -145,7 +146,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           _buildProfileOption(
             Icons.notifications_outlined,
-            'Notifications',
+            AppLocalizations.of(context)!.profileBatch6,
             onTap: () {
               Navigator.push(
                 context,
@@ -156,7 +157,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           _buildProfileOption(
             Icons.settings_outlined,
-            'Settings',
+            AppLocalizations.of(context)!.settings,
             onTap: () {
               Navigator.push(
                 context,
@@ -167,7 +168,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           _buildProfileOption(
             Icons.help_outline,
-            'Help & Support',
+            AppLocalizations.of(context)!.profileBatch8,
             onTap: () {
               Navigator.push(
                 context,
@@ -178,7 +179,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           _buildProfileOption(
             Icons.logout,
-            _isLoggingOut ? 'Logging out...' : 'Logout',
+            _isLoggingOut ? AppLocalizations.of(context)!.profileBatch13 : AppLocalizations.of(context)!.profileBatch9,
             onTap: _isLoggingOut ? null : _confirmLogout,
           ),
         ],

@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -21,11 +22,11 @@ class PediatricianLocatorScreen extends StatelessWidget {
         if (snapshot.hasError || snapshot.data == null) {
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Pediatrician Locator'),
+              title: Text(AppLocalizations.of(context)!.pediatricFinal1),
               backgroundColor: const Color(0xFFE8F5E9),
             ),
-            body: const Center(
-              child: Text('Please log in to access appointments.'),
+            body: Center(
+              child: Text(AppLocalizations.of(context)!.pediatricFinal2),
             ),
           );
         }
@@ -146,7 +147,9 @@ class _PediatricianLocatorContentState
       if (!mounted) return;
 
       _showMessage(
-        isEditing ? 'Appointment updated!' : 'Demo appointment request saved!',
+        isEditing
+            ? AppLocalizations.of(context)!.pediatricFinal3
+            : AppLocalizations.of(context)!.pediatricFinal4,
       );
     } on FirebaseException catch (e) {
       if (!mounted) return;
@@ -155,13 +158,15 @@ class _PediatricianLocatorContentState
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied. Check Firebase rules.'
-            : 'Unable to save appointment.',
+            ? AppLocalizations.of(context)!.pediatricFinal5
+            : AppLocalizations.of(context)!.pediatricFinal6,
       );
     } on ArgumentError catch (e) {
       if (!mounted) return;
 
-      _showMessage(e.message?.toString() ?? 'Invalid appointment details.');
+      _showMessage(
+        e.message?.toString() ?? AppLocalizations.of(context)!.pediatricFinal7,
+      );
     } on StateError catch (e) {
       if (!mounted) return;
 
@@ -169,7 +174,7 @@ class _PediatricianLocatorContentState
     } catch (_) {
       if (!mounted) return;
 
-      _showMessage('Something went wrong. Please try again.');
+      _showMessage(AppLocalizations.of(context)!.pediatricFinal8);
     } finally {
       if (mounted) {
         setState(() {
@@ -210,23 +215,23 @@ class _PediatricianLocatorContentState
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Delete Appointment'),
-          content: const Text(
-            'Are you sure you want to delete '
-            'this appointment request?',
-          ),
+          title: Text(AppLocalizations.of(context)!.pediatricFinal9),
+          content: Text(AppLocalizations.of(context)!.pediatricFinal10),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, false);
               },
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context)!.childCareBatch13),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, true);
               },
-              child: const Text('Delete', style: TextStyle(color: Colors.red)),
+              child: Text(
+                AppLocalizations.of(context)!.childCareBatch14,
+                style: const TextStyle(color: Colors.red),
+              ),
             ),
           ],
         );
@@ -246,7 +251,7 @@ class _PediatricianLocatorContentState
 
       if (!mounted) return;
 
-      _showMessage('Appointment deleted!');
+      _showMessage(AppLocalizations.of(context)!.pediatricFinal11);
     } on FirebaseException catch (e) {
       if (!mounted) return;
 
@@ -254,13 +259,13 @@ class _PediatricianLocatorContentState
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied.'
-            : 'Unable to delete appointment.',
+            ? AppLocalizations.of(context)!.pediatricFinal12
+            : AppLocalizations.of(context)!.pediatricFinal13,
       );
     } catch (_) {
       if (!mounted) return;
 
-      _showMessage('Unable to delete appointment.');
+      _showMessage(AppLocalizations.of(context)!.pediatricFinal13);
     } finally {
       if (mounted) {
         setState(() {
@@ -282,7 +287,10 @@ class _PediatricianLocatorContentState
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: Text(doctor['name']?.toString() ?? 'Doctor Details'),
+          title: Text(
+            doctor['name']?.toString() ??
+                AppLocalizations.of(context)!.pediatricFinal14,
+          ),
 
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -294,24 +302,27 @@ class _PediatricianLocatorContentState
               const SizedBox(height: 16),
 
               Text(
-                'Specialization: '
-                '${doctor['specialization'] ?? ''}',
+                '${AppLocalizations.of(context)!.pediatricFinal15}: '
+                '${_specializationLabel(context, doctor['specialization']?.toString() ?? '')}',
               ),
 
               const SizedBox(height: 8),
 
-              Text('Hospital: ${doctor['hospital'] ?? ''}'),
+              Text(
+                '${AppLocalizations.of(context)!.pediatricFinal16}: ${doctor['hospital'] ?? ''}',
+              ),
 
               const SizedBox(height: 8),
 
-              Text('Location: ${doctor['location'] ?? ''}'),
+              Text(
+                '${AppLocalizations.of(context)!.pediatricFinal17}: ${doctor['location'] ?? ''}',
+              ),
 
               const SizedBox(height: 16),
 
-              const Text(
-                'Demo profile only. Provider details '
-                'are fictional.',
-                style: TextStyle(color: Colors.grey, fontSize: 12),
+              Text(
+                AppLocalizations.of(context)!.pediatricFinal18,
+                style: const TextStyle(color: Colors.black54, fontSize: 12),
               ),
             ],
           ),
@@ -324,14 +335,14 @@ class _PediatricianLocatorContentState
                       Navigator.pop(dialogContext, true);
                     },
               icon: const Icon(Icons.calendar_month),
-              label: const Text('Request Appointment'),
+              label: Text(AppLocalizations.of(context)!.pediatricFinal19),
             ),
 
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, false);
               },
-              child: const Text('Close'),
+              child: Text(AppLocalizations.of(context)!.close),
             ),
           ],
         );
@@ -361,10 +372,10 @@ class _PediatricianLocatorContentState
             debugPrint('Doctor directory error: ${error.code}');
           }
 
-          return const Center(
+          return Center(
             child: Text(
-              'Unable to load pediatricians.',
-              style: TextStyle(color: Colors.red),
+              AppLocalizations.of(context)!.pediatricFinal20,
+              style: const TextStyle(color: Colors.red),
             ),
           );
         }
@@ -401,7 +412,9 @@ class _PediatricianLocatorContentState
         });
 
         if (filteredDoctors.isEmpty) {
-          return const Center(child: Text('No pediatricians found.'));
+          return Center(
+            child: Text(AppLocalizations.of(context)!.pediatricFinal21),
+          );
         }
 
         return ListView.builder(
@@ -439,15 +452,15 @@ class _PediatricianLocatorContentState
                   children: [
                     const SizedBox(height: 6),
 
-                    Text(doctor['specialization']?.toString() ?? ''),
+                    Text(_specializationLabel(context, doctor['specialization']?.toString() ?? '')),
 
                     Text(
-                      'Hospital: '
+                      '${AppLocalizations.of(context)!.pediatricFinal16}: '
                       '${doctor['hospital'] ?? ''}',
                     ),
 
                     Text(
-                      'Location: '
+                      '${AppLocalizations.of(context)!.pediatricFinal17}: '
                       '${doctor['location'] ?? ''}',
                     ),
                   ],
@@ -476,12 +489,12 @@ class _PediatricianLocatorContentState
             debugPrint('Appointment history error: ${error.code}');
           }
 
-          return const Padding(
-            padding: EdgeInsets.all(12),
+          return Padding(
+            padding: const EdgeInsets.all(12),
 
             child: Text(
-              'Unable to load appointments.',
-              style: TextStyle(color: Colors.red),
+              AppLocalizations.of(context)!.pediatricFinal22,
+              style: const TextStyle(color: Colors.red),
             ),
           );
         }
@@ -521,13 +534,16 @@ class _PediatricianLocatorContentState
           mainAxisSize: MainAxisSize.min,
 
           children: [
-            const Padding(
-              padding: EdgeInsets.all(12),
+            Padding(
+              padding: const EdgeInsets.all(12),
 
               child: Text(
-                'Appointment History',
+                AppLocalizations.of(context)!.pediatricFinal23,
 
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
 
@@ -547,16 +563,16 @@ class _PediatricianLocatorContentState
 
                   final requestedDate = appointmentAt is Timestamp
                       ? _formatDate(appointmentAt.toDate().toLocal())
-                      : 'Not selected';
+                      : AppLocalizations.of(context)!.pediatricFinal24;
 
                   final requestedTime = appointmentAt is Timestamp
                       ? TimeOfDay.fromDateTime(appointmentAt.toDate().toLocal())
                             .format(context)
-                      : 'Not selected';
+                      : AppLocalizations.of(context)!.pediatricFinal24;
 
                   final submittedDate = createdAt is Timestamp
                       ? createdAt.toDate().toLocal().toString().substring(0, 16)
-                      : 'Pending synchronization';
+                      : AppLocalizations.of(context)!.pediatricFinal25;
 
                   return Card(
                     margin: const EdgeInsets.symmetric(
@@ -577,20 +593,26 @@ class _PediatricianLocatorContentState
 
                         children: [
                           Text(
-                            'Child: '
+                            '${AppLocalizations.of(context)!.pediatricFinal26}: '
                             '${appointment['childName'] ?? ''}',
                           ),
 
-                          Text('Requested Date: $requestedDate'),
-
-                          Text('Requested Time: $requestedTime'),
-
                           Text(
-                            'Status: '
-                            '${appointment['status'] ?? 'Pending'}',
+                            '${AppLocalizations.of(context)!.pediatricFinal27}: $requestedDate',
                           ),
 
-                          Text('Submitted: $submittedDate'),
+                          Text(
+                            '${AppLocalizations.of(context)!.pediatricFinal28}: $requestedTime',
+                          ),
+
+                          Text(
+                            '${AppLocalizations.of(context)!.pediatricFinal29}: '
+                            '${_pediatricStatus(context, appointment['status']?.toString() ?? 'Pending')}',
+                          ),
+
+                          Text(
+                            '${AppLocalizations.of(context)!.pediatricFinal30}: $submittedDate',
+                          ),
                         ],
                       ),
 
@@ -601,7 +623,8 @@ class _PediatricianLocatorContentState
                           IconButton(
                             icon: const Icon(Icons.edit, color: Colors.blue),
 
-                            tooltip: 'Edit Appointment',
+                            tooltip: AppLocalizations.of(context)!
+                                .pediatricFinal31,
 
                             onPressed: _isBusy
                                 ? null
@@ -613,7 +636,8 @@ class _PediatricianLocatorContentState
                           IconButton(
                             icon: const Icon(Icons.delete, color: Colors.red),
 
-                            tooltip: 'Delete Appointment',
+                            tooltip: AppLocalizations.of(context)!
+                                .pediatricFinal9,
 
                             onPressed: _isBusy
                                 ? null
@@ -642,7 +666,7 @@ class _PediatricianLocatorContentState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Pediatrician Locator'),
+        title: Text(AppLocalizations.of(context)!.pediatricFinal1),
         backgroundColor: const Color(0xFFE8F5E9),
       ),
 
@@ -654,10 +678,10 @@ class _PediatricianLocatorContentState
             child: TextField(
               controller: _searchController,
 
-              decoration: const InputDecoration(
-                hintText: 'Search doctor or location',
+              decoration: InputDecoration(
+                hintText: AppLocalizations.of(context)!.pediatricFinal32,
                 prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
               ),
 
               onChanged: (value) {
@@ -674,19 +698,15 @@ class _PediatricianLocatorContentState
 
           _buildAppointmentHistory(),
 
-          const Padding(
-            padding: EdgeInsets.all(12),
+          Padding(
+            padding: const EdgeInsets.all(12),
 
             child: Text(
-              'Demo directory only. Doctor names and '
-              'facilities are fictional and are not '
-              'verified healthcare providers. '
-              'Requests are not confirmed medical '
-              'appointments. Use fictional information only.',
+              AppLocalizations.of(context)!.pediatricFinal33,
 
               textAlign: TextAlign.center,
 
-              style: TextStyle(color: Colors.grey, fontSize: 12),
+              style: const TextStyle(color: Colors.black54, fontSize: 12),
             ),
           ),
         ],
@@ -815,7 +835,7 @@ class _AppointmentFormDialogState extends State<_AppointmentFormDialog> {
         _selectedDate == null ||
         _selectedTime == null) {
       setState(() {
-        _errorMessage = 'Please enter valid details for all fields.';
+        _errorMessage = AppLocalizations.of(context)!.pediatricFinal34;
       });
 
       return;
@@ -834,7 +854,7 @@ class _AppointmentFormDialogState extends State<_AppointmentFormDialog> {
     if (!appointmentAt.isAfter(now) ||
         appointmentAt.isAfter(now.add(const Duration(days: 365)))) {
       setState(() {
-        _errorMessage = 'Select a future appointment within one year.';
+        _errorMessage = AppLocalizations.of(context)!.pediatricFinal35;
       });
 
       return;
@@ -853,7 +873,9 @@ class _AppointmentFormDialogState extends State<_AppointmentFormDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(
-        widget.isEditing ? 'Edit Appointment' : 'Request Appointment',
+        widget.isEditing
+            ? AppLocalizations.of(context)!.pediatricFinal31
+            : AppLocalizations.of(context)!.pediatricFinal19,
       ),
 
       content: SingleChildScrollView(
@@ -864,9 +886,9 @@ class _AppointmentFormDialogState extends State<_AppointmentFormDialog> {
             TextField(
               controller: _childNameController,
 
-              decoration: const InputDecoration(
-                labelText: 'Child Name',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.childCareBatch25,
+                border: const OutlineInputBorder(),
               ),
             ),
 
@@ -877,7 +899,7 @@ class _AppointmentFormDialogState extends State<_AppointmentFormDialog> {
 
               title: Text(
                 _selectedDate == null
-                    ? 'Select Appointment Date'
+                    ? AppLocalizations.of(context)!.pediatricFinal36
                     : '${_selectedDate!.day}/'
                           '${_selectedDate!.month}/'
                           '${_selectedDate!.year}',
@@ -891,7 +913,7 @@ class _AppointmentFormDialogState extends State<_AppointmentFormDialog> {
 
               title: Text(
                 _selectedTime == null
-                    ? 'Select Appointment Time'
+                    ? AppLocalizations.of(context)!.pediatricFinal37
                     : _selectedTime!.format(context),
               ),
 
@@ -917,15 +939,43 @@ class _AppointmentFormDialogState extends State<_AppointmentFormDialog> {
           onPressed: () {
             Navigator.pop(context);
           },
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context)!.childCareBatch13),
         ),
 
         ElevatedButton(
           onPressed: _submit,
 
-          child: Text(widget.isEditing ? 'Save Changes' : 'Submit Request'),
+          child: Text(
+            widget.isEditing
+                ? AppLocalizations.of(context)!.babyRecordFinal42
+                : AppLocalizations.of(context)!.childCareBatch33,
+            textAlign: TextAlign.center,
+          ),
         ),
       ],
     );
+  }
+}
+
+String _specializationLabel(BuildContext context, String value) =>
+    value.toLowerCase() == 'pediatrician'
+        ? AppLocalizations.of(context)!.cleanupPediatrician
+        : value;
+
+String _pediatricStatus(BuildContext context, String status) {
+  final l10n = AppLocalizations.of(context)!;
+  switch (status) {
+    case 'Pending':
+      return l10n.childCareBatch36;
+    case 'In Progress':
+      return l10n.childCareBatch37;
+    case 'Completed':
+      return l10n.childCareBatch38;
+    case 'Confirmed':
+      return l10n.bookingBatch39;
+    case 'Cancelled':
+      return l10n.bookingBatch15;
+    default:
+      return status;
   }
 }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
+import '../../../core/localization/service_search.dart';
 
 import '../../requests/presentation/urgent_request_screen.dart';
 import '../../../core/constants/app_colors.dart';
@@ -34,7 +36,8 @@ class _Service {
   final IconData icon;
   final Color color;
   final String route;
-  const _Service(this.label, this.icon, this.color, this.route);
+  final String Function(AppLocalizations) searchLabel;
+  const _Service(this.label, this.icon, this.color, this.route, this.searchLabel);
 }
 
 class _AdultHomeScreenState extends State<AdultHomeScreen> {
@@ -42,71 +45,79 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
   late final Stream<int> _unreadCount = NotificationService().getUnreadCount();
 
   String _searchQuery = '';
-  final List<_Service> _services = const [
+  AppLocalizations get l10n => AppLocalizations.of(context)!;
+
+  List<_Service> get _services => [
     _Service(
-      'Blood\nDonation',
+      l10n.homeBlood,
       Icons.water_drop,
       Color(0xFFE53935),
       RouteNames.bloodDonation,
+      (strings) => strings.homeBlood,
     ),
     _Service(
-      'Caregiver\nBooking',
+      l10n.homeCaregiver,
       Icons.person,
       Color(0xFF43A047),
       RouteNames.caregiverList,
+      (strings) => strings.homeCaregiver,
     ),
     _Service(
-      'Medicine &\nPharmacy',
+      l10n.homePharmacy,
       Icons.medication,
       Color(0xFF1E5BB8),
       _Routes.pharmacy,
+      (strings) => strings.homePharmacy,
     ),
     _Service(
-      'Emergency\nTransport',
+      l10n.homeEmergency,
       Icons.local_shipping,
       Color(0xFFE53935),
       _Routes.emergency,
+      (strings) => strings.homeEmergency,
     ),
     _Service(
-      'Medical\nEquipment',
+      l10n.homeEquipment,
       Icons.accessible,
       Color(0xFF1E5BB8),
       _Routes.equipmentRental,
+      (strings) => strings.homeEquipment,
     ),
     _Service(
-      'Organ\nDonor Registry',
+      l10n.homeOrgan,
       Icons.favorite,
       Color(0xFFE91E8C),
       _Routes.organDonor,
+      (strings) => strings.homeOrgan,
     ),
   ];
 
   void _open(String route) => Navigator.pushNamed(context, route);
 
-@override
-Widget build(BuildContext context) {
-  return Scaffold(
-    body: SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-        children: [
-          _buildHeader(),
-          const SizedBox(height: 12),
-          const CareModeSwitcher(isAdult: true),
-          const SizedBox(height: 12),
-          _buildSearchBar(),
-          const SizedBox(height: 16),
-          _buildUrgentBanner(),
-          const SizedBox(height: 20),
-          _buildSectionTitle('Adult Care Services'),
-          const SizedBox(height: 12),
-          _buildServiceGrid(),
-        ],
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+          children: [
+            _buildHeader(),
+            const SizedBox(height: 12),
+            const CareModeSwitcher(isAdult: true),
+            const SizedBox(height: 12),
+            _buildSearchBar(),
+            const SizedBox(height: 16),
+            _buildUrgentBanner(),
+            const SizedBox(height: 20),
+            _buildSectionTitle(l10n.homeAdultServices),
+            const SizedBox(height: 12),
+            _buildServiceGrid(),
+          ],
+        ),
       ),
-    ),
-    bottomNavigationBar: _buildBottomNav(),
-  );
-}
+      bottomNavigationBar: _buildBottomNav(),
+    );
+  }
 
   Widget _buildHeader() {
     return Column(
@@ -155,14 +166,17 @@ Widget build(BuildContext context) {
           ],
         ),
         Row(
-          children: const [
-            Icon(Icons.location_on, color: _danger, size: 16),
-            SizedBox(width: 4),
+          children: [
+            const Icon(Icons.location_on, color: _danger, size: 16),
+            const SizedBox(width: 4),
             Text(
-              'Colombo, Sri Lanka',
-              style: TextStyle(fontSize: 13, color: AppColors.textPrimary),
+              l10n.homeLocation,
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.textPrimary,
+              ),
             ),
-            Icon(Icons.keyboard_arrow_down, size: 18),
+            const Icon(Icons.keyboard_arrow_down, size: 18),
           ],
         ),
       ],
@@ -171,13 +185,13 @@ Widget build(BuildContext context) {
 
   Widget _buildSearchBar() {
     return TextField(
-onChanged: (value) {
-  setState(() {
-    _searchQuery = value;
-  });
-},
+      onChanged: (value) {
+        setState(() {
+          _searchQuery = value;
+        });
+      },
       decoration: InputDecoration(
-        hintText: 'Search services, providers...',
+        hintText: l10n.homeSearch,
         hintStyle: const TextStyle(
           fontSize: 13,
           color: AppColors.textSecondary,
@@ -216,16 +230,16 @@ onChanged: (value) {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Need urgent help?',
+                Text(
+                  l10n.homeUrgent,
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     color: AppColors.textPrimary,
                   ),
                 ),
-                const Text(
-                  "We're here for you.",
+                Text(
+                  l10n.homeHere,
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
@@ -253,9 +267,12 @@ onChanged: (value) {
                       vertical: 10,
                     ),
                   ),
-                  child: const Text(
-                    'Request Now',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  child: Text(
+                    l10n.homeRequestNow,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -276,50 +293,49 @@ onChanged: (value) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
+        Expanded(
+          child: Text(
+            title,
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
+            ),
           ),
         ),
         TextButton(
           onPressed: () => _showAllServices(context),
-          child: const Text('See All', style: TextStyle(fontSize: 12)),
+          child: Text(l10n.homeSeeAll, style: const TextStyle(fontSize: 12)),
         ),
       ],
     );
   }
 
   Widget _buildServiceGrid() {
-final query = _searchQuery.trim().toLowerCase();
+    final query = _searchQuery.trim().toLowerCase();
 
-final filteredServices = _services.where((service) {
-  final label = service.label.replaceAll('\n', ' ').toLowerCase();
-  return label.contains(query);
-}).toList();
-if (filteredServices.isEmpty) {
-  return const Padding(
-    padding: EdgeInsets.symmetric(vertical: 24),
-    child: Center(
-      child: Text('No services found'),
-    ),
-  );
-}
+    final filteredServices = _services.where((service) {
+      return matchesServiceSearch(query, service.searchLabel);
+    }).toList();
+    if (filteredServices.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 24),
+        child: Center(child: Text(l10n.mergeNoServices)),
+      );
+    }
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-itemCount: filteredServices.length,
+      itemCount: filteredServices.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
         mainAxisSpacing: 12,
         crossAxisSpacing: 12,
-        childAspectRatio: 0.95,
+        childAspectRatio: 0.78,
       ),
       itemBuilder: (context, i) {
-        final s = filteredServices[i];        
-return InkWell(
+        final s = filteredServices[i];
+        return InkWell(
           onTap: () => _open(s.route),
           borderRadius: BorderRadius.circular(14),
           child: Container(
@@ -375,19 +391,22 @@ return InkWell(
       unselectedItemColor: AppColors.textSecondary,
       selectedFontSize: 11,
       unselectedFontSize: 11,
-      items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+      items: [
         BottomNavigationBarItem(
-          icon: Icon(Icons.receipt_long_outlined),
-          label: 'My Requests',
+          icon: const Icon(Icons.home),
+          label: l10n.homeNav,
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.chat_bubble_outline),
-          label: 'Messages',
+          icon: const Icon(Icons.receipt_long_outlined),
+          label: l10n.cleanupNavRequests,
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.person_outline),
-          label: 'Profile',
+          icon: const Icon(Icons.chat_bubble_outline),
+          label: l10n.homeMessages,
+        ),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.person_outline),
+          label: l10n.homeProfile,
         ),
       ],
     );
@@ -395,39 +414,40 @@ return InkWell(
 }
 
 void _showAllServices(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
   final services = <Map<String, dynamic>>[
     {
-      'title': 'Blood Donation',
+      'title': l10n.homeBlood,
       'icon': Icons.bloodtype,
       'color': Colors.red,
       'screen': const BloodDonationScreen(),
     },
     {
-      'title': 'Caregiver Booking',
+      'title': l10n.homeCaregiver,
       'icon': Icons.person,
       'color': Colors.green,
       'screen': null,
     },
     {
-      'title': 'Medicine & Pharmacy',
+      'title': l10n.homePharmacy,
       'icon': Icons.medication,
       'color': Colors.blue,
       'screen': null,
     },
     {
-      'title': 'Emergency Transport',
+      'title': l10n.homeEmergency,
       'icon': Icons.local_shipping,
       'color': Colors.red,
       'screen': null,
     },
     {
-      'title': 'Medical Equipment',
+      'title': l10n.homeEquipment,
       'icon': Icons.accessible,
       'color': Colors.indigo,
       'screen': const EquipmentRentalScreen(),
     },
     {
-      'title': 'Organ Donor Registry',
+      'title': l10n.homeOrgan,
       'icon': Icons.favorite,
       'color': Colors.pink,
       'screen': const OrganDonorScreen(),
@@ -446,9 +466,9 @@ void _showAllServices(BuildContext context) {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'All Adult Care Services',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          Text(
+            l10n.homeAllAdult,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           ...services.map(
@@ -466,7 +486,9 @@ void _showAllServices(BuildContext context) {
                   );
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('${s['title']} is coming soon')),
+                    SnackBar(
+                      content: Text(l10n.homeComingSoon(s['title'] as String)),
+                    ),
                   );
                 }
               },

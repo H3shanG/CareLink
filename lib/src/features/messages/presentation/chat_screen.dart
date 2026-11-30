@@ -1,4 +1,4 @@
-
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import '../data/message_store.dart';
 
@@ -42,7 +42,7 @@ class _ChatScreenState extends State<ChatScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FA),
       appBar: AppBar(
-        title: Text(widget.name),
+        title: Text(switch (widget.name) { 'CareLink Support' => AppLocalizations.of(context)!.requestsBatch2, 'Caregiver' => AppLocalizations.of(context)!.bookingBatch10, 'Medical Services' => AppLocalizations.of(context)!.requestsBatch5, _ => widget.name }),
         backgroundColor: Colors.white,
       ),
       body: SafeArea(
@@ -52,16 +52,16 @@ class _ChatScreenState extends State<ChatScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               color: Colors.orange.shade50,
-              child: const Text(
-                'Demo chat. Messages are stored locally only.',
+              child: Text(
+                AppLocalizations.of(context)!.requestsBatch7,
                 textAlign: TextAlign.center,
               ),
             ),
 
             Expanded(
               child: messages.isEmpty
-                  ? const Center(
-                      child: Text('Start a conversation'),
+                  ? Center(
+                      child: Text(AppLocalizations.of(context)!.requestsBatch8),
                     )
                   : ListView.builder(
                       reverse: true,
@@ -105,7 +105,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: TextField(
                       controller: _messageController,
                       decoration: InputDecoration(
-                        hintText: 'Type a message...',
+                        hintText: AppLocalizations.of(context)!.requestsBatch9,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
                         ),

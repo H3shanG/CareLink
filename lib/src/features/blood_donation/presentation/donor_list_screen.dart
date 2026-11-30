@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -19,7 +20,7 @@ Future<void> callDonor(BuildContext context, Donor donor) async {
   }
   if (!opened && context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Could not open the phone app')),
+      SnackBar(content: Text(AppLocalizations.of(context)!.donationBatch39)),
     );
   }
 }
@@ -62,10 +63,10 @@ class _FilterSheetState extends State<_FilterSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Filter Donors',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          Text(AppLocalizations.of(context)!.donationBatch40,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
-          Text('Maximum distance: ${_distance.round()} km',
+          Text(AppLocalizations.of(context)!.donationBatch93(_distance.round().toString()),
               style: const TextStyle(fontSize: 14)),
           Slider(
             value: _distance,
@@ -77,7 +78,7 @@ class _FilterSheetState extends State<_FilterSheet> {
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Available donors only'),
+            title: Text(AppLocalizations.of(context)!.donationBatch41),
             value: _onlyAvailable,
             activeThumbColor: AppColors.primary,
             onChanged: (v) => setState(() => _onlyAvailable = v),
@@ -88,7 +89,7 @@ class _FilterSheetState extends State<_FilterSheet> {
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context, const DonorFilter()),
-                  child: const Text('Reset'),
+                  child: Text(AppLocalizations.of(context)!.donationBatch42),
                 ),
               ),
               const SizedBox(width: 12),
@@ -103,7 +104,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                   ),
-                  child: const Text('Apply'),
+                  child: Text(AppLocalizations.of(context)!.donationBatch43),
                 ),
               ),
             ],
@@ -126,8 +127,8 @@ class DonorCard extends StatelessWidget {
     final available = donor.isAvailable;
     final km = donor.distanceKm;
     final distanceText = km != null
-        ? '$km km away'
-        : (donor.area.isNotEmpty ? donor.area : 'Distance unavailable');
+        ? AppLocalizations.of(context)!.donationBatch94(km.toString())
+        : (donor.area.isNotEmpty ? donor.area : AppLocalizations.of(context)!.donationBatch44);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -212,7 +213,7 @@ class DonorCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  available ? 'Available' : 'Unavailable',
+                  available ? AppLocalizations.of(context)!.donationBatch45 : AppLocalizations.of(context)!.donationBatch46,
                   style: TextStyle(
                     fontSize: 11,
                     color:
@@ -296,8 +297,8 @@ class _DonorListScreenState extends State<DonorListScreen> {
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
         centerTitle: true,
-        title: const Text('Donor List',
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+        title: Text(AppLocalizations.of(context)!.donationBatch47,
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
       ),
       body: Column(
         children: [
@@ -306,7 +307,7 @@ class _DonorListScreenState extends State<DonorListScreen> {
             child: TextField(
               onChanged: (v) => setState(() => _query = v),
               decoration: InputDecoration(
-                hintText: 'Search donors by name',
+                hintText: AppLocalizations.of(context)!.donationBatch48,
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
                 fillColor: Colors.white,
@@ -324,7 +325,7 @@ class _DonorListScreenState extends State<DonorListScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               children: [
-                _chip('All', _group == null, () => setState(() => _group = null)),
+                _chip(AppLocalizations.of(context)!.donationBatch49, _group == null, () => setState(() => _group = null)),
                 for (final g in bloodGroups)
                   _chip(g, _group == g, () => setState(() => _group = g)),
               ],
@@ -335,9 +336,9 @@ class _DonorListScreenState extends State<DonorListScreen> {
               stream: _donorStream,
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
-                  return const Center(
-                    child: Text('Could not load donors',
-                        style: TextStyle(color: AppColors.textSecondary)),
+                  return Center(
+                    child: Text(AppLocalizations.of(context)!.donationBatch19,
+                        style: const TextStyle(color: AppColors.textSecondary)),
                   );
                 }
                 if (!snapshot.hasData) {
@@ -351,23 +352,23 @@ class _DonorListScreenState extends State<DonorListScreen> {
                       padding: const EdgeInsets.fromLTRB(16, 4, 8, 0),
                       child: Row(
                         children: [
-                          Text('${results.length} donors found',
+                          Text(AppLocalizations.of(context)!.donationBatch91(results.length.toString()),
                               style: const TextStyle(
                                   fontWeight: FontWeight.w600, fontSize: 13)),
                           const Spacer(),
                           TextButton.icon(
                             onPressed: _openFilter,
                             icon: const Icon(Icons.tune, size: 16),
-                            label: const Text('Filter'),
+                            label: Text(AppLocalizations.of(context)!.donationBatch20),
                           ),
                         ],
                       ),
                     ),
                     Expanded(
                       child: results.isEmpty
-                          ? const Center(
-                              child: Text('No donors match your filters',
-                                  style: TextStyle(
+                          ? Center(
+                              child: Text(AppLocalizations.of(context)!.donationBatch50,
+                                  style: const TextStyle(
                                       color: AppColors.textSecondary)))
                           : ListView.builder(
                               padding:
