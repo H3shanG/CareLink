@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:carelink/l10n/app_localizations.dart';
+
 import '../../../core/localization/service_search.dart';
 
+import '../../../core/constants/app_colors.dart';
+
+import '../../profile/notifications/presentation/notifications_screen.dart';
+import '../../profile/notifications/data/notification_service.dart';
 import '../../../core/routes/route_names.dart';
 import 'child_my_requests_screen.dart';
 import 'sick_child_care_screen.dart';
@@ -21,6 +26,7 @@ class ChildHomeScreen extends StatefulWidget {
 }
 
 class _ChildHomeScreenState extends State<ChildHomeScreen> {
+  late final Stream<int> _unreadCount = NotificationService().getUnreadCount();
   String _searchQuery = '';
   void _showAllServices(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -132,7 +138,8 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
       },
       {
         'name': l10n.homePediatricMedicine,
-        'searchLabel': (AppLocalizations strings) => strings.homePediatricMedicine,
+        'searchLabel': (AppLocalizations strings) =>
+            strings.homePediatricMedicine,
         'icon': Icons.medication_outlined,
         'color': Colors.purple,
       },
@@ -179,12 +186,35 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                   const SizedBox(width: 8),
                   const Text(
                     'CareLink',
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                    ),
                   ),
                   const Spacer(),
                   IconButton(
-                    onPressed: () {},
-                    icon: const Icon(Icons.notifications_none),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const NotificationsScreen(),
+                        ),
+                      );
+                    },
+                    icon: StreamBuilder<int>(
+                      stream: _unreadCount,
+                      builder: (context, snapshot) {
+                        final count = snapshot.data ?? 0;
+
+                        return Badge(
+                          isLabelVisible: count > 0,
+                          backgroundColor: Colors.red,
+                          label: Text(count > 99 ? '99+' : '$count'),
+                          child: const Icon(Icons.notifications_none),
+                        );
+                      },
+                    ),
                   ),
                 ],
               ),
