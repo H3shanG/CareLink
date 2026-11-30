@@ -1,14 +1,11 @@
 ﻿import 'package:flutter/material.dart';
 
-import '../../../core/routes/route_names.dart';
-import 'child_my_requests_screen.dart';
 import 'sick_child_care_screen.dart';
 import 'baby_health_record_screen.dart';
 import 'pediatric_medicine_screen.dart';
 import 'baby_equipment_rental_screen.dart';
 import 'pediatrician_locator_screen.dart';
 import 'emergency_transport_screen.dart';
-import '../../messages/presentation/messages_screen.dart';
 import '../../../core/widgets/care_mode_switcher.dart';
 
 class ChildHomeScreen extends StatefulWidget {
@@ -64,7 +61,6 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
     }).toList();
 
     return Scaffold(
-
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
@@ -316,46 +312,6 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
             ],
           ),
         ),
-      ),
-
-      // Bottom navigation
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 0,
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.blue,
-        unselectedItemColor: Colors.grey,
-        onTap: (index) {
-          if (index == 1) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const ChildMyRequestsScreen(),
-              ),
-            );
-          } else if (index == 2) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const MessagesScreen()),
-            );
-          } else if (index == 3) {
-            Navigator.pushNamed(context, RouteNames.profile);
-          }
-        },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.assignment_outlined),
-            label: 'My Requests',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.message_outlined),
-            label: 'Messages',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            label: 'Profile',
-          ),
-        ],
       ),
     );
   }

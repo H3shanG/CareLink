@@ -22,4 +22,9 @@ class RouteNames {
   static const String bookingDetails = '/booking-details';
   static const String pharmacy = '/pharmacy';
   static const String emergency = '/emergency';
+
+  // Bottom navigation bar destinations
+  static const String myRequests = '/my-requests';
+  static const String childMyRequests = '/child-my-requests';
+  static const String messages = '/messages';
 }

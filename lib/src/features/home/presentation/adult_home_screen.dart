@@ -8,8 +8,6 @@ import '../../equipment_rental/presentation/equipment_rental_screen.dart';
 import '../../organ_donor/presentation/organ_donor_screen.dart';
 import '../../profile/notifications/presentation/notifications_screen.dart';
 import '../../profile/notifications/data/notification_service.dart';
-import '../../requests/presentation/my_requests_screen.dart';
-import '../../messages/presentation/messages_screen.dart';
 import '../../../core/widgets/care_mode_switcher.dart';
 
 const Color _danger = Color(0xFFE53935);
@@ -38,7 +36,6 @@ class _Service {
 }
 
 class _AdultHomeScreenState extends State<AdultHomeScreen> {
-  int _navIndex = 0;
   late final Stream<int> _unreadCount = NotificationService().getUnreadCount();
 
   String _searchQuery = '';
@@ -83,30 +80,29 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
 
   void _open(String route) => Navigator.pushNamed(context, route);
 
-@override
-Widget build(BuildContext context) {
-  return Scaffold(
-    body: SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-        children: [
-          _buildHeader(),
-          const SizedBox(height: 12),
-          const CareModeSwitcher(isAdult: true),
-          const SizedBox(height: 12),
-          _buildSearchBar(),
-          const SizedBox(height: 16),
-          _buildUrgentBanner(),
-          const SizedBox(height: 20),
-          _buildSectionTitle('Adult Care Services'),
-          const SizedBox(height: 12),
-          _buildServiceGrid(),
-        ],
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+          children: [
+            _buildHeader(),
+            const SizedBox(height: 12),
+            const CareModeSwitcher(isAdult: true),
+            const SizedBox(height: 12),
+            _buildSearchBar(),
+            const SizedBox(height: 16),
+            _buildUrgentBanner(),
+            const SizedBox(height: 20),
+            _buildSectionTitle('Adult Care Services'),
+            const SizedBox(height: 12),
+            _buildServiceGrid(),
+          ],
+        ),
       ),
-    ),
-    bottomNavigationBar: _buildBottomNav(),
-  );
-}
+    );
+  }
 
   Widget _buildHeader() {
     return Column(
@@ -171,11 +167,11 @@ Widget build(BuildContext context) {
 
   Widget _buildSearchBar() {
     return TextField(
-onChanged: (value) {
-  setState(() {
-    _searchQuery = value;
-  });
-},
+      onChanged: (value) {
+        setState(() {
+          _searchQuery = value;
+        });
+      },
       decoration: InputDecoration(
         hintText: 'Search services, providers...',
         hintStyle: const TextStyle(
@@ -293,24 +289,24 @@ onChanged: (value) {
   }
 
   Widget _buildServiceGrid() {
-final query = _searchQuery.trim().toLowerCase();
+    final query = _searchQuery.trim().toLowerCase();
 
-final filteredServices = _services.where((service) {
-  final label = service.label.replaceAll('\n', ' ').toLowerCase();
-  return label.contains(query);
-}).toList();
-if (filteredServices.isEmpty) {
-  return const Padding(
-    padding: EdgeInsets.symmetric(vertical: 24),
-    child: Center(
-      child: Text('No services found'),
-    ),
-  );
-}
+    final filteredServices = _services.where((service) {
+      final label = service.label.replaceAll('\n', ' ').toLowerCase();
+      return label.contains(query);
+    }).toList();
+    if (filteredServices.isEmpty) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 24),
+        child: Center(
+          child: Text('No services found'),
+        ),
+      );
+    }
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-itemCount: filteredServices.length,
+      itemCount: filteredServices.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
         mainAxisSpacing: 12,
@@ -318,8 +314,8 @@ itemCount: filteredServices.length,
         childAspectRatio: 0.95,
       ),
       itemBuilder: (context, i) {
-        final s = filteredServices[i];        
-return InkWell(
+        final s = filteredServices[i];
+        return InkWell(
           onTap: () => _open(s.route),
           borderRadius: BorderRadius.circular(14),
           child: Container(
@@ -345,51 +341,6 @@ return InkWell(
           ),
         );
       },
-    );
-  }
-
-  Widget _buildBottomNav() {
-    return BottomNavigationBar(
-      currentIndex: _navIndex,
-
-      onTap: (i) {
-        if (i == 1) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const MyRequestsScreen()),
-          );
-        } else if (i == 2) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const MessagesScreen()),
-          );
-        } else if (i == 3) {
-          Navigator.pushNamed(context, RouteNames.profile);
-        } else {
-          setState(() => _navIndex = i);
-        }
-      },
-
-      type: BottomNavigationBarType.fixed,
-      selectedItemColor: AppColors.primary,
-      unselectedItemColor: AppColors.textSecondary,
-      selectedFontSize: 11,
-      unselectedFontSize: 11,
-      items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.receipt_long_outlined),
-          label: 'My Requests',
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.chat_bubble_outline),
-          label: 'Messages',
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.person_outline),
-          label: 'Profile',
-        ),
-      ],
     );
   }
 }
