@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:carelink/l10n/app_localizations.dart';
 
 import '../../../core/localization/service_search.dart';
-
 import '../../../core/constants/app_colors.dart';
-
-import '../../profile/notifications/presentation/notifications_screen.dart';
-import '../../profile/notifications/data/notification_service.dart';
 import '../../../core/routes/route_names.dart';
+import '../../../core/widgets/care_mode_switcher.dart';
+
+import '../../messages/presentation/messages_screen.dart';
+import '../../profile/notifications/data/notification_service.dart';
+import '../../profile/notifications/presentation/notifications_screen.dart';
+
 import 'child_my_requests_screen.dart';
 import 'sick_child_care_screen.dart';
 import 'baby_health_record_screen.dart';
@@ -15,8 +17,6 @@ import 'pediatric_medicine_screen.dart';
 import 'baby_equipment_rental_screen.dart';
 import 'pediatrician_locator_screen.dart';
 import 'emergency_transport_screen.dart';
-import '../../messages/presentation/messages_screen.dart';
-import '../../../core/widgets/care_mode_switcher.dart';
 
 class ChildHomeScreen extends StatefulWidget {
   const ChildHomeScreen({super.key});
@@ -26,10 +26,14 @@ class ChildHomeScreen extends StatefulWidget {
 }
 
 class _ChildHomeScreenState extends State<ChildHomeScreen> {
-  late final Stream<int> _unreadCount = NotificationService().getUnreadCount();
+  late final Stream<int> _unreadCount =
+      NotificationService().getUnreadCount();
+
   String _searchQuery = '';
+
   void _showAllServices(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+
     final services = <Map<String, dynamic>>[
       {
         'title': l10n.homeSickChild,
@@ -74,7 +78,9 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
       isScrollControlled: true,
       showDragHandle: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(20),
+        ),
       ),
       builder: (sheetContext) => SafeArea(
         child: SingleChildScrollView(
@@ -86,10 +92,12 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
               children: [
                 Text(
                   l10n.finalMergeChildServices,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 8),
-
                 ...services.map(
                   (s) => ListTile(
                     leading: Icon(
@@ -105,12 +113,13 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
 
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => screen),
+                        MaterialPageRoute(
+                          builder: (_) => screen,
+                        ),
                       );
                     },
                   ),
                 ),
-
                 const SizedBox(height: 8),
               ],
             ),
@@ -123,16 +132,19 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+
     final services = [
       {
         'name': l10n.homeSickChild,
-        'searchLabel': (AppLocalizations strings) => strings.homeSickChild,
+        'searchLabel': (AppLocalizations strings) =>
+            strings.homeSickChild,
         'icon': Icons.medical_services_outlined,
         'color': Colors.pink,
       },
       {
         'name': l10n.homeBabyRecord,
-        'searchLabel': (AppLocalizations strings) => strings.homeBabyRecord,
+        'searchLabel': (AppLocalizations strings) =>
+            strings.homeBabyRecord,
         'icon': Icons.description_outlined,
         'color': Colors.teal,
       },
@@ -145,19 +157,22 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
       },
       {
         'name': l10n.homeBabyEquipment,
-        'searchLabel': (AppLocalizations strings) => strings.homeBabyEquipment,
+        'searchLabel': (AppLocalizations strings) =>
+            strings.homeBabyEquipment,
         'icon': Icons.child_friendly,
         'color': Colors.blue,
       },
       {
         'name': l10n.homePediatrician,
-        'searchLabel': (AppLocalizations strings) => strings.homePediatrician,
+        'searchLabel': (AppLocalizations strings) =>
+            strings.homePediatrician,
         'icon': Icons.location_on,
         'color': Colors.green,
       },
       {
         'name': l10n.homeEmergency,
-        'searchLabel': (AppLocalizations strings) => strings.homeEmergency,
+        'searchLabel': (AppLocalizations strings) =>
+            strings.homeEmergency,
         'icon': Icons.local_shipping,
         'color': Colors.red,
       },
@@ -168,7 +183,8 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
     final filteredServices = services.where((service) {
       return matchesServiceSearch(
         query,
-        service['searchLabel'] as String Function(AppLocalizations),
+        service['searchLabel']
+            as String Function(AppLocalizations),
       );
     }).toList();
 
@@ -179,10 +195,14 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // CareLink header
+              // CareLink Header
               Row(
                 children: [
-                  const Icon(Icons.favorite, color: Colors.redAccent, size: 30),
+                  const Icon(
+                    Icons.favorite,
+                    color: Colors.redAccent,
+                    size: 30,
+                  ),
                   const SizedBox(width: 8),
                   const Text(
                     'CareLink',
@@ -198,7 +218,8 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const NotificationsScreen(),
+                          builder: (_) =>
+                              const NotificationsScreen(),
                         ),
                       );
                     },
@@ -210,8 +231,12 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                         return Badge(
                           isLabelVisible: count > 0,
                           backgroundColor: Colors.red,
-                          label: Text(count > 99 ? '99+' : '$count'),
-                          child: const Icon(Icons.notifications_none),
+                          label: Text(
+                            count > 99 ? '99+' : '$count',
+                          ),
+                          child: const Icon(
+                            Icons.notifications_none,
+                          ),
                         );
                       },
                     ),
@@ -231,9 +256,12 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
               ),
 
               const SizedBox(height: 20),
+
               const CareModeSwitcher(isAdult: false),
+
               const SizedBox(height: 12),
-              // Search bar
+
+              // Search Bar
               TextField(
                 onChanged: (value) {
                   setState(() {
@@ -254,7 +282,7 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
 
               const SizedBox(height: 20),
 
-              // Promotional banner
+              // Promotional Banner
               Container(
                 constraints: const BoxConstraints(minHeight: 140),
                 padding: const EdgeInsets.all(16),
@@ -266,12 +294,14 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                   children: [
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment:
+                            CrossAxisAlignment.start,
+                        mainAxisAlignment:
+                            MainAxisAlignment.center,
                         children: [
                           Text(
                             l10n.homeHappyChild,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
@@ -299,9 +329,10 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
 
               const SizedBox(height: 16),
 
-              // Services heading
+              // Services Heading
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment:
+                    MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
                     child: Text(
@@ -313,7 +344,8 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                     ),
                   ),
                   TextButton(
-                    onPressed: () => _showAllServices(context),
+                    onPressed: () =>
+                        _showAllServices(context),
                     child: Text(l10n.homeSeeAll),
                   ),
                 ],
@@ -321,10 +353,12 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
 
               const SizedBox(height: 12),
 
-              // Service grid
+              // Service Grid
               if (filteredServices.isEmpty)
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 30),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 30,
+                  ),
                   child: Column(
                     children: [
                       const Icon(
@@ -336,7 +370,7 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                       Text(
                         l10n.mergeNoServices,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
@@ -345,7 +379,9 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                       Text(
                         l10n.mergeTryKeyword,
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.grey),
+                        style: const TextStyle(
+                          color: Colors.grey,
+                        ),
                       ),
                     ],
                   ),
@@ -353,91 +389,64 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
               else
                 GridView.builder(
                   shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
+                  physics:
+                      const NeverScrollableScrollPhysics(),
                   itemCount: filteredServices.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 10,
                     childAspectRatio: 0.78,
                   ),
-
                   itemBuilder: (context, index) {
                     final service = filteredServices[index];
-                    final originalIndex = services.indexOf(service);
+                    final originalIndex =
+                        services.indexOf(service);
+
+                    final screens = [
+                      const SickChildCareScreen(),
+                      const BabyHealthRecordScreen(),
+                      const PediatricMedicineScreen(),
+                      const BabyEquipmentRentalScreen(),
+                      const PediatricianLocatorScreen(),
+                      const EmergencyTransportScreen(),
+                    ];
 
                     return InkWell(
-                      borderRadius: BorderRadius.circular(15),
-
+                      borderRadius:
+                          BorderRadius.circular(15),
                       onTap: () {
-                        if (originalIndex == 0) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const SickChildCareScreen(),
-                            ),
-                          );
-                        } else if (originalIndex == 1) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const BabyHealthRecordScreen(),
-                            ),
-                          );
-                        } else if (originalIndex == 2) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const PediatricMedicineScreen(),
-                            ),
-                          );
-                        } else if (originalIndex == 3) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const BabyEquipmentRentalScreen(),
-                            ),
-                          );
-                        } else if (originalIndex == 4) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const PediatricianLocatorScreen(),
-                            ),
-                          );
-                        } else if (originalIndex == 5) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const EmergencyTransportScreen(),
-                            ),
-                          );
-                        }
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                screens[originalIndex],
+                          ),
+                        );
                       },
-
                       child: Container(
                         decoration: BoxDecoration(
                           color: index.isEven
                               ? const Color(0xFFFFF0F5)
                               : const Color(0xFFEAF8F4),
-                          borderRadius: BorderRadius.circular(15),
+                          borderRadius:
+                              BorderRadius.circular(15),
                         ),
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisAlignment:
+                              MainAxisAlignment.center,
                           children: [
                             Icon(
                               service['icon'] as IconData,
                               size: 30,
-                              color: service['color'] as Color,
+                              color:
+                                  service['color'] as Color,
                             ),
                             const SizedBox(height: 10),
                             Padding(
-                              padding: const EdgeInsets.symmetric(
+                              padding:
+                                  const EdgeInsets.symmetric(
                                 horizontal: 4,
                               ),
                               child: Text(
@@ -460,7 +469,7 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
         ),
       ),
 
-      // Bottom navigation
+      // Bottom Navigation
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 0,
         type: BottomNavigationBarType.fixed,
@@ -471,16 +480,22 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => const ChildMyRequestsScreen(),
+                builder: (_) =>
+                    const ChildMyRequestsScreen(),
               ),
             );
           } else if (index == 2) {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const MessagesScreen()),
+              MaterialPageRoute(
+                builder: (_) => const MessagesScreen(),
+              ),
             );
           } else if (index == 3) {
-            Navigator.pushNamed(context, RouteNames.profile);
+            Navigator.pushNamed(
+              context,
+              RouteNames.profile,
+            );
           }
         },
         items: [
