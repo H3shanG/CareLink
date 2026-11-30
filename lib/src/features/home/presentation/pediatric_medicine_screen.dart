@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -21,11 +22,11 @@ class PediatricMedicineScreen extends StatelessWidget {
         if (snapshot.hasError || snapshot.data == null) {
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Pediatric Medicine'),
+              title: Text(AppLocalizations.of(context)!.pediatricFinal38),
               backgroundColor: const Color(0xFFF3E8FF),
             ),
-            body: const Center(
-              child: Text('Please log in to access medicine requests.'),
+            body: Center(
+              child: Text(AppLocalizations.of(context)!.pediatricFinal39),
             ),
           );
         }
@@ -143,7 +144,7 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
     if (childName.length > 100 ||
         medicine.length > 200 ||
         notes.length > 2000) {
-      _showMessage('Please shorten your request details.');
+      _showMessage(AppLocalizations.of(context)!.pediatricFinal40);
 
       return;
     }
@@ -181,8 +182,8 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
 
       _showMessage(
         isEditing
-            ? 'Medicine request updated!'
-            : 'Medicine request saved to history!',
+            ? AppLocalizations.of(context)!.pediatricFinal41
+            : AppLocalizations.of(context)!.pediatricFinal42,
       );
     } on FirebaseException catch (e) {
       if (!mounted) return;
@@ -191,13 +192,13 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied. Check Firebase rules.'
-            : 'Unable to save medicine request.',
+            ? AppLocalizations.of(context)!.pediatricFinal5
+            : AppLocalizations.of(context)!.pediatricFinal43,
       );
     } catch (_) {
       if (!mounted) return;
 
-      _showMessage('Something went wrong. Please try again.');
+      _showMessage(AppLocalizations.of(context)!.pediatricFinal8);
     } finally {
       if (mounted) {
         setState(() {
@@ -217,11 +218,10 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete Request'),
+        title: Text(AppLocalizations.of(context)!.pediatricFinal44),
 
-        content: const Text(
-          'Are you sure you want to delete '
-          'this medicine request?',
+        content: Text(
+          AppLocalizations.of(context)!.pediatricFinal45,
         ),
 
         actions: [
@@ -229,14 +229,14 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
             onPressed: () {
               Navigator.pop(dialogContext, false);
             },
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context)!.childCareBatch13),
           ),
 
           TextButton(
             onPressed: () {
               Navigator.pop(dialogContext, true);
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(AppLocalizations.of(context)!.childCareBatch14, style: const TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -259,7 +259,7 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
         _cancelEditing();
       }
 
-      _showMessage('Medicine request deleted!');
+      _showMessage(AppLocalizations.of(context)!.pediatricFinal46);
     } on FirebaseException catch (e) {
       if (!mounted) return;
 
@@ -267,13 +267,13 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied.'
-            : 'Unable to delete request.',
+            ? AppLocalizations.of(context)!.pediatricFinal12
+            : AppLocalizations.of(context)!.pediatricFinal47,
       );
     } catch (_) {
       if (!mounted) return;
 
-      _showMessage('Unable to delete request.');
+      _showMessage(AppLocalizations.of(context)!.pediatricFinal47);
     } finally {
       if (mounted) {
         setState(() {
@@ -301,9 +301,9 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
             debugPrint('Firestore read error: ${error.code}');
           }
 
-          return const Text(
-            'Unable to load medicine requests.',
-            style: TextStyle(color: Colors.red),
+          return Text(
+            AppLocalizations.of(context)!.pediatricFinal48,
+            style: const TextStyle(color: Colors.red),
           );
         }
 
@@ -335,7 +335,7 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
         // Empty request history
 
         if (requests.isEmpty) {
-          return const Text('No medicine requests saved yet.');
+          return Text(AppLocalizations.of(context)!.pediatricFinal49);
         }
 
         // Display request cards
@@ -348,7 +348,7 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
 
             final date = createdAt is Timestamp
                 ? createdAt.toDate().toString().substring(0, 16)
-                : 'Pending synchronization';
+                : AppLocalizations.of(context)!.pediatricFinal25;
 
             final request = <String, String>{
               'id': doc.id,
@@ -379,13 +379,13 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
                   crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
-                    Text('Child: ${request['childName']}'),
+                    Text('${AppLocalizations.of(context)!.pediatricFinal26}: ${request['childName']}'),
 
-                    Text('Notes: ${request['notes']}'),
+                    Text('${AppLocalizations.of(context)!.pediatricFinal50}: ${request['notes']}'),
 
-                    Text('Status: ${request['status']}'),
+                    Text('${AppLocalizations.of(context)!.pediatricFinal29}: ${_pediatricStatus(context, request['status'] ?? 'Pending')}'),
 
-                    Text('Date: ${request['date']}'),
+                    Text('${AppLocalizations.of(context)!.pediatricFinal51}: ${request['date']}'),
                   ],
                 ),
 
@@ -433,7 +433,7 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Pediatric Medicine'),
+        title: Text(AppLocalizations.of(context)!.pediatricFinal38),
         backgroundColor: const Color(0xFFF3E8FF),
       ),
 
@@ -455,12 +455,12 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
 
               const SizedBox(height: 12),
 
-              const Text(
-                'Medicine Request',
+              Text(
+                AppLocalizations.of(context)!.pediatricFinal52,
 
                 textAlign: TextAlign.center,
 
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 25),
@@ -470,20 +470,20 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
                 controller: _childNameController,
                 enabled: !_isBusy,
 
-                decoration: const InputDecoration(
-                  labelText: 'Child Name',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.childCareBatch25,
+                  border: const OutlineInputBorder(),
 
                   prefixIcon: Icon(Icons.child_care),
                 ),
 
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'Please enter child name';
+                    return AppLocalizations.of(context)!.pediatricFinal53;
                   }
 
                   if (value.trim().length > 100) {
-                    return 'Child name is too long';
+                    return AppLocalizations.of(context)!.pediatricFinal54;
                   }
 
                   return null;
@@ -497,20 +497,20 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
                 controller: _medicineController,
                 enabled: !_isBusy,
 
-                decoration: const InputDecoration(
-                  labelText: 'Medicine Name',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.pediatricFinal55,
+                  border: const OutlineInputBorder(),
 
                   prefixIcon: Icon(Icons.medication),
                 ),
 
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'Please enter medicine name';
+                    return AppLocalizations.of(context)!.pediatricFinal56;
                   }
 
                   if (value.trim().length > 200) {
-                    return 'Medicine name is too long';
+                    return AppLocalizations.of(context)!.pediatricFinal57;
                   }
 
                   return null;
@@ -525,17 +525,17 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
                 enabled: !_isBusy,
                 maxLines: 3,
 
-                decoration: const InputDecoration(
-                  labelText: 'Notes / Prescription Details',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.pediatricFinal58,
 
-                  hintText: 'Enter details from an existing prescription',
+                  hintText: AppLocalizations.of(context)!.pediatricFinal59,
 
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
                 ),
 
                 validator: (value) {
                   if ((value?.trim().length ?? 0) > 2000) {
-                    return 'Notes are too long';
+                    return AppLocalizations.of(context)!.pediatricFinal60;
                   }
 
                   return null;
@@ -558,7 +558,7 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
                     : const Icon(Icons.send),
 
                 label: Text(
-                  _editingRequest == null ? 'Submit Request' : 'Save Changes',
+                  _editingRequest == null ? AppLocalizations.of(context)!.childCareBatch33 : AppLocalizations.of(context)!.babyRecordFinal42,
                 ),
 
                 style: ElevatedButton.styleFrom(
@@ -577,7 +577,7 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
 
                   icon: const Icon(Icons.close),
 
-                  label: const Text('Cancel Editing'),
+                  label: Text(AppLocalizations.of(context)!.babyRecordFinal43),
                 ),
               ],
 
@@ -588,10 +588,10 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
               const SizedBox(height: 12),
 
               // REQUEST HISTORY TITLE
-              const Text(
-                'Medicine Request History',
+              Text(
+                AppLocalizations.of(context)!.pediatricFinal61,
 
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 12),
@@ -600,22 +600,29 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
               _buildRequestHistory(),
 
               // DISCLAIMER
-              const Text(
-                'Demo only. Requests are saved to the '
-                'database but are not sent to a pharmacy '
-                'or healthcare provider. '
-                'Use fictional information only. '
-                'Use medicines only as directed by a '
-                'qualified healthcare professional.',
+              Text(
+                AppLocalizations.of(context)!.pediatricFinal62,
 
                 textAlign: TextAlign.center,
 
-                style: TextStyle(color: Colors.grey, fontSize: 12),
+                style: const TextStyle(color: Colors.black54, fontSize: 12),
               ),
             ],
           ),
         ),
       ),
     );
+  }
+}
+
+String _pediatricStatus(BuildContext context, String status) {
+  final l10n = AppLocalizations.of(context)!;
+  switch (status) {
+    case 'Pending': return l10n.childCareBatch36;
+    case 'In Progress': return l10n.childCareBatch37;
+    case 'Completed': return l10n.childCareBatch38;
+    case 'Confirmed': return l10n.bookingBatch39;
+    case 'Cancelled': return l10n.bookingBatch15;
+    default: return status;
   }
 }

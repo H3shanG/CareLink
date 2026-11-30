@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
+
+import '../../../core/localization/service_search.dart';
 
 import '../../../core/constants/app_colors.dart';
 
@@ -26,39 +29,40 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
   late final Stream<int> _unreadCount = NotificationService().getUnreadCount();
   String _searchQuery = '';
   void _showAllServices(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final services = <Map<String, dynamic>>[
       {
-        'title': 'Sick Child Care',
+        'title': l10n.homeSickChild,
         'icon': Icons.medical_services_outlined,
         'color': Colors.pink,
         'screen': const SickChildCareScreen(),
       },
       {
-        'title': 'Baby Health Record',
+        'title': l10n.homeBabyRecord,
         'icon': Icons.description_outlined,
         'color': Colors.teal,
         'screen': const BabyHealthRecordScreen(),
       },
       {
-        'title': 'Pediatric Medicine',
+        'title': l10n.homePediatricMedicine,
         'icon': Icons.medication,
         'color': Colors.purple,
         'screen': const PediatricMedicineScreen(),
       },
       {
-        'title': 'Baby Equipment Rental',
+        'title': l10n.homeBabyEquipment,
         'icon': Icons.child_friendly,
         'color': Colors.blue,
         'screen': const BabyEquipmentRentalScreen(),
       },
       {
-        'title': 'Pediatrician Locator',
+        'title': l10n.homePediatrician,
         'icon': Icons.location_on,
         'color': Colors.green,
         'screen': const PediatricianLocatorScreen(),
       },
       {
-        'title': 'Emergency Transport',
+        'title': l10n.homeEmergency,
         'icon': Icons.local_shipping,
         'color': Colors.red,
         'screen': const EmergencyTransportScreen(),
@@ -80,8 +84,8 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'All Child Care Services',
+                Text(
+                  l10n.finalMergeChildServices,
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
@@ -118,34 +122,42 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final services = [
       {
-        'name': 'Sick Child Care',
+        'name': l10n.homeSickChild,
+        'searchLabel': (AppLocalizations strings) => strings.homeSickChild,
         'icon': Icons.medical_services_outlined,
         'color': Colors.pink,
       },
       {
-        'name': 'Baby Health Record',
+        'name': l10n.homeBabyRecord,
+        'searchLabel': (AppLocalizations strings) => strings.homeBabyRecord,
         'icon': Icons.description_outlined,
         'color': Colors.teal,
       },
       {
-        'name': 'Pediatric Medicine',
+        'name': l10n.homePediatricMedicine,
+        'searchLabel': (AppLocalizations strings) =>
+            strings.homePediatricMedicine,
         'icon': Icons.medication_outlined,
         'color': Colors.purple,
       },
       {
-        'name': 'Baby Equipment Rental',
+        'name': l10n.homeBabyEquipment,
+        'searchLabel': (AppLocalizations strings) => strings.homeBabyEquipment,
         'icon': Icons.child_friendly,
         'color': Colors.blue,
       },
       {
-        'name': 'Pediatrician Locator',
+        'name': l10n.homePediatrician,
+        'searchLabel': (AppLocalizations strings) => strings.homePediatrician,
         'icon': Icons.location_on,
         'color': Colors.green,
       },
       {
-        'name': 'Emergency Transport',
+        'name': l10n.homeEmergency,
+        'searchLabel': (AppLocalizations strings) => strings.homeEmergency,
         'icon': Icons.local_shipping,
         'color': Colors.red,
       },
@@ -154,8 +166,10 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
     final query = _searchQuery.trim().toLowerCase();
 
     final filteredServices = services.where((service) {
-      final name = (service['name'] as String).toLowerCase();
-      return name.contains(query);
+      return matchesServiceSearch(
+        query,
+        service['searchLabel'] as String Function(AppLocalizations),
+      );
     }).toList();
 
     return Scaffold(
@@ -207,12 +221,12 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
 
               const SizedBox(height: 8),
 
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.location_on, size: 17),
-                  SizedBox(width: 5),
-                  Text('Colombo, Sri Lanka'),
-                  Icon(Icons.keyboard_arrow_down),
+                  const Icon(Icons.location_on, size: 17),
+                  const SizedBox(width: 5),
+                  Text(l10n.homeLocation),
+                  const Icon(Icons.keyboard_arrow_down),
                 ],
               ),
 
@@ -227,7 +241,7 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                   });
                 },
                 decoration: InputDecoration(
-                  hintText: 'Search services, providers...',
+                  hintText: l10n.homeSearch,
                   prefixIcon: const Icon(Icons.search),
                   filled: true,
                   fillColor: Colors.white,
@@ -242,7 +256,7 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
 
               // Promotional banner
               Container(
-                height: 140,
+                constraints: const BoxConstraints(minHeight: 140),
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: const Color(0xFFFFE7EA),
@@ -250,22 +264,22 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                 ),
                 child: Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Happy & Healthy\nChildhood',
+                            l10n.homeHappyChild,
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          SizedBox(height: 8),
+                          const SizedBox(height: 8),
                           Text(
-                            'Trusted care for your little ones.',
-                            style: TextStyle(fontSize: 12),
+                            l10n.homeTrustedCare,
+                            style: const TextStyle(fontSize: 12),
                           ),
                         ],
                       ),
@@ -289,13 +303,18 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Child Care Services',
-                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+                  Expanded(
+                    child: Text(
+                      l10n.homeChildServices,
+                      style: const TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                   TextButton(
                     onPressed: () => _showAllServices(context),
-                    child: const Text('See All'),
+                    child: Text(l10n.homeSeeAll),
                   ),
                 ],
               ),
@@ -314,16 +333,18 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                         color: Colors.grey,
                       ),
                       const SizedBox(height: 10),
-                      const Text(
-                        'No services found',
+                      Text(
+                        l10n.mergeNoServices,
+                        textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 5),
-                      const Text(
-                        'Try searching with another keyword.',
+                      Text(
+                        l10n.mergeTryKeyword,
+                        textAlign: TextAlign.center,
                         style: TextStyle(color: Colors.grey),
                       ),
                     ],
@@ -338,50 +359,63 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                     crossAxisCount: 3,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 10,
-                    childAspectRatio: 0.95,
+                    childAspectRatio: 0.78,
                   ),
 
                   itemBuilder: (context, index) {
                     final service = filteredServices[index];
+                    final originalIndex = services.indexOf(service);
 
                     return InkWell(
                       borderRadius: BorderRadius.circular(15),
 
                       onTap: () {
-                        final serviceName = service['name'] as String;
-
-                        Widget? screen;
-
-                        switch (serviceName) {
-                          case 'Sick Child Care':
-                            screen = const SickChildCareScreen();
-                            break;
-
-                          case 'Baby Health Record':
-                            screen = const BabyHealthRecordScreen();
-                            break;
-
-                          case 'Pediatric Medicine':
-                            screen = const PediatricMedicineScreen();
-                            break;
-
-                          case 'Baby Equipment Rental':
-                            screen = const BabyEquipmentRentalScreen();
-                            break;
-
-                          case 'Pediatrician Locator':
-                            screen = const PediatricianLocatorScreen();
-                            break;
-
-                          case 'Emergency Transport':
-                            screen = const EmergencyTransportScreen();
-                            break;
-                        }
-
-                        if (screen != null) {
+                        if (originalIndex == 0) {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => screen!),
+                            MaterialPageRoute(
+                              builder: (context) => const SickChildCareScreen(),
+                            ),
+                          );
+                        } else if (originalIndex == 1) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const BabyHealthRecordScreen(),
+                            ),
+                          );
+                        } else if (originalIndex == 2) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const PediatricMedicineScreen(),
+                            ),
+                          );
+                        } else if (originalIndex == 3) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const BabyEquipmentRentalScreen(),
+                            ),
+                          );
+                        } else if (originalIndex == 4) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const PediatricianLocatorScreen(),
+                            ),
+                          );
+                        } else if (originalIndex == 5) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const EmergencyTransportScreen(),
+                            ),
                           );
                         }
                       },
@@ -449,19 +483,22 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
             Navigator.pushNamed(context, RouteNames.profile);
           }
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.assignment_outlined),
-            label: 'My Requests',
+            icon: const Icon(Icons.home),
+            label: l10n.homeNav,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.message_outlined),
-            label: 'Messages',
+            icon: const Icon(Icons.assignment_outlined),
+            label: l10n.cleanupNavRequests,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            label: 'Profile',
+            icon: const Icon(Icons.message_outlined),
+            label: l10n.homeMessages,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.person_outline),
+            label: l10n.homeProfile,
           ),
         ],
       ),

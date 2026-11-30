@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_sizes.dart';
@@ -45,14 +46,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Reset link sent. Please check your email.'),
+      SnackBar(
+        content: Text(AppLocalizations.of(context)!.resetLinkSent),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -89,7 +91,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 const SizedBox(height: AppSizes.lg),
 
                 Text(
-                  'Forgot Password?',
+                  l10n.forgotPassword,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineLarge,
                 ),
@@ -97,29 +99,29 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 const SizedBox(height: AppSizes.sm),
 
                 Text(
-                  "Enter your email and we'll send you a link to reset your password.",
+                  l10n.resetDescription,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
 
                 const SizedBox(height: 32),
 
-                Text('Email', style: Theme.of(context).textTheme.labelLarge),
+                Text(l10n.email, style: Theme.of(context).textTheme.labelLarge),
 
                 const SizedBox(height: AppSizes.sm),
 
                 AppTextField(
                   controller: _emailController,
-                  hintText: 'Enter your email',
+                  hintText: l10n.enterEmail,
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: Icons.email_outlined,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your email';
+                      return l10n.emailRequired;
                     }
 
                     if (!value.contains('@')) {
-                      return 'Please enter a valid email';
+                      return l10n.invalidEmail;
                     }
 
                     return null;
@@ -129,23 +131,24 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 const SizedBox(height: AppSizes.xxl),
 
                 PrimaryButton(
-                  text: 'Send Reset Link',
+                  text: l10n.sendResetLink,
                   isLoading: _isLoading,
                   onPressed: _sendResetLink,
                 ),
 
                 const SizedBox(height: AppSizes.lg),
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      'Remember your password?',
+                      l10n.rememberPassword,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     TextButton(
                       onPressed: () => Navigator.maybePop(context),
-                      child: const Text('Login'),
+                      child: Text(l10n.login),
                     ),
                   ],
                 ),

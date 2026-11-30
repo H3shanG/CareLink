@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -21,11 +22,11 @@ class SickChildCareScreen extends StatelessWidget {
         if (snapshot.hasError || snapshot.data == null) {
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Sick Child Care'),
+              title: Text(AppLocalizations.of(context)!.childCareBatch1),
               backgroundColor: const Color(0xFFFFE4EC),
             ),
-            body: const Center(
-              child: Text('Please log in to access child care.'),
+            body: Center(
+              child: Text(AppLocalizations.of(context)!.childCareBatch2),
             ),
           );
         }
@@ -107,7 +108,10 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
     final symptoms = _symptomsController.text.trim();
 
     if (age == null || age < 0 || age > 17) {
-      _showMessage('Please enter a valid age.', isError: true);
+      _showMessage(
+        AppLocalizations.of(context)!.childCareBatch3,
+        isError: true,
+      );
       return;
     }
 
@@ -124,18 +128,23 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
       _ageController.clear();
       _symptomsController.clear();
 
-      _showMessage('Request saved successfully!');
+      _showMessage(AppLocalizations.of(context)!.childCareBatch4);
     } on FirebaseException catch (e) {
+      if (!mounted) return;
       debugPrint('Firestore create error: ${e.code}');
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied. Check Firebase rules.'
-            : 'Unable to save request. Please try again.',
+            ? AppLocalizations.of(context)!.childCareBatch5
+            : AppLocalizations.of(context)!.childCareBatch6,
         isError: true,
       );
     } catch (_) {
-      _showMessage('Something went wrong. Please try again.', isError: true);
+      if (!mounted) return;
+      _showMessage(
+        AppLocalizations.of(context)!.childCareBatch7,
+        isError: true,
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -158,19 +167,25 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
 
     try {
       await _store.updateStatus(requestId: requestId, status: newStatus);
+      if (!mounted) return;
 
-      _showMessage('Request status updated successfully!');
+      _showMessage(AppLocalizations.of(context)!.childCareBatch8);
     } on FirebaseException catch (e) {
+      if (!mounted) return;
       debugPrint('Firestore update error: ${e.code}');
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied.'
-            : 'Unable to update request status.',
+            ? AppLocalizations.of(context)!.childCareBatch9
+            : AppLocalizations.of(context)!.childCareBatch10,
         isError: true,
       );
     } catch (_) {
-      _showMessage('Unable to update request status.', isError: true);
+      if (!mounted) return;
+      _showMessage(
+        AppLocalizations.of(context)!.childCareBatch10,
+        isError: true,
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -191,20 +206,23 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Delete Request'),
-          content: const Text('Are you sure you want to delete this request?'),
+          title: Text(AppLocalizations.of(dialogContext)!.childCareBatch11),
+          content: Text(AppLocalizations.of(dialogContext)!.childCareBatch12),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, false);
               },
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(dialogContext)!.childCareBatch13),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, true);
               },
-              child: const Text('Delete', style: TextStyle(color: Colors.red)),
+              child: Text(
+                AppLocalizations.of(dialogContext)!.childCareBatch14,
+                style: const TextStyle(color: Colors.red),
+              ),
             ),
           ],
         );
@@ -221,19 +239,25 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
 
     try {
       await _store.deleteRequest(requestId);
+      if (!mounted) return;
 
-      _showMessage('Request deleted successfully!');
+      _showMessage(AppLocalizations.of(context)!.childCareBatch15);
     } on FirebaseException catch (e) {
+      if (!mounted) return;
       debugPrint('Firestore delete error: ${e.code}');
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied.'
-            : 'Unable to delete request.',
+            ? AppLocalizations.of(context)!.childCareBatch9
+            : AppLocalizations.of(context)!.childCareBatch16,
         isError: true,
       );
     } catch (_) {
-      _showMessage('Unable to delete request.', isError: true);
+      if (!mounted) return;
+      _showMessage(
+        AppLocalizations.of(context)!.childCareBatch16,
+        isError: true,
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -258,10 +282,9 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
             debugPrint('Firestore read error: ${error.code}');
           }
 
-          return const Text(
-            'Unable to load requests. '
-            'Check Firebase permissions.',
-            style: TextStyle(color: Colors.red),
+          return Text(
+            AppLocalizations.of(context)!.childCareBatch17,
+            style: const TextStyle(color: Colors.red),
           );
         }
 
@@ -288,7 +311,7 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
         });
 
         if (requests.isEmpty) {
-          return const Text('No requests added yet.');
+          return Text(AppLocalizations.of(context)!.childCareBatch18);
         }
 
         return Column(
@@ -311,21 +334,37 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Age: ${request['age']}'),
+                    Text(
+                      '${AppLocalizations.of(context)!.childCareBatch19} ${request['age']}',
+                    ),
 
-                    Text('Concern: ${request['symptoms']}'),
+                    Text(
+                      '${AppLocalizations.of(context)!.childCareBatch20} ${request['symptoms']}',
+                    ),
 
                     const SizedBox(height: 8),
 
                     DropdownButton<String>(
                       value: status,
+                      isExpanded: true,
                       underline: const SizedBox(),
 
                       items: _statuses.map((value) {
                         return DropdownMenuItem<String>(
                           value: value,
                           child: Text(
-                            value,
+                            switch (value) {
+                              'Pending' => AppLocalizations.of(
+                                context,
+                              )!.childCareBatch36,
+                              'In Progress' => AppLocalizations.of(
+                                context,
+                              )!.childCareBatch37,
+                              'Completed' => AppLocalizations.of(
+                                context,
+                              )!.childCareBatch38,
+                              _ => value,
+                            },
                             style: TextStyle(
                               color: value == 'Completed'
                                   ? Colors.green
@@ -347,16 +386,19 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
                     ),
 
                     if (doc.metadata.hasPendingWrites)
-                      const Text(
-                        'Syncing...',
-                        style: TextStyle(fontSize: 12, color: Colors.grey),
+                      Text(
+                        AppLocalizations.of(context)!.childCareBatch21,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey,
+                        ),
                       ),
                   ],
                 ),
 
                 trailing: IconButton(
                   icon: const Icon(Icons.delete_outline, color: Colors.red),
-                  tooltip: 'Delete request',
+                  tooltip: AppLocalizations.of(context)!.childCareBatch22,
                   onPressed: _isBusy ? null : () => _deleteRequest(doc.id),
                 ),
               ),
@@ -375,7 +417,7 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Sick Child Care'),
+        title: Text(AppLocalizations.of(context)!.childCareBatch1),
         backgroundColor: const Color(0xFFFFE4EC),
       ),
 
@@ -389,14 +431,17 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
             crossAxisAlignment: CrossAxisAlignment.start,
 
             children: [
-              const Text(
-                'Request Child Care',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              Text(
+                AppLocalizations.of(context)!.childCareBatch23,
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
 
               const SizedBox(height: 10),
 
-              const Text('Enter your child details below.'),
+              Text(AppLocalizations.of(context)!.childCareBatch24),
 
               const SizedBox(height: 25),
 
@@ -405,19 +450,19 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
                 controller: _nameController,
                 enabled: !_isBusy,
 
-                decoration: const InputDecoration(
-                  labelText: 'Child Name',
-                  prefixIcon: Icon(Icons.child_care),
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.childCareBatch25,
+                  prefixIcon: const Icon(Icons.child_care),
+                  border: const OutlineInputBorder(),
                 ),
 
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'Please enter child name';
+                    return AppLocalizations.of(context)!.childCareBatch26;
                   }
 
                   if (value.trim().length > 100) {
-                    return 'Child name is too long';
+                    return AppLocalizations.of(context)!.childCareBatch27;
                   }
 
                   return null;
@@ -432,17 +477,17 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
                 enabled: !_isBusy,
                 keyboardType: TextInputType.number,
 
-                decoration: const InputDecoration(
-                  labelText: 'Child Age (Years)',
-                  prefixIcon: Icon(Icons.cake_outlined),
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.childCareBatch28,
+                  prefixIcon: const Icon(Icons.cake_outlined),
+                  border: const OutlineInputBorder(),
                 ),
 
                 validator: (value) {
                   final age = int.tryParse(value?.trim() ?? '');
 
                   if (age == null || age < 0 || age > 17) {
-                    return 'Enter a valid age (0-17)';
+                    return AppLocalizations.of(context)!.childCareBatch29;
                   }
 
                   return null;
@@ -457,20 +502,20 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
                 enabled: !_isBusy,
                 maxLines: 4,
 
-                decoration: const InputDecoration(
-                  labelText: 'Symptoms / Health Concerns',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.childCareBatch30,
                   alignLabelWithHint: true,
-                  prefixIcon: Icon(Icons.medical_information_outlined),
-                  border: OutlineInputBorder(),
+                  prefixIcon: const Icon(Icons.medical_information_outlined),
+                  border: const OutlineInputBorder(),
                 ),
 
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'Please describe the concern';
+                    return AppLocalizations.of(context)!.childCareBatch31;
                   }
 
                   if (value.trim().length > 2000) {
-                    return 'Description is too long';
+                    return AppLocalizations.of(context)!.childCareBatch32;
                   }
 
                   return null;
@@ -498,27 +543,26 @@ class _SickChildCareFormState extends State<_SickChildCareForm> {
                           height: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Submit Request'),
+                      : Text(AppLocalizations.of(context)!.childCareBatch33),
                 ),
               ),
 
               const SizedBox(height: 12),
 
-              const Text(
-                'Demo only: Requests are saved to the '
-                'database but are not sent to a care '
-                'provider. Use fictional information only. '
-                'For emergencies, contact local '
-                'emergency services.',
-                style: TextStyle(fontSize: 12, color: Colors.grey),
+              Text(
+                AppLocalizations.of(context)!.childCareBatch34,
+                style: const TextStyle(fontSize: 12, color: Colors.grey),
               ),
 
               // REQUEST HISTORY
               const SizedBox(height: 30),
 
-              const Text(
-                'Request History',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              Text(
+                AppLocalizations.of(context)!.childCareBatch35,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
 
               const SizedBox(height: 15),

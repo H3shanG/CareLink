@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/constants/asset_paths.dart';
@@ -65,14 +66,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AuthService.messageFromCode(e.code))),
+        SnackBar(content: Text(AuthService.messageFromCode(e.code, AppLocalizations.of(context)!))),
       );
     } catch (_) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Something went wrong. Please try again'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.authGenericError),
         ),
       );
     } finally {
@@ -86,6 +87,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -111,7 +113,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 const SizedBox(height: AppSizes.lg),
 
                 Text(
-                  'Create Account',
+                  l10n.createAccount,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineLarge,
                 ),
@@ -119,7 +121,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 const SizedBox(height: AppSizes.sm),
 
                 Text(
-                  'Join CareLink today',
+                  l10n.joinCareLink,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
@@ -127,7 +129,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 const SizedBox(height: 32),
 
                 Text(
-                  'Full Name',
+                  l10n.fullName,
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
 
@@ -135,11 +137,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
                 AppTextField(
                   controller: _nameController,
-                  hintText: 'Enter your full name',
+                  hintText: l10n.enterFullName,
                   prefixIcon: Icons.person_outline_rounded,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your full name';
+                      return l10n.fullNameRequired;
                     }
 
                     return null;
@@ -148,22 +150,22 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
                 const SizedBox(height: AppSizes.lg),
 
-                Text('Email', style: Theme.of(context).textTheme.labelLarge),
+                Text(l10n.email, style: Theme.of(context).textTheme.labelLarge),
 
                 const SizedBox(height: AppSizes.sm),
 
                 AppTextField(
                   controller: _emailController,
-                  hintText: 'Enter your email',
+                  hintText: l10n.enterEmail,
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: Icons.email_outlined,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your email';
+                      return l10n.emailRequired;
                     }
 
                     if (!value.contains('@')) {
-                      return 'Please enter a valid email';
+                      return l10n.invalidEmail;
                     }
 
                     return null;
@@ -173,7 +175,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 const SizedBox(height: AppSizes.lg),
 
                 Text(
-                  'Phone Number',
+                  l10n.phoneNumber,
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
 
@@ -181,16 +183,16 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
                 AppTextField(
                   controller: _phoneController,
-                  hintText: 'Enter your phone number',
+                  hintText: l10n.enterPhone,
                   keyboardType: TextInputType.phone,
                   prefixIcon: Icons.phone_outlined,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your phone number';
+                      return l10n.phoneRequired;
                     }
 
                     if (value.trim().length < 9) {
-                      return 'Please enter a valid phone number';
+                      return l10n.invalidPhone;
                     }
 
                     return null;
@@ -199,13 +201,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
                 const SizedBox(height: AppSizes.lg),
 
-                Text('Password', style: Theme.of(context).textTheme.labelLarge),
+                Text(l10n.password, style: Theme.of(context).textTheme.labelLarge),
 
                 const SizedBox(height: AppSizes.sm),
 
                 AppTextField(
                   controller: _passwordController,
-                  hintText: 'Create a password',
+                  hintText: l10n.createPassword,
                   prefixIcon: Icons.lock_outline_rounded,
                   obscureText: !_isPasswordVisible,
                   suffixIcon: IconButton(
@@ -222,11 +224,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter a password';
+                      return l10n.newPasswordRequired;
                     }
 
                     if (value.length < 6) {
-                      return 'Password must contain at least 6 characters';
+                      return l10n.passwordLength;
                     }
 
                     return null;
@@ -236,7 +238,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 const SizedBox(height: AppSizes.lg),
 
                 Text(
-                  'Confirm Password',
+                  l10n.confirmPassword,
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
 
@@ -244,7 +246,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
                 AppTextField(
                   controller: _confirmPasswordController,
-                  hintText: 'Re-enter your password',
+                  hintText: l10n.reenterPassword,
                   prefixIcon: Icons.lock_outline_rounded,
                   obscureText: !_isConfirmPasswordVisible,
                   suffixIcon: IconButton(
@@ -261,11 +263,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please confirm your password';
+                      return l10n.confirmPasswordRequired;
                     }
 
                     if (value != _passwordController.text) {
-                      return 'Passwords do not match';
+                      return l10n.passwordMismatch;
                     }
 
                     return null;
@@ -275,25 +277,26 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 const SizedBox(height: AppSizes.xxl),
 
                 PrimaryButton(
-                  text: 'Register',
+                  text: l10n.register,
                   isLoading: _isLoading,
                   onPressed: _register,
                 ),
 
                 const SizedBox(height: AppSizes.lg),
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      'Already have an account?',
+                      l10n.alreadyAccount,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     TextButton(
                       onPressed: () {
                         Navigator.maybePop(context);
                       },
-                      child: const Text('Login'),
+                      child: Text(l10n.login),
                     ),
                   ],
                 ),

@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -21,7 +22,12 @@ class PharmacyListScreen extends StatefulWidget {
 }
 
 class _PharmacyListScreenState extends State<PharmacyListScreen> {
-  static const List<String> _filters = ['All', 'Nearby', '24/7', 'Express Delivery'];
+  static const List<String> _filters = [
+    'All',
+    'Nearby',
+    '24/7',
+    'Express Delivery',
+  ];
 
   final TextEditingController _searchCtrl = TextEditingController();
   final PharmacyRepository _repo = PharmacyRepository();
@@ -68,8 +74,11 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
     }
 
     final result = list.toList();
-    result.sort((a, b) => (a.distanceKm ?? double.infinity)
-        .compareTo(b.distanceKm ?? double.infinity));
+    result.sort(
+      (a, b) => (a.distanceKm ?? double.infinity).compareTo(
+        b.distanceKm ?? double.infinity,
+      ),
+    );
     return result;
   }
 
@@ -81,7 +90,7 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
       debugPrint('Loading demo data failed: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not load demo data')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.pharmacyBatch22)),
       );
     }
   }
@@ -116,20 +125,36 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
         title: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Medicine & Pharmacy',
-                style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary)),
+            Text(
+              AppLocalizations.of(context)!.pharmacyBatch23,
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+              ),
+            ),
             const SizedBox(height: 2),
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.location_on, size: 13, color: Color(0xFFE53935)),
+                const Icon(
+                  Icons.location_on,
+                  size: 13,
+                  color: Color(0xFFE53935),
+                ),
                 const SizedBox(width: 3),
-                Text('Colombo, Sri Lanka',
-                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-                Icon(Icons.keyboard_arrow_down, size: 16, color: AppColors.textSecondary),
+                Text(
+                  AppLocalizations.of(context)!.pharmacyBatch24,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                Icon(
+                  Icons.keyboard_arrow_down,
+                  size: 16,
+                  color: AppColors.textSecondary,
+                ),
               ],
             ),
           ],
@@ -146,7 +171,7 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
               onChanged: (_) => setState(() {}),
               onSubmitted: (_) => _openMedicineSearch(),
               decoration: InputDecoration(
-                hintText: 'Search medicine, pharmacy...',
+                hintText: AppLocalizations.of(context)!.pharmacyBatch25,
                 prefixIcon: const Icon(Icons.search),
                 contentPadding: const EdgeInsets.symmetric(vertical: 12),
                 enabledBorder: OutlineInputBorder(
@@ -169,7 +194,14 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
                 itemBuilder: (_, i) {
                   final selected = _filters[i] == _filter;
                   return ChoiceChip(
-                    label: Text(_filters[i]),
+                    label: Text(switch (_filters[i]) {
+                      'All' => AppLocalizations.of(context)!.pharmacyBatch31,
+                      'Nearby' => AppLocalizations.of(context)!.pharmacyBatch32,
+                      'Express Delivery' => AppLocalizations.of(
+                        context,
+                      )!.pharmacyBatch33,
+                      _ => _filters[i],
+                    }),
                     selected: selected,
                     showCheckmark: false,
                     selectedColor: AppColors.primary,
@@ -185,20 +217,35 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
               ),
             ),
             const SizedBox(height: 18),
+
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Nearby Pharmacies',
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    AppLocalizations.of(context)!.pharmacyBatch26,
                     style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textPrimary)),
-                TextButton(
-                  onPressed: _openAllPharmacies,
-                  child: const Text('See All', style: TextStyle(fontSize: 12)),
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  flex: 2,
+                  child: TextButton(
+                    onPressed: _openAllPharmacies,
+                    child: Text(
+                      AppLocalizations.of(context)!.pharmacyBatch27,
+                      textAlign: TextAlign.end,
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
                 ),
               ],
             ),
+
             if (_searchCtrl.text.trim().isNotEmpty)
               InkWell(
                 onTap: () => _openMedicineSearch(),
@@ -217,10 +264,12 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Search "${_searchCtrl.text.trim()}" in medicines',
+                          AppLocalizations.of(context)!
+                              .pharmacyMessage7(_searchCtrl.text.trim()),
                           style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primary),
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
                         ),
                       ),
                       Icon(Icons.chevron_right, color: AppColors.primary),
@@ -233,7 +282,11 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
                 stream: _stream,
                 builder: (context, snapshot) {
                   if (snapshot.hasError) {
-                    return const Center(child: Text('Could not load pharmacies'));
+                    return Center(
+                      child: Text(
+                        AppLocalizations.of(context)!.pharmacyBatch28,
+                      ),
+                    );
                   }
                   if (!snapshot.hasData) {
                     return const Center(child: CircularProgressIndicator());
@@ -245,10 +298,12 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text('No pharmacies yet'),
+                          Text(AppLocalizations.of(context)!.pharmacyBatch29),
                           TextButton(
                             onPressed: _loadDemoData,
-                            child: const Text('Load demo pharmacies'),
+                            child: Text(
+                              AppLocalizations.of(context)!.pharmacyBatch30,
+                            ),
                           ),
                         ],
                       ),
@@ -257,7 +312,9 @@ class _PharmacyListScreenState extends State<PharmacyListScreen> {
 
                   final pharmacies = _applyFilters(all);
                   if (pharmacies.isEmpty) {
-                    return const Center(child: Text('No pharmacies found'));
+                    return Center(
+                      child: Text(AppLocalizations.of(context)!.pharmacyBatch3),
+                    );
                   }
 
                   return ListView.builder(
@@ -307,7 +364,11 @@ class _PharmacyCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: const Color(0xFFE8EDF3)),
         boxShadow: const [
-          BoxShadow(color: Color(0x0F000000), blurRadius: 8, offset: Offset(0, 3)),
+          BoxShadow(
+            color: Color(0x0F000000),
+            blurRadius: 8,
+            offset: Offset(0, 3),
+          ),
         ],
       ),
       child: Row(
@@ -329,32 +390,56 @@ class _PharmacyCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(pharmacy.name,
-                    style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary)),
+                Text(
+                  pharmacy.name,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
                 const SizedBox(height: 3),
-                Row(
+
+                Wrap(
+                  spacing: 4,
+                  runSpacing: 3,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     if (pharmacy.distanceKm != null)
-                      Text('${pharmacy.distanceKm} km  •  ',
-                          style: TextStyle(
-                              fontSize: 12, color: AppColors.textSecondary)),
-                    Text(pharmacy.statusText,
+                      Text(
+                        '${pharmacy.distanceKm} km',
                         style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: statusColor)),
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    Text(
+                      pharmacy.open24h
+                          ? AppLocalizations.of(context)!.pharmacyBatch34
+                          : pharmacy.openNow
+                          ? AppLocalizations.of(context)!.pharmacyBatch35
+                          : AppLocalizations.of(context)!.pharmacyBatch36,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: statusColor,
+                      ),
+                    ),
                   ],
                 ),
+
                 const SizedBox(height: 3),
                 Row(
                   children: [
                     const Icon(Icons.star, size: 14, color: Color(0xFFFFB300)),
                     const SizedBox(width: 3),
-                    Text('${pharmacy.rating} (${pharmacy.reviews})',
-                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                    Text(
+                      '${pharmacy.rating} (${pharmacy.reviews})',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -370,26 +455,40 @@ class _PharmacyCard extends StatelessWidget {
                   backgroundColor: _kGreen,
                   foregroundColor: Colors.white,
                   elevation: 0,
-                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 8,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
-                child: const Text('Order', style: TextStyle(fontWeight: FontWeight.w600)),
+                child: Text(
+                  AppLocalizations.of(context)!.pharmacyBatch12,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
               ),
               const SizedBox(height: 4),
               InkWell(
                 onTap: () => callNumber(context, pharmacy.phone),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 4,
+                    horizontal: 2,
+                  ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.call, size: 14, color: AppColors.primary),
                       const SizedBox(width: 4),
-                      Text('Call',
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primary)),
+                      Text(
+                        AppLocalizations.of(context)!.pharmacyBatch21,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary,
+                        ),
+                      ),
                     ],
                   ),
                 ),

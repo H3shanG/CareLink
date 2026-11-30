@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -73,26 +74,26 @@ class AuthService {
     await _db.collection('users').doc(uid).set(data, SetOptions(merge: true));
   }
 
-  static String messageFromCode(String code) {
+  static String messageFromCode(String code, AppLocalizations l10n) {
     switch (code) {
       case 'invalid-email':
-        return 'Please enter a valid email address';
+        return l10n.authInvalidEmail;
       case 'user-not-found':
       case 'wrong-password':
       case 'invalid-credential':
-        return 'Incorrect email or password';
+        return l10n.authIncorrectCredentials;
       case 'user-disabled':
-        return 'This account has been disabled';
+        return l10n.authDisabled;
       case 'too-many-requests':
-        return 'Too many attempts. Please try again later';
+        return l10n.authTooManyAttempts;
       case 'network-request-failed':
-        return 'No internet connection';
+        return l10n.authNoInternet;
       case 'email-already-in-use':
-        return 'An account already exists for this email';
+        return l10n.authEmailInUse;
       case 'weak-password':
-        return 'Password is too weak';
+        return l10n.authWeakPassword;
       default:
-        return 'Something went wrong. Please try again';
+        return l10n.authGenericError;
     }
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carelink/l10n/app_localizations.dart';
 
 import '../constants/app_colors.dart';
 import '../routes/route_names.dart';
@@ -40,14 +41,15 @@ class CareModeSwitcher extends StatelessWidget {
                   size: 16,
                   color: selected ? Colors.white : AppColors.textSecondary),
               const SizedBox(width: 6),
-              Text(
+              Flexible(child: Text(
                 label,
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: selected ? Colors.white : AppColors.textSecondary,
                 ),
-              ),
+              )),
             ],
           ),
         ),
@@ -57,6 +59,7 @@ class CareModeSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
@@ -67,14 +70,14 @@ class CareModeSwitcher extends StatelessWidget {
         children: [
           _segment(
             context,
-            label: 'Adult',
+            label: l10n.homeAdult,
             icon: Icons.person,
             selected: isAdult,
             onTap: () => _switchTo(context, RouteNames.adultHome),
           ),
           _segment(
             context,
-            label: 'Child',
+            label: l10n.homeChild,
             icon: Icons.child_care,
             selected: !isAdult,
             onTap: () => _switchTo(context, RouteNames.childHome),
