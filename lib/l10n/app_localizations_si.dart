@@ -1599,4 +1599,120 @@ class AppLocalizationsSi extends AppLocalizations {
   String rentalBatch65(String amount) {
     return 'රු. $amount / දිනකට';
   }
+
+  @override
+  String get childCareBatch1 => 'අසනීප දරුවන් රැකබලා ගැනීම';
+
+  @override
+  String get childCareBatch2 => 'ළමා රැකවරණ සේවාවට පිවිසීමට ලොග් වන්න.';
+
+  @override
+  String get childCareBatch3 => 'වලංගු වයසක් ඇතුළත් කරන්න.';
+
+  @override
+  String get childCareBatch4 => 'ඉල්ලීම සාර්ථකව සුරකින ලදී!';
+
+  @override
+  String get childCareBatch5 => 'අවසර නැත. Firebase නීති පරීක්ෂා කරන්න.';
+
+  @override
+  String get childCareBatch6 => 'ඉල්ලීම සුරැකිය නොහැක. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get childCareBatch7 => 'දෝෂයක් සිදු විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get childCareBatch8 => 'ඉල්ලීමේ තත්ත්වය සාර්ථකව යාවත්කාලීන විය!';
+
+  @override
+  String get childCareBatch9 => 'අවසර නැත.';
+
+  @override
+  String get childCareBatch10 => 'ඉල්ලීමේ තත්ත්වය යාවත්කාලීන කළ නොහැක.';
+
+  @override
+  String get childCareBatch11 => 'ඉල්ලීම මකන්න';
+
+  @override
+  String get childCareBatch12 => 'මෙම ඉල්ලීම මකා දැමීමට ඔබට අවශ්‍යද?';
+
+  @override
+  String get childCareBatch13 => 'අවලංගු කරන්න';
+
+  @override
+  String get childCareBatch14 => 'මකන්න';
+
+  @override
+  String get childCareBatch15 => 'ඉල්ලීම සාර්ථකව මකා දමන ලදී!';
+
+  @override
+  String get childCareBatch16 => 'ඉල්ලීම මකා දැමිය නොහැක.';
+
+  @override
+  String get childCareBatch17 =>
+      'ඉල්ලීම් පූරණය කළ නොහැක. Firebase අවසර පරීක්ෂා කරන්න.';
+
+  @override
+  String get childCareBatch18 => 'තවම ඉල්ලීම් එක් කර නැත.';
+
+  @override
+  String get childCareBatch19 => 'වයස:';
+
+  @override
+  String get childCareBatch20 => 'සෞඛ්‍ය ගැටලුව:';
+
+  @override
+  String get childCareBatch21 => 'සමමුහුර්ත වෙමින්...';
+
+  @override
+  String get childCareBatch22 => 'ඉල්ලීම මකන්න';
+
+  @override
+  String get childCareBatch23 => 'ළමා රැකවරණය ඉල්ලන්න';
+
+  @override
+  String get childCareBatch24 => 'දරුවාගේ විස්තර පහතින් ඇතුළත් කරන්න.';
+
+  @override
+  String get childCareBatch25 => 'දරුවාගේ නම';
+
+  @override
+  String get childCareBatch26 => 'දරුවාගේ නම ඇතුළත් කරන්න';
+
+  @override
+  String get childCareBatch27 => 'දරුවාගේ නම දිග වැඩියි';
+
+  @override
+  String get childCareBatch28 => 'දරුවාගේ වයස (අවුරුදු)';
+
+  @override
+  String get childCareBatch29 => 'වලංගු වයසක් ඇතුළත් කරන්න (0-17)';
+
+  @override
+  String get childCareBatch30 => 'රෝග ලක්ෂණ / සෞඛ්‍ය ගැටලු';
+
+  @override
+  String get childCareBatch31 => 'සෞඛ්‍ය ගැටලුව විස්තර කරන්න';
+
+  @override
+  String get childCareBatch32 => 'විස්තරය දිග වැඩියි';
+
+  @override
+  String get childCareBatch33 => 'ඉල්ලීම ඉදිරිපත් කරන්න';
+
+  @override
+  String get childCareBatch34 =>
+      'ආදර්ශයක් පමණි: ඉල්ලීම් දත්ත ගබඩාවේ සුරකින නමුත් රැකවරණ සැපයුම්කරුවෙකුට යවන්නේ නැත. කල්පිත තොරතුරු පමණක් භාවිත කරන්න. හදිසි අවස්ථාවකදී ප්‍රාදේශීය හදිසි සේවා අමතන්න.';
+
+  @override
+  String get childCareBatch35 => 'ඉල්ලීම් ඉතිහාසය';
+
+  @override
+  String get childCareBatch36 => 'පොරොත්තුවෙන්';
+
+  @override
+  String get childCareBatch37 => 'ක්‍රියාත්මක වෙමින්';
+
+  @override
+  String get childCareBatch38 => 'සම්පූර්ණයි';
 }

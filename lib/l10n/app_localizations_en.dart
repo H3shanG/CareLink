@@ -1604,4 +1604,121 @@ class AppLocalizationsEn extends AppLocalizations {
   String rentalBatch65(String amount) {
     return 'Rs. $amount / day';
   }
+
+  @override
+  String get childCareBatch1 => 'Sick Child Care';
+
+  @override
+  String get childCareBatch2 => 'Please log in to access child care.';
+
+  @override
+  String get childCareBatch3 => 'Please enter a valid age.';
+
+  @override
+  String get childCareBatch4 => 'Request saved successfully!';
+
+  @override
+  String get childCareBatch5 => 'Permission denied. Check Firebase rules.';
+
+  @override
+  String get childCareBatch6 => 'Unable to save request. Please try again.';
+
+  @override
+  String get childCareBatch7 => 'Something went wrong. Please try again.';
+
+  @override
+  String get childCareBatch8 => 'Request status updated successfully!';
+
+  @override
+  String get childCareBatch9 => 'Permission denied.';
+
+  @override
+  String get childCareBatch10 => 'Unable to update request status.';
+
+  @override
+  String get childCareBatch11 => 'Delete Request';
+
+  @override
+  String get childCareBatch12 =>
+      'Are you sure you want to delete this request?';
+
+  @override
+  String get childCareBatch13 => 'Cancel';
+
+  @override
+  String get childCareBatch14 => 'Delete';
+
+  @override
+  String get childCareBatch15 => 'Request deleted successfully!';
+
+  @override
+  String get childCareBatch16 => 'Unable to delete request.';
+
+  @override
+  String get childCareBatch17 =>
+      'Unable to load requests. Check Firebase permissions.';
+
+  @override
+  String get childCareBatch18 => 'No requests added yet.';
+
+  @override
+  String get childCareBatch19 => 'Age:';
+
+  @override
+  String get childCareBatch20 => 'Concern:';
+
+  @override
+  String get childCareBatch21 => 'Syncing...';
+
+  @override
+  String get childCareBatch22 => 'Delete request';
+
+  @override
+  String get childCareBatch23 => 'Request Child Care';
+
+  @override
+  String get childCareBatch24 => 'Enter your child details below.';
+
+  @override
+  String get childCareBatch25 => 'Child Name';
+
+  @override
+  String get childCareBatch26 => 'Please enter child name';
+
+  @override
+  String get childCareBatch27 => 'Child name is too long';
+
+  @override
+  String get childCareBatch28 => 'Child Age (Years)';
+
+  @override
+  String get childCareBatch29 => 'Enter a valid age (0-17)';
+
+  @override
+  String get childCareBatch30 => 'Symptoms / Health Concerns';
+
+  @override
+  String get childCareBatch31 => 'Please describe the concern';
+
+  @override
+  String get childCareBatch32 => 'Description is too long';
+
+  @override
+  String get childCareBatch33 => 'Submit Request';
+
+  @override
+  String get childCareBatch34 =>
+      'Demo only: Requests are saved to the database but are not sent to a care provider. Use fictional information only. For emergencies, contact local emergency services.';
+
+  @override
+  String get childCareBatch35 => 'Request History';
+
+  @override
+  String get childCareBatch36 => 'Pending';
+
+  @override
+  String get childCareBatch37 => 'In Progress';
+
+  @override
+  String get childCareBatch38 => 'Completed';
 }

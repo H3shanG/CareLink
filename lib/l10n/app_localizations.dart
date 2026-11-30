@@ -3153,6 +3153,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rs. {amount} / day'**
   String rentalBatch65(String amount);
+
+  /// No description provided for @childCareBatch1.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick Child Care'**
+  String get childCareBatch1;
+
+  /// No description provided for @childCareBatch2.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to access child care.'**
+  String get childCareBatch2;
+
+  /// No description provided for @childCareBatch3.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid age.'**
+  String get childCareBatch3;
+
+  /// No description provided for @childCareBatch4.
+  ///
+  /// In en, this message translates to:
+  /// **'Request saved successfully!'**
+  String get childCareBatch4;
+
+  /// No description provided for @childCareBatch5.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied. Check Firebase rules.'**
+  String get childCareBatch5;
+
+  /// No description provided for @childCareBatch6.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save request. Please try again.'**
+  String get childCareBatch6;
+
+  /// No description provided for @childCareBatch7.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get childCareBatch7;
+
+  /// No description provided for @childCareBatch8.
+  ///
+  /// In en, this message translates to:
+  /// **'Request status updated successfully!'**
+  String get childCareBatch8;
+
+  /// No description provided for @childCareBatch9.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied.'**
+  String get childCareBatch9;
+
+  /// No description provided for @childCareBatch10.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to update request status.'**
+  String get childCareBatch10;
+
+  /// No description provided for @childCareBatch11.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Request'**
+  String get childCareBatch11;
+
+  /// No description provided for @childCareBatch12.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this request?'**
+  String get childCareBatch12;
+
+  /// No description provided for @childCareBatch13.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get childCareBatch13;
+
+  /// No description provided for @childCareBatch14.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get childCareBatch14;
+
+  /// No description provided for @childCareBatch15.
+  ///
+  /// In en, this message translates to:
+  /// **'Request deleted successfully!'**
+  String get childCareBatch15;
+
+  /// No description provided for @childCareBatch16.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to delete request.'**
+  String get childCareBatch16;
+
+  /// No description provided for @childCareBatch17.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load requests. Check Firebase permissions.'**
+  String get childCareBatch17;
+
+  /// No description provided for @childCareBatch18.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests added yet.'**
+  String get childCareBatch18;
+
+  /// No description provided for @childCareBatch19.
+  ///
+  /// In en, this message translates to:
+  /// **'Age:'**
+  String get childCareBatch19;
+
+  /// No description provided for @childCareBatch20.
+  ///
+  /// In en, this message translates to:
+  /// **'Concern:'**
+  String get childCareBatch20;
+
+  /// No description provided for @childCareBatch21.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing...'**
+  String get childCareBatch21;
+
+  /// No description provided for @childCareBatch22.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete request'**
+  String get childCareBatch22;
+
+  /// No description provided for @childCareBatch23.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Child Care'**
+  String get childCareBatch23;
+
+  /// No description provided for @childCareBatch24.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your child details below.'**
+  String get childCareBatch24;
+
+  /// No description provided for @childCareBatch25.
+  ///
+  /// In en, this message translates to:
+  /// **'Child Name'**
+  String get childCareBatch25;
+
+  /// No description provided for @childCareBatch26.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter child name'**
+  String get childCareBatch26;
+
+  /// No description provided for @childCareBatch27.
+  ///
+  /// In en, this message translates to:
+  /// **'Child name is too long'**
+  String get childCareBatch27;
+
+  /// No description provided for @childCareBatch28.
+  ///
+  /// In en, this message translates to:
+  /// **'Child Age (Years)'**
+  String get childCareBatch28;
+
+  /// No description provided for @childCareBatch29.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid age (0-17)'**
+  String get childCareBatch29;
+
+  /// No description provided for @childCareBatch30.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms / Health Concerns'**
+  String get childCareBatch30;
+
+  /// No description provided for @childCareBatch31.
+  ///
+  /// In en, this message translates to:
+  /// **'Please describe the concern'**
+  String get childCareBatch31;
+
+  /// No description provided for @childCareBatch32.
+  ///
+  /// In en, this message translates to:
+  /// **'Description is too long'**
+  String get childCareBatch32;
+
+  /// No description provided for @childCareBatch33.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Request'**
+  String get childCareBatch33;
+
+  /// No description provided for @childCareBatch34.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only: Requests are saved to the database but are not sent to a care provider. Use fictional information only. For emergencies, contact local emergency services.'**
+  String get childCareBatch34;
+
+  /// No description provided for @childCareBatch35.
+  ///
+  /// In en, this message translates to:
+  /// **'Request History'**
+  String get childCareBatch35;
+
+  /// No description provided for @childCareBatch36.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get childCareBatch36;
+
+  /// No description provided for @childCareBatch37.
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get childCareBatch37;
+
+  /// No description provided for @childCareBatch38.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get childCareBatch38;
 }
 
 class _AppLocalizationsDelegate

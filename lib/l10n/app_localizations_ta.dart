@@ -1630,4 +1630,123 @@ class AppLocalizationsTa extends AppLocalizations {
   String rentalBatch65(String amount) {
     return 'ரூ. $amount / நாள்';
   }
+
+  @override
+  String get childCareBatch1 => 'நோயுற்ற குழந்தைப் பராமரிப்பு';
+
+  @override
+  String get childCareBatch2 => 'குழந்தைப் பராமரிப்பை அணுக உள்நுழையவும்.';
+
+  @override
+  String get childCareBatch3 => 'சரியான வயதை உள்ளிடவும்.';
+
+  @override
+  String get childCareBatch4 => 'கோரிக்கை வெற்றிகரமாகச் சேமிக்கப்பட்டது!';
+
+  @override
+  String get childCareBatch5 =>
+      'அனுமதி மறுக்கப்பட்டது. Firebase விதிகளைச் சரிபார்க்கவும்.';
+
+  @override
+  String get childCareBatch6 =>
+      'கோரிக்கையைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.';
+
+  @override
+  String get childCareBatch7 => 'பிழை ஏற்பட்டது. மீண்டும் முயலவும்.';
+
+  @override
+  String get childCareBatch8 =>
+      'கோரிக்கை நிலை வெற்றிகரமாகப் புதுப்பிக்கப்பட்டது!';
+
+  @override
+  String get childCareBatch9 => 'அனுமதி மறுக்கப்பட்டது.';
+
+  @override
+  String get childCareBatch10 => 'கோரிக்கை நிலையைப் புதுப்பிக்க முடியவில்லை.';
+
+  @override
+  String get childCareBatch11 => 'கோரிக்கையை நீக்கவும்';
+
+  @override
+  String get childCareBatch12 => 'இந்தக் கோரிக்கையை நீக்க விரும்புகிறீர்களா?';
+
+  @override
+  String get childCareBatch13 => 'ரத்து செய்';
+
+  @override
+  String get childCareBatch14 => 'நீக்கு';
+
+  @override
+  String get childCareBatch15 => 'கோரிக்கை வெற்றிகரமாக நீக்கப்பட்டது!';
+
+  @override
+  String get childCareBatch16 => 'கோரிக்கையை நீக்க முடியவில்லை.';
+
+  @override
+  String get childCareBatch17 =>
+      'கோரிக்கைகளை ஏற்ற முடியவில்லை. Firebase அனுமதிகளைச் சரிபார்க்கவும்.';
+
+  @override
+  String get childCareBatch18 => 'இதுவரை கோரிக்கைகள் சேர்க்கப்படவில்லை.';
+
+  @override
+  String get childCareBatch19 => 'வயது:';
+
+  @override
+  String get childCareBatch20 => 'உடல்நலக் கவலை:';
+
+  @override
+  String get childCareBatch21 => 'ஒத்திசைக்கப்படுகிறது...';
+
+  @override
+  String get childCareBatch22 => 'கோரிக்கையை நீக்கவும்';
+
+  @override
+  String get childCareBatch23 => 'குழந்தைப் பராமரிப்பைக் கோரவும்';
+
+  @override
+  String get childCareBatch24 => 'குழந்தையின் விவரங்களைக் கீழே உள்ளிடவும்.';
+
+  @override
+  String get childCareBatch25 => 'குழந்தையின் பெயர்';
+
+  @override
+  String get childCareBatch26 => 'குழந்தையின் பெயரை உள்ளிடவும்';
+
+  @override
+  String get childCareBatch27 => 'குழந்தையின் பெயர் மிக நீளமானது';
+
+  @override
+  String get childCareBatch28 => 'குழந்தையின் வயது (ஆண்டுகள்)';
+
+  @override
+  String get childCareBatch29 => 'சரியான வயதை உள்ளிடவும் (0-17)';
+
+  @override
+  String get childCareBatch30 => 'அறிகுறிகள் / உடல்நலக் கவலைகள்';
+
+  @override
+  String get childCareBatch31 => 'உடல்நலக் கவலையை விவரிக்கவும்';
+
+  @override
+  String get childCareBatch32 => 'விளக்கம் மிக நீளமானது';
+
+  @override
+  String get childCareBatch33 => 'கோரிக்கையைச் சமர்ப்பிக்கவும்';
+
+  @override
+  String get childCareBatch34 =>
+      'மாதிரி மட்டுமே: கோரிக்கைகள் தரவுத்தளத்தில் சேமிக்கப்படும்; பராமரிப்பு வழங்குநருக்கு அனுப்பப்படாது. கற்பனைத் தகவல்களை மட்டும் பயன்படுத்தவும். அவசரநிலையில் உள்ளூர் அவசர சேவைகளைத் தொடர்புகொள்ளவும்.';
+
+  @override
+  String get childCareBatch35 => 'கோரிக்கை வரலாறு';
+
+  @override
+  String get childCareBatch36 => 'நிலுவையில்';
+
+  @override
+  String get childCareBatch37 => 'செயல்பாட்டில்';
+
+  @override
+  String get childCareBatch38 => 'நிறைவடைந்தது';
 }
