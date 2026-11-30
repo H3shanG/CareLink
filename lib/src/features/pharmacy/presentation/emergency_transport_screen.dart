@@ -4,23 +4,61 @@ import 'package:latlong2/latlong.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/launcher_helper.dart';
-
+import '../data/ambulance_repository.dart';
 
 const Color _kDanger = Color(0xFFE53935);
 const Color _kGreen = Color(0xFF2E9E5B);
 const Color _kBlue = Color(0xFF1E5BB8);
 
-// Demo data (Colombo). TODO: replace with live data from the backend.
+// Map positions are demo coordinates (Colombo). Driver details come from Firestore.
 const LatLng _userPos = LatLng(6.9022, 79.8612);
 const LatLng _ambulancePos = LatLng(6.9105, 79.8660);
 const LatLng _hospitalPos = LatLng(6.9185, 79.8683);
-const String _driverName = 'Chamal Silva';
-const String _driverPhone = '0771234567';
 
 /// Emergency Transport (Member 5, adult flow): real map + ambulance details.
 /// Uses OpenStreetMap tiles through flutter_map, so no API key is needed.
-class AdultEmergencyTransportScreen extends StatelessWidget {
+class AdultEmergencyTransportScreen extends StatefulWidget {
   const AdultEmergencyTransportScreen({super.key});
+
+  @override
+  State<AdultEmergencyTransportScreen> createState() =>
+      _AdultEmergencyTransportScreenState();
+}
+
+class _AdultEmergencyTransportScreenState
+    extends State<AdultEmergencyTransportScreen> {
+  final _repo = AmbulanceRepository();
+  Ambulance _ambulance = Ambulance.demo;
+  bool _requesting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _repo.loadAmbulance().then((a) {
+      if (mounted) setState(() => _ambulance = a);
+    }).catchError((Object e) {
+      debugPrint('Loading ambulance failed: $e');
+    });
+  }
+
+  Future<void> _request() async {
+    if (_requesting) return;
+    setState(() => _requesting = true);
+    try {
+      await _repo.requestAmbulance(_ambulance);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Ambulance request saved')),
+      );
+    } catch (e) {
+      debugPrint('Ambulance request failed: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not send the request. Try again.')),
+      );
+    }
+    if (mounted) setState(() => _requesting = false);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +78,11 @@ class AdultEmergencyTransportScreen extends StatelessWidget {
       body: Column(
         children: [
           const Expanded(child: _MapArea()),
-          _BottomPanel(),
+          _BottomPanel(
+            ambulance: _ambulance,
+            requesting: _requesting,
+            onRequest: _request,
+          ),
         ],
       ),
     );
@@ -103,7 +145,8 @@ class _MapArea extends StatelessWidget {
                     BoxShadow(color: Color(0x33000000), blurRadius: 6),
                   ],
                 ),
-                child: const Icon(Icons.local_shipping, color: Colors.white, size: 22),
+                child: const Icon(Icons.local_shipping,
+                    color: Colors.white, size: 22),
               ),
             ),
             Marker(
@@ -113,7 +156,8 @@ class _MapArea extends StatelessWidget {
               child: Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(8),
@@ -123,7 +167,8 @@ class _MapArea extends StatelessWidget {
                     ),
                     child: const Text('National Hospital\nColombo',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+                        style: TextStyle(
+                            fontSize: 11, fontWeight: FontWeight.w600)),
                   ),
                   const Icon(Icons.location_on, color: _kDanger, size: 32),
                 ],
@@ -142,6 +187,16 @@ class _MapArea extends StatelessWidget {
 }
 
 class _BottomPanel extends StatelessWidget {
+  final Ambulance ambulance;
+  final bool requesting;
+  final VoidCallback onRequest;
+
+  const _BottomPanel({
+    required this.ambulance,
+    required this.requesting,
+    required this.onRequest,
+  });
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -149,7 +204,8 @@ class _BottomPanel extends StatelessWidget {
       decoration: const BoxDecoration(
         color: Colors.white,
         boxShadow: [
-          BoxShadow(color: Color(0x1A000000), blurRadius: 12, offset: Offset(0, -3)),
+          BoxShadow(
+              color: Color(0x1A000000), blurRadius: 12, offset: Offset(0, -3)),
         ],
       ),
       child: SafeArea(
@@ -168,7 +224,8 @@ class _BottomPanel extends StatelessWidget {
                   const CircleAvatar(
                     radius: 20,
                     backgroundColor: _kGreen,
-                    child: Icon(Icons.local_shipping, color: Colors.white, size: 20),
+                    child: Icon(Icons.local_shipping,
+                        color: Colors.white, size: 20),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -179,14 +236,15 @@ class _BottomPanel extends StatelessWidget {
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.textPrimary)),
-                        Text('5 min away',
+                        Text('${ambulance.etaMinutes} min away',
                             style: TextStyle(
                                 fontSize: 13, color: AppColors.textSecondary)),
                       ],
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: const Color(0xFFDDF1E5),
                       borderRadius: BorderRadius.circular(20),
@@ -213,21 +271,23 @@ class _BottomPanel extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(_driverName,
+                      Text(ambulance.driverName,
                           style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary)),
                       Row(
                         children: [
-                          const Icon(Icons.star, size: 14, color: Color(0xFFFFB300)),
+                          const Icon(Icons.star,
+                              size: 14, color: Color(0xFFFFB300)),
                           const SizedBox(width: 3),
-                          Text('4.8 (210)',
+                          Text('${ambulance.rating} (${ambulance.reviews})',
                               style: TextStyle(
-                                  fontSize: 12, color: AppColors.textSecondary)),
+                                  fontSize: 12,
+                                  color: AppColors.textSecondary)),
                         ],
                       ),
-                      Text('Ambulance  •  WP ABC 1234',
+                      Text('Ambulance  •  ${ambulance.vehicleNo}',
                           style: TextStyle(
                               fontSize: 12, color: AppColors.textSecondary)),
                     ],
@@ -240,7 +300,7 @@ class _BottomPanel extends StatelessWidget {
               children: [
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => callNumber(context, _driverPhone),
+                    onPressed: () => callNumber(context, ambulance.driverPhone),
                     icon: const Icon(Icons.call, size: 18),
                     label: const Text('Call'),
                     style: OutlinedButton.styleFrom(
@@ -255,7 +315,8 @@ class _BottomPanel extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => messageNumber(context, _driverPhone),
+                    onPressed: () =>
+                        messageNumber(context, ambulance.driverPhone),
                     icon: const Icon(Icons.message_outlined, size: 18),
                     label: const Text('Message'),
                     style: OutlinedButton.styleFrom(
@@ -268,6 +329,28 @@ class _BottomPanel extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: requesting ? null : onRequest,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _kDanger,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
+                ),
+                child: requesting
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                            strokeWidth: 2, color: Colors.white),
+                      )
+                    : const Text('Request Ambulance'),
+              ),
             ),
           ],
         ),
