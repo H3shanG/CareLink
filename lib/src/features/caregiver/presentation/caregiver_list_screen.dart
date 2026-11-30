@@ -1,3 +1,5 @@
+import 'package:carelink/l10n/app_localizations.dart';
+import 'package:carelink/src/core/localization/booking_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -36,7 +38,7 @@ class _CaregiverListScreenState extends State<CaregiverListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Caregiver / Nurse Booking'),
+        title: Text(AppLocalizations.of(context)!.bookingBatch50),
         centerTitle: true,
       ),
       body: Column(
@@ -56,7 +58,7 @@ class _CaregiverListScreenState extends State<CaregiverListScreen> {
             child: TextField(
               onChanged: (v) => setState(() => _query = v),
               decoration: InputDecoration(
-                hintText: 'Search caregivers, nurses...',
+                hintText: AppLocalizations.of(context)!.bookingBatch51,
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -72,7 +74,7 @@ class _CaregiverListScreenState extends State<CaregiverListScreen> {
               itemCount: _filters.length,
               separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (_, i) => ChoiceChip(
-                label: Text(_filters[i]),
+                label: Text(bookingLabel(context, _filters[i])),
                 selected: _selected == _filters[i],
                 onSelected: (_) => setState(() => _selected = _filters[i]),
               ),
@@ -87,13 +89,13 @@ class _CaregiverListScreenState extends State<CaregiverListScreen> {
                 }
 
                 if (snapshot.hasError) {
-                  return const Center(child: Text('Could not load caregivers'));
+                  return Center(child: Text(AppLocalizations.of(context)!.bookingBatch52));
                 }
 
                 final results = _applyFilters(snapshot.data ?? []);
 
                 if (results.isEmpty) {
-                  return const Center(child: Text('No caregivers found'));
+                  return Center(child: Text(AppLocalizations.of(context)!.bookingBatch53));
                 }
 
                 return ListView.builder(
@@ -155,7 +157,7 @@ class _CaregiverCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          caregiver.role,
+                          bookingLabel(context, caregiver.role),
                           style: const TextStyle(color: Colors.grey),
                         ),
                         Row(
@@ -166,7 +168,7 @@ class _CaregiverCard extends StatelessWidget {
                               color: Colors.amber,
                             ),
                             Text(
-                              ' ${caregiver.rating} (${caregiver.reviews} reviews)',
+                              ' ${caregiver.rating} (${caregiver.reviews} ${AppLocalizations.of(context)!.bookingBatch74})',
                             ),
                           ],
                         ),
@@ -180,14 +182,14 @@ class _CaregiverCard extends StatelessWidget {
                           Icons.favorite_border,
                           color: Colors.red,
                         ),
-                        tooltip: 'Save provider',
+                        tooltip: AppLocalizations.of(context)!.bookingBatch54,
                         onPressed: () async {
                           final user = FirebaseAuth.instance.currentUser;
 
                           if (user == null) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Please log in first.'),
+                              SnackBar(
+                                content: Text(AppLocalizations.of(context)!.bookingBatch55),
                               ),
                             );
                             return;
@@ -205,16 +207,16 @@ class _CaregiverCard extends StatelessWidget {
 
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Provider saved successfully!'),
+                                SnackBar(
+                                  content: Text(AppLocalizations.of(context)!.bookingBatch56),
                                 ),
                               );
                             }
-                          } catch (e) {
+                          } catch (_) {
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text('Could not save provider: $e'),
+                                  content: Text(AppLocalizations.of(context)!.bookingBatch57),
                                 ),
                               );
                             }
@@ -236,7 +238,7 @@ class _CaregiverCard extends StatelessWidget {
                 children: caregiver.tags
                     .map(
                       (t) => Chip(
-                        label: Text(t, style: const TextStyle(fontSize: 11)),
+                        label: Text(bookingLabel(context, t), style: const TextStyle(fontSize: 11)),
                         visualDensity: VisualDensity.compact,
                       ),
                     )

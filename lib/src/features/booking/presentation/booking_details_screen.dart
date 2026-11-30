@@ -1,3 +1,5 @@
+import 'package:carelink/l10n/app_localizations.dart';
+import 'package:carelink/src/core/localization/booking_labels.dart';
 import 'package:flutter/material.dart';
 import '../data/booking_model.dart';
 import '../data/booking_repository.dart';
@@ -54,7 +56,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       setState(() => _status = 'cancelled');
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Booking cancelled')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.bookingBatch21)),
       );
     } catch (e) {
       // Print the real error so it shows up in the terminal.
@@ -63,8 +65,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not cancel the booking. Please try again'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.bookingBatch22),
         ),
       );
     } finally {
@@ -76,20 +78,20 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Cancel booking?'),
-        content: const Text('Are you sure you want to cancel this booking?'),
+        title: Text(AppLocalizations.of(context)!.bookingBatch17),
+        content: Text(AppLocalizations.of(context)!.bookingBatch18),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('No'),
+            child: Text(AppLocalizations.of(context)!.bookingBatch19),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               _cancelBooking();
             },
-            child: const Text('Yes, cancel',
-                style: TextStyle(color: Colors.red)),
+            child: Text(AppLocalizations.of(context)!.bookingBatch20,
+                style: const TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -99,17 +101,18 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     final b = widget.booking;
-    final bannerColor = _isCancelled ? Colors.red : Colors.green;
+    final confirmed = _status == 'confirmed';
+    final bannerColor = _isCancelled ? Colors.red : confirmed ? Colors.green : Colors.orange;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Booking Details'), centerTitle: true),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.bookingBatch1), centerTitle: true),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: _isCancelled ? Colors.red.shade50 : Colors.green.shade50,
+              color: _isCancelled ? Colors.red.shade50 : confirmed ? Colors.green.shade50 : Colors.orange.shade50,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -117,7 +120,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 CircleAvatar(
                   backgroundColor: bannerColor,
                   child: Icon(
-                    _isCancelled ? Icons.close : Icons.check,
+                    _isCancelled ? Icons.close : confirmed ? Icons.check : Icons.schedule,
                     color: Colors.white,
                   ),
                 ),
@@ -128,8 +131,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                     children: [
                       Text(
                         _isCancelled
-                            ? 'Booking Cancelled'
-                            : 'Booking Confirmed',
+                            ? AppLocalizations.of(context)!.bookingBatch2
+                            : confirmed ? AppLocalizations.of(context)!.bookingBatch3 : AppLocalizations.of(context)!.bookingBatch4,
                         style: TextStyle(
                           color: bannerColor,
                           fontWeight: FontWeight.bold,
@@ -137,8 +140,8 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       ),
                       Text(
                         _isCancelled
-                            ? 'This booking has been cancelled.'
-                            : 'Your caregiver booking has been confirmed.',
+                            ? AppLocalizations.of(context)!.bookingBatch5
+                            : confirmed ? AppLocalizations.of(context)!.bookingBatch6 : AppLocalizations.of(context)!.bookingBatch7,
                         style: const TextStyle(fontSize: 12),
                       ),
                     ],
@@ -148,26 +151,26 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          _row('Booking ID', b.id),
+          _row(AppLocalizations.of(context)!.bookingBatch8, b.id),
           const Divider(height: 1),
-          _row('Service', b.service),
+          _row(AppLocalizations.of(context)!.bookingBatch9, bookingLabel(context, b.service)),
           const Divider(height: 1),
-          _row('Caregiver',
-              '${b.caregiver.name}\n★ ${b.caregiver.rating} (${b.caregiver.reviews} reviews)'),
+          _row(AppLocalizations.of(context)!.bookingBatch10,
+              '${b.caregiver.name}\n★ ${b.caregiver.rating} (${b.caregiver.reviews} ${AppLocalizations.of(context)!.bookingBatch74})'),
           const Divider(height: 1),
-          _row('Date & Time',
-              '${formatDate(b.date)}\n${b.startTime.format(context)} – ${b.endTime.format(context)}'),
+          _row(AppLocalizations.of(context)!.bookingBatch11,
+              '${MaterialLocalizations.of(context).formatCompactDate(b.date)}\n${b.startTime.format(context)} – ${b.endTime.format(context)}'),
           const Divider(height: 1),
-          _row('Address', b.address),
+          _row(AppLocalizations.of(context)!.bookingBatch12, b.address),
           const Divider(height: 1),
-          _row('Total Price', 'Rs. ${b.total}'),
+          _row(AppLocalizations.of(context)!.bookingBatch13, 'Rs. ${b.total}'),
           const SizedBox(height: 24),
           Row(
             children: [
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Reschedule'),
+                  child: Text(AppLocalizations.of(context)!.bookingBatch14),
                 ),
               ),
               const SizedBox(width: 12),
@@ -185,7 +188,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           width: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : Text(_isCancelled ? 'Cancelled' : 'Cancel Booking'),
+                      : Text(_isCancelled ? AppLocalizations.of(context)!.bookingBatch15 : AppLocalizations.of(context)!.bookingBatch16),
                 ),
               ),
             ],
