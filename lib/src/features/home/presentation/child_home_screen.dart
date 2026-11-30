@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
+
+import '../../profile/notifications/presentation/notifications_screen.dart';
+import '../../profile/notifications/data/notification_service.dart';
 import '../../../core/routes/route_names.dart';
 import 'child_my_requests_screen.dart';
 import 'sick_child_care_screen.dart';
@@ -19,6 +23,7 @@ class ChildHomeScreen extends StatefulWidget {
 }
 
 class _ChildHomeScreenState extends State<ChildHomeScreen> {
+  late final Stream<int> _unreadCount = NotificationService().getUnreadCount();
   String _searchQuery = '';
   void _showAllServices(BuildContext context) {
     final services = <Map<String, dynamic>>[
@@ -167,12 +172,35 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                   const SizedBox(width: 8),
                   const Text(
                     'CareLink',
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                    ),
                   ),
                   const Spacer(),
                   IconButton(
-                    onPressed: () {},
-                    icon: const Icon(Icons.notifications_none),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const NotificationsScreen(),
+                        ),
+                      );
+                    },
+                    icon: StreamBuilder<int>(
+                      stream: _unreadCount,
+                      builder: (context, snapshot) {
+                        final count = snapshot.data ?? 0;
+
+                        return Badge(
+                          isLabelVisible: count > 0,
+                          backgroundColor: Colors.red,
+                          label: Text(count > 99 ? '99+' : '$count'),
+                          child: const Icon(Icons.notifications_none),
+                        );
+                      },
+                    ),
                   ),
                 ],
               ),
@@ -320,52 +348,40 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                       borderRadius: BorderRadius.circular(15),
 
                       onTap: () {
-                        if (index == 0) {
+                        final serviceName = service['name'] as String;
+
+                        Widget? screen;
+
+                        switch (serviceName) {
+                          case 'Sick Child Care':
+                            screen = const SickChildCareScreen();
+                            break;
+
+                          case 'Baby Health Record':
+                            screen = const BabyHealthRecordScreen();
+                            break;
+
+                          case 'Pediatric Medicine':
+                            screen = const PediatricMedicineScreen();
+                            break;
+
+                          case 'Baby Equipment Rental':
+                            screen = const BabyEquipmentRentalScreen();
+                            break;
+
+                          case 'Pediatrician Locator':
+                            screen = const PediatricianLocatorScreen();
+                            break;
+
+                          case 'Emergency Transport':
+                            screen = const EmergencyTransportScreen();
+                            break;
+                        }
+
+                        if (screen != null) {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(
-                              builder: (context) => const SickChildCareScreen(),
-                            ),
-                          );
-                        } else if (index == 1) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const BabyHealthRecordScreen(),
-                            ),
-                          );
-                        } else if (index == 2) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const PediatricMedicineScreen(),
-                            ),
-                          );
-                        } else if (index == 3) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const BabyEquipmentRentalScreen(),
-                            ),
-                          );
-                        } else if (index == 4) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const PediatricianLocatorScreen(),
-                            ),
-                          );
-                        } else if (index == 5) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  const EmergencyTransportScreen(),
-                            ),
+                            MaterialPageRoute(builder: (_) => screen!),
                           );
                         }
                       },
