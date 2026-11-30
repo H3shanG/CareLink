@@ -41,6 +41,7 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
   int _navIndex = 0;
   late final Stream<int> _unreadCount = NotificationService().getUnreadCount();
 
+  String _searchQuery = '';
   final List<_Service> _services = const [
     _Service(
       'Blood\nDonation',
@@ -82,31 +83,30 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
 
   void _open(String route) => Navigator.pushNamed(context, route);
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-          children: [
-            _buildHeader(),
-            const SizedBox(height: 12),
-            const CareModeSwitcher(isAdult: true),
-            const SizedBox(height: 12),
-            _buildSearchBar(),
-            const SizedBox(height: 16),
-            _buildUrgentBanner(),
-            const SizedBox(height: 20),
-            _buildSectionTitle('Adult Care Services'),
-            const SizedBox(height: 12),
-            _buildServiceGrid(),
-          ],
-        ),
+@override
+Widget build(BuildContext context) {
+  return Scaffold(
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+        children: [
+          _buildHeader(),
+          const SizedBox(height: 12),
+          const CareModeSwitcher(isAdult: true),
+          const SizedBox(height: 12),
+          _buildSearchBar(),
+          const SizedBox(height: 16),
+          _buildUrgentBanner(),
+          const SizedBox(height: 20),
+          _buildSectionTitle('Adult Care Services'),
+          const SizedBox(height: 12),
+          _buildServiceGrid(),
+        ],
       ),
-      bottomNavigationBar: _buildBottomNav(),
-    );
-  }
+    ),
+    bottomNavigationBar: _buildBottomNav(),
+  );
+}
 
   Widget _buildHeader() {
     return Column(
@@ -171,6 +171,11 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
 
   Widget _buildSearchBar() {
     return TextField(
+onChanged: (value) {
+  setState(() {
+    _searchQuery = value;
+  });
+},
       decoration: InputDecoration(
         hintText: 'Search services, providers...',
         hintStyle: const TextStyle(
@@ -288,10 +293,24 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
   }
 
   Widget _buildServiceGrid() {
+final query = _searchQuery.trim().toLowerCase();
+
+final filteredServices = _services.where((service) {
+  final label = service.label.replaceAll('\n', ' ').toLowerCase();
+  return label.contains(query);
+}).toList();
+if (filteredServices.isEmpty) {
+  return const Padding(
+    padding: EdgeInsets.symmetric(vertical: 24),
+    child: Center(
+      child: Text('No services found'),
+    ),
+  );
+}
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: _services.length,
+itemCount: filteredServices.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
         mainAxisSpacing: 12,
@@ -299,8 +318,8 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
         childAspectRatio: 0.95,
       ),
       itemBuilder: (context, i) {
-        final s = _services[i];
-        return InkWell(
+        final s = filteredServices[i];        
+return InkWell(
           onTap: () => _open(s.route),
           borderRadius: BorderRadius.circular(14),
           child: Container(
