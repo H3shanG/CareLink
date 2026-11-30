@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -13,11 +16,13 @@ class MyProfileScreen extends StatefulWidget {
 class _MyProfileScreenState extends State<MyProfileScreen> {
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
+  final ImagePicker _picker = ImagePicker();
 
   bool _isLoading = true;
   bool _isSaving = false;
 
   String _email = '';
+  File? _profileImage;
 
   @override
   void initState() {
@@ -30,6 +35,27 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
     _nameController.dispose();
     _phoneController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickImage() async {
+    try {
+      final XFile? image = await _picker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 80,
+      );
+
+      if (image != null && mounted) {
+        setState(() {
+          _profileImage = File(image.path);
+        });
+      }
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.mergeImageError)),
+      );
+    }
   }
 
   Future<void> _loadProfile() async {
@@ -85,12 +111,13 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
     });
 
     try {
-      await FirebaseFirestore.instance.collection('users').doc(user.uid).update(
-        {
-          'name': _nameController.text.trim(),
-          'phone': _phoneController.text.trim(),
-        },
-      );
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .update({
+        'name': _nameController.text.trim(),
+        'phone': _phoneController.text.trim(),
+      });
 
       if (!mounted) return;
 
@@ -121,9 +148,41 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                const CircleAvatar(
-                  radius: 50,
-                  child: Icon(Icons.person, size: 55),
+                Center(
+                  child: Stack(
+                    children: [
+                      CircleAvatar(
+                        radius: 55,
+                        backgroundColor: Colors.blue.shade100,
+                        backgroundImage: _profileImage != null
+                            ? FileImage(_profileImage!)
+                            : null,
+                        child: _profileImage == null
+                            ? const Icon(
+                                Icons.person,
+                                size: 60,
+                                color: Colors.blue,
+                              )
+                            : null,
+                      ),
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: InkWell(
+                          onTap: _pickImage,
+                          child: const CircleAvatar(
+                            radius: 19,
+                            backgroundColor: Colors.blue,
+                            child: Icon(
+                              Icons.camera_alt,
+                              size: 20,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 25),
 

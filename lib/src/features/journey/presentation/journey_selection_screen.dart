@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:carelink/l10n/app_localizations.dart';
 import '../../../core/routes/route_names.dart';
-import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_sizes.dart';
 
 
@@ -12,7 +11,6 @@ class JourneySelectionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'core/routes/app_routes.dart';
 import 'core/routes/route_names.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/app_background.dart';
 
 import 'package:carelink/l10n/app_localizations.dart';
 
@@ -28,6 +29,10 @@ class CareLinkApp extends StatelessWidget {
 
           initialRoute: RouteNames.splash,
           onGenerateRoute: AppRoutes.generateRoute,
+                    
+          builder: (context, appChild) =>
+              AppBackground(child: appChild ?? const SizedBox.shrink()),
+
         );
       },
     );

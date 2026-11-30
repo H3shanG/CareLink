@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:carelink/l10n/app_localizations.dart';
+import '../../../core/localization/service_search.dart';
 
 import '../../requests/presentation/urgent_request_screen.dart';
 import '../../../core/constants/app_colors.dart';
@@ -35,13 +36,15 @@ class _Service {
   final IconData icon;
   final Color color;
   final String route;
-  const _Service(this.label, this.icon, this.color, this.route);
+  final String Function(AppLocalizations) searchLabel;
+  const _Service(this.label, this.icon, this.color, this.route, this.searchLabel);
 }
 
 class _AdultHomeScreenState extends State<AdultHomeScreen> {
   int _navIndex = 0;
   late final Stream<int> _unreadCount = NotificationService().getUnreadCount();
 
+  String _searchQuery = '';
   AppLocalizations get l10n => AppLocalizations.of(context)!;
 
   List<_Service> get _services => [
@@ -50,36 +53,42 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
       Icons.water_drop,
       Color(0xFFE53935),
       RouteNames.bloodDonation,
+      (strings) => strings.homeBlood,
     ),
     _Service(
       l10n.homeCaregiver,
       Icons.person,
       Color(0xFF43A047),
       RouteNames.caregiverList,
+      (strings) => strings.homeCaregiver,
     ),
     _Service(
       l10n.homePharmacy,
       Icons.medication,
       Color(0xFF1E5BB8),
       _Routes.pharmacy,
+      (strings) => strings.homePharmacy,
     ),
     _Service(
       l10n.homeEmergency,
       Icons.local_shipping,
       Color(0xFFE53935),
       _Routes.emergency,
+      (strings) => strings.homeEmergency,
     ),
     _Service(
       l10n.homeEquipment,
       Icons.accessible,
       Color(0xFF1E5BB8),
       _Routes.equipmentRental,
+      (strings) => strings.homeEquipment,
     ),
     _Service(
       l10n.homeOrgan,
       Icons.favorite,
       Color(0xFFE91E8C),
       _Routes.organDonor,
+      (strings) => strings.homeOrgan,
     ),
   ];
 
@@ -88,7 +97,6 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
@@ -163,7 +171,10 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
             const SizedBox(width: 4),
             Text(
               l10n.homeLocation,
-              style: const TextStyle(fontSize: 13, color: AppColors.textPrimary),
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.textPrimary,
+              ),
             ),
             const Icon(Icons.keyboard_arrow_down, size: 18),
           ],
@@ -174,6 +185,11 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
 
   Widget _buildSearchBar() {
     return TextField(
+      onChanged: (value) {
+        setState(() {
+          _searchQuery = value;
+        });
+      },
       decoration: InputDecoration(
         hintText: l10n.homeSearch,
         hintStyle: const TextStyle(
@@ -253,7 +269,10 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
                   ),
                   child: Text(
                     l10n.homeRequestNow,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -274,14 +293,16 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(child: Text(
-          title,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
+        Expanded(
+          child: Text(
+            title,
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
+            ),
           ),
-        )),
+        ),
         TextButton(
           onPressed: () => _showAllServices(context),
           child: Text(l10n.homeSeeAll, style: const TextStyle(fontSize: 12)),
@@ -291,10 +312,21 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
   }
 
   Widget _buildServiceGrid() {
+    final query = _searchQuery.trim().toLowerCase();
+
+    final filteredServices = _services.where((service) {
+      return matchesServiceSearch(query, service.searchLabel);
+    }).toList();
+    if (filteredServices.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 24),
+        child: Center(child: Text(l10n.mergeNoServices)),
+      );
+    }
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: _services.length,
+      itemCount: filteredServices.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
         mainAxisSpacing: 12,
@@ -302,7 +334,7 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
         childAspectRatio: 0.78,
       ),
       itemBuilder: (context, i) {
-        final s = _services[i];
+        final s = filteredServices[i];
         return InkWell(
           onTap: () => _open(s.route),
           borderRadius: BorderRadius.circular(14),
@@ -360,7 +392,10 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
       selectedFontSize: 11,
       unselectedFontSize: 11,
       items: [
-        BottomNavigationBarItem(icon: const Icon(Icons.home), label: l10n.homeNav),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.home),
+          label: l10n.homeNav,
+        ),
         BottomNavigationBarItem(
           icon: const Icon(Icons.receipt_long_outlined),
           label: l10n.cleanupNavRequests,
@@ -451,7 +486,9 @@ void _showAllServices(BuildContext context) {
                   );
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.homeComingSoon(s['title'] as String))),
+                    SnackBar(
+                      content: Text(l10n.homeComingSoon(s['title'] as String)),
+                    ),
                   );
                 }
               },

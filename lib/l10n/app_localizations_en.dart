@@ -2219,4 +2219,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cleanupEnglish => 'English';
+
+  @override
+  String get mergeNoServices => 'No services found';
+
+  @override
+  String get mergeTryKeyword => 'Try searching with another keyword.';
+
+  @override
+  String get mergeImageError => 'Could not select image.';
 }

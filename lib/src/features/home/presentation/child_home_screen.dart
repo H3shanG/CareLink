@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:carelink/l10n/app_localizations.dart';
+import '../../../core/localization/service_search.dart';
 
 import '../../../core/routes/route_names.dart';
 import 'child_my_requests_screen.dart';
@@ -12,8 +13,15 @@ import 'emergency_transport_screen.dart';
 import '../../messages/presentation/messages_screen.dart';
 import '../../../core/widgets/care_mode_switcher.dart';
 
-class ChildHomeScreen extends StatelessWidget {
+class ChildHomeScreen extends StatefulWidget {
   const ChildHomeScreen({super.key});
+
+  @override
+  State<ChildHomeScreen> createState() => _ChildHomeScreenState();
+}
+
+class _ChildHomeScreenState extends State<ChildHomeScreen> {
+  String _searchQuery = '';
 
   @override
   Widget build(BuildContext context) {
@@ -21,38 +29,52 @@ class ChildHomeScreen extends StatelessWidget {
     final services = [
       {
         'name': l10n.homeSickChild,
+        'searchLabel': (AppLocalizations strings) => strings.homeSickChild,
         'icon': Icons.medical_services_outlined,
         'color': Colors.pink,
       },
       {
         'name': l10n.homeBabyRecord,
+        'searchLabel': (AppLocalizations strings) => strings.homeBabyRecord,
         'icon': Icons.description_outlined,
         'color': Colors.teal,
       },
       {
         'name': l10n.homePediatricMedicine,
+        'searchLabel': (AppLocalizations strings) => strings.homePediatricMedicine,
         'icon': Icons.medication_outlined,
         'color': Colors.purple,
       },
       {
         'name': l10n.homeBabyEquipment,
+        'searchLabel': (AppLocalizations strings) => strings.homeBabyEquipment,
         'icon': Icons.child_friendly,
         'color': Colors.blue,
       },
       {
         'name': l10n.homePediatrician,
+        'searchLabel': (AppLocalizations strings) => strings.homePediatrician,
         'icon': Icons.location_on,
         'color': Colors.green,
       },
       {
         'name': l10n.homeEmergency,
+        'searchLabel': (AppLocalizations strings) => strings.homeEmergency,
         'icon': Icons.local_shipping,
         'color': Colors.red,
       },
     ];
 
+    final query = _searchQuery.trim().toLowerCase();
+
+    final filteredServices = services.where((service) {
+      return matchesServiceSearch(
+        query,
+        service['searchLabel'] as String Function(AppLocalizations),
+      );
+    }).toList();
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF9FAFC),
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -93,6 +115,11 @@ class ChildHomeScreen extends StatelessWidget {
               const SizedBox(height: 12),
               // Search bar
               TextField(
+                onChanged: (value) {
+                  setState(() {
+                    _searchQuery = value;
+                  });
+                },
                 decoration: InputDecoration(
                   hintText: l10n.homeSearch,
                   prefixIcon: const Icon(Icons.search),
@@ -172,107 +199,139 @@ class ChildHomeScreen extends StatelessWidget {
               const SizedBox(height: 12),
 
               // Service grid
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: services.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 10,
-                  childAspectRatio: 0.78,
-                ),
-
-                itemBuilder: (context, index) {
-                  final service = services[index];
-
-                  return InkWell(
-                    borderRadius: BorderRadius.circular(15),
-
-                    onTap: () {
-                      if (index == 0) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const SickChildCareScreen(),
-                          ),
-                        );
-                      } else if (index == 1) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const BabyHealthRecordScreen(),
-                          ),
-                        );
-                      } else if (index == 2) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const PediatricMedicineScreen(),
-                          ),
-                        );
-                      } else if (index == 3) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const BabyEquipmentRentalScreen(),
-                          ),
-                        );
-                      } else if (index == 4) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const PediatricianLocatorScreen(),
-                          ),
-                        );
-                      } else if (index == 5) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const EmergencyTransportScreen(),
-                          ),
-                        );
-                      }
-                    },
-
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: index.isEven
-                            ? const Color(0xFFFFF0F5)
-                            : const Color(0xFFEAF8F4),
-                        borderRadius: BorderRadius.circular(15),
+              if (filteredServices.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 30),
+                  child: Column(
+                    children: [
+                      const Icon(
+                        Icons.search_off,
+                        size: 48,
+                        color: Colors.grey,
                       ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            service['icon'] as IconData,
-                            size: 30,
-                            color: service['color'] as Color,
-                          ),
-                          const SizedBox(height: 10),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                            child: Text(
-                              service['name'] as String,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
+                      const SizedBox(height: 10),
+                      Text(
+                        l10n.mergeNoServices,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        l10n.mergeTryKeyword,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.grey),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: filteredServices.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    childAspectRatio: 0.78,
+                  ),
+
+                  itemBuilder: (context, index) {
+                    final service = filteredServices[index];
+                    final originalIndex = services.indexOf(service);
+
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(15),
+
+                      onTap: () {
+                        if (originalIndex == 0) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const SickChildCareScreen(),
+                            ),
+                          );
+                        } else if (originalIndex == 1) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const BabyHealthRecordScreen(),
+                            ),
+                          );
+                        } else if (originalIndex == 2) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const PediatricMedicineScreen(),
+                            ),
+                          );
+                        } else if (originalIndex == 3) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const BabyEquipmentRentalScreen(),
+                            ),
+                          );
+                        } else if (originalIndex == 4) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const PediatricianLocatorScreen(),
+                            ),
+                          );
+                        } else if (originalIndex == 5) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const EmergencyTransportScreen(),
+                            ),
+                          );
+                        }
+                      },
+
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: index.isEven
+                              ? const Color(0xFFFFF0F5)
+                              : const Color(0xFFEAF8F4),
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              service['icon'] as IconData,
+                              size: 30,
+                              color: service['color'] as Color,
+                            ),
+                            const SizedBox(height: 10),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                              ),
+                              child: Text(
+                                service['name'] as String,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  );
-                },
-              ),
+                    );
+                  },
+                ),
             ],
           ),
         ),

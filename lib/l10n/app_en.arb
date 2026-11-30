@@ -841,5 +841,8 @@
   "cleanupChildCare": "Child Care",
   "cleanupSinhala": "Sinhala",
   "cleanupTamil": "Tamil",
-  "cleanupEnglish": "English"
+  "cleanupEnglish": "English",
+  "mergeNoServices": "No services found",
+  "mergeTryKeyword": "Try searching with another keyword.",
+  "mergeImageError": "Could not select image."
 }

@@ -2211,4 +2211,13 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get cleanupEnglish => 'ඉංග්‍රීසි';
+
+  @override
+  String get mergeNoServices => 'සේවා හමු නොවීය';
+
+  @override
+  String get mergeTryKeyword => 'වෙනත් වචනයක් භාවිතයෙන් සොයන්න.';
+
+  @override
+  String get mergeImageError => 'පින්තූරය තෝරා ගැනීමට නොහැකි විය.';
 }

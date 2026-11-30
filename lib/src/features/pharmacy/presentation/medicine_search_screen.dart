@@ -74,9 +74,7 @@ class _MedicineSearchScreenState extends State<MedicineSearchScreen> {
     final results = _results;
 
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
         elevation: 0,
         foregroundColor: AppColors.textPrimary,
         centerTitle: true,

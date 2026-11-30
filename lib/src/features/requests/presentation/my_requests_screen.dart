@@ -62,10 +62,8 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
     final requests = UrgentRequestStore.requests;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.homeRequests),
-        backgroundColor: Colors.white,
       ),
       body: requests.isEmpty
           ? Center(

@@ -729,5 +729,8 @@
   "cleanupChildCare": "குழந்தைப் பராமரிப்பு",
   "cleanupSinhala": "சிங்களம்",
   "cleanupTamil": "தமிழ்",
-  "cleanupEnglish": "ஆங்கிலம்"
+  "cleanupEnglish": "ஆங்கிலம்",
+  "mergeNoServices": "சேவைகள் எதுவும் கிடைக்கவில்லை",
+  "mergeTryKeyword": "வேறொரு சொல்லைப் பயன்படுத்தித் தேடவும்.",
+  "mergeImageError": "படத்தைத் தேர்ந்தெடுக்க முடியவில்லை."
 }

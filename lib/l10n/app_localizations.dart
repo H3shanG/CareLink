@@ -4353,6 +4353,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get cleanupEnglish;
+
+  /// No description provided for @mergeNoServices.
+  ///
+  /// In en, this message translates to:
+  /// **'No services found'**
+  String get mergeNoServices;
+
+  /// No description provided for @mergeTryKeyword.
+  ///
+  /// In en, this message translates to:
+  /// **'Try searching with another keyword.'**
+  String get mergeTryKeyword;
+
+  /// No description provided for @mergeImageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not select image.'**
+  String get mergeImageError;
 }
 
 class _AppLocalizationsDelegate

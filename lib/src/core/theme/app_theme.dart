@@ -40,7 +40,7 @@ class AppTheme {
       // -----------------------------------------------------------------------
       // General
       // -----------------------------------------------------------------------
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: Colors.transparent,
       canvasColor: AppColors.background,
 
       splashColor: AppColors.primary.withValues(alpha: 0.08),
@@ -59,7 +59,7 @@ class AppTheme {
       appBarTheme: const AppBarTheme(
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: AppColors.background,
+        backgroundColor: Colors.transparent,
         foregroundColor: AppColors.textPrimary,
         surfaceTintColor: Colors.transparent,
         centerTitle: true,

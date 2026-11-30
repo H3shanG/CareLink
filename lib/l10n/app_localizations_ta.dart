@@ -2260,4 +2260,13 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get cleanupEnglish => 'ஆங்கிலம்';
+
+  @override
+  String get mergeNoServices => 'சேவைகள் எதுவும் கிடைக்கவில்லை';
+
+  @override
+  String get mergeTryKeyword => 'வேறொரு சொல்லைப் பயன்படுத்தித் தேடவும்.';
+
+  @override
+  String get mergeImageError => 'படத்தைத் தேர்ந்தெடுக்க முடியவில்லை.';
 }
