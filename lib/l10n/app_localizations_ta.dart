@@ -1897,4 +1897,343 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get requestsBatch47 => 'குழந்தை மருத்துவர் சந்திப்பு';
+
+  @override
+  String get babyRecordFinal1 => 'உள்நுழைவை உறுதிப்படுத்த முடியவில்லை.';
+
+  @override
+  String get babyRecordFinal2 => 'குழந்தை சுகாதாரப் பதிவு';
+
+  @override
+  String get babyRecordFinal3 => 'சுகாதாரப் பதிவுகளை அணுக உள்நுழையவும்.';
+
+  @override
+  String get babyRecordFinal4 => 'குழந்தை சுயவிவரம் திருத்தப்படுகிறது';
+
+  @override
+  String get babyRecordFinal5 => 'பிறந்த தேதியைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get babyRecordFinal6 => 'சரியான அளவுகளை உள்ளிடவும்';
+
+  @override
+  String get babyRecordFinal7 => 'குழந்தை சுயவிவரம் புதுப்பிக்கப்பட்டது!';
+
+  @override
+  String get babyRecordFinal8 => 'குழந்தை சுயவிவரம் சேமிக்கப்பட்டது!';
+
+  @override
+  String get babyRecordFinal9 =>
+      'அனுமதி மறுக்கப்பட்டது. Firebase விதிகளைச் சரிபார்க்கவும்.';
+
+  @override
+  String get babyRecordFinal10 =>
+      'சுயவிவரத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.';
+
+  @override
+  String get babyRecordFinal11 => 'பிழை ஏற்பட்டது. மீண்டும் முயலவும்.';
+
+  @override
+  String get babyRecordFinal12 => 'பதிவை நீக்கு';
+
+  @override
+  String get babyRecordFinal13 =>
+      'இந்தக் குழந்தை சுகாதாரப் பதிவை நிரந்தரமாக நீக்க விரும்புகிறீர்களா?';
+
+  @override
+  String get babyRecordFinal14 => 'ரத்துசெய்';
+
+  @override
+  String get babyRecordFinal15 => 'நீக்கு';
+
+  @override
+  String get babyRecordFinal16 => 'பதிவு நீக்கப்பட்டது!';
+
+  @override
+  String get babyRecordFinal17 => 'அனுமதி மறுக்கப்பட்டது.';
+
+  @override
+  String get babyRecordFinal18 => 'பதிவை நீக்க முடியவில்லை.';
+
+  @override
+  String get babyRecordFinal19 =>
+      'சுகாதாரப் பதிவுகளை ஏற்ற முடியவில்லை. இணைப்பையும் அனுமதிகளையும் சரிபார்க்கவும்.';
+
+  @override
+  String get babyRecordFinal20 =>
+      'இதுவரை சுகாதாரப் பதிவுகள் சேமிக்கப்படவில்லை.';
+
+  @override
+  String get babyRecordFinal21 => 'தெரியவில்லை';
+
+  @override
+  String get babyRecordFinal22 => 'ஒத்திசைவு நிலுவையில் உள்ளது';
+
+  @override
+  String get babyRecordFinal23 => 'பிறந்த தேதி';
+
+  @override
+  String get babyRecordFinal24 => 'இரத்த வகை';
+
+  @override
+  String get babyRecordFinal25 => 'எடை';
+
+  @override
+  String get babyRecordFinal26 => 'உயரம்';
+
+  @override
+  String get babyRecordFinal27 => 'பதிவு செய்த தேதி';
+
+  @override
+  String get babyRecordFinal28 => 'ஒத்திசைக்கப்படுகிறது...';
+
+  @override
+  String get babyRecordFinal29 => 'பதிவைத் திருத்து';
+
+  @override
+  String get babyRecordFinal30 => 'பதிவை நீக்கு';
+
+  @override
+  String get babyRecordFinal31 => 'குழந்தை சுயவிவரம்';
+
+  @override
+  String get babyRecordFinal32 => 'குழந்தை சுயவிவரத்தைத் திருத்து';
+
+  @override
+  String get babyRecordFinal33 => 'குழந்தையின் பெயர்';
+
+  @override
+  String get babyRecordFinal34 => 'குழந்தையின் பெயரை உள்ளிடவும்';
+
+  @override
+  String get babyRecordFinal35 => 'பிறந்த தேதியைத் தேர்ந்தெடு';
+
+  @override
+  String get babyRecordFinal36 => 'தேதி';
+
+  @override
+  String get babyRecordFinal37 => 'எடை (kg)';
+
+  @override
+  String get babyRecordFinal38 => 'சரியான எடையை உள்ளிடவும்';
+
+  @override
+  String get babyRecordFinal39 => 'உயரம் (cm)';
+
+  @override
+  String get babyRecordFinal40 => 'சரியான உயரத்தை உள்ளிடவும்';
+
+  @override
+  String get babyRecordFinal41 => 'குழந்தை சுயவிவரத்தைச் சேமி';
+
+  @override
+  String get babyRecordFinal42 => 'மாற்றங்களைச் சேமி';
+
+  @override
+  String get babyRecordFinal43 => 'திருத்தத்தை ரத்துசெய்';
+
+  @override
+  String get babyRecordFinal44 => 'குழந்தை சுகாதாரப் பதிவு வரலாறு';
+
+  @override
+  String get babyRecordFinal45 =>
+      'மாணவர் முன்மாதிரி. கற்பனையான சுகாதாரத் தகவல்களை மட்டும் பயன்படுத்தவும்.';
+
+  @override
+  String get pediatricFinal1 => 'குழந்தை மருத்துவர் தேடல்';
+
+  @override
+  String get pediatricFinal2 => 'சந்திப்புகளை அணுக உள்நுழையவும்.';
+
+  @override
+  String get pediatricFinal3 => 'சந்திப்பு புதுப்பிக்கப்பட்டது!';
+
+  @override
+  String get pediatricFinal4 => 'மாதிரி சந்திப்புக் கோரிக்கை சேமிக்கப்பட்டது!';
+
+  @override
+  String get pediatricFinal5 =>
+      'அனுமதி மறுக்கப்பட்டது. Firebase விதிகளைச் சரிபார்க்கவும்.';
+
+  @override
+  String get pediatricFinal6 => 'சந்திப்பைச் சேமிக்க முடியவில்லை.';
+
+  @override
+  String get pediatricFinal7 => 'தவறான சந்திப்பு விவரங்கள்.';
+
+  @override
+  String get pediatricFinal8 => 'பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get pediatricFinal9 => 'சந்திப்பை நீக்கு';
+
+  @override
+  String get pediatricFinal10 =>
+      'இந்த சந்திப்புக் கோரிக்கையை நீக்க விரும்புகிறீர்களா?';
+
+  @override
+  String get pediatricFinal11 => 'சந்திப்பு நீக்கப்பட்டது!';
+
+  @override
+  String get pediatricFinal12 => 'அனுமதி மறுக்கப்பட்டது.';
+
+  @override
+  String get pediatricFinal13 => 'சந்திப்பை நீக்க முடியவில்லை.';
+
+  @override
+  String get pediatricFinal14 => 'மருத்துவர் விவரங்கள்';
+
+  @override
+  String get pediatricFinal15 => 'சிறப்புத் துறை';
+
+  @override
+  String get pediatricFinal16 => 'மருத்துவமனை';
+
+  @override
+  String get pediatricFinal17 => 'இடம்';
+
+  @override
+  String get pediatricFinal18 =>
+      'மாதிரி சுயவிவரம் மட்டுமே. வழங்குநரின் விவரங்கள் கற்பனையானவை.';
+
+  @override
+  String get pediatricFinal19 => 'சந்திப்பைக் கோரவும்';
+
+  @override
+  String get pediatricFinal20 =>
+      'குழந்தை மருத்துவர்களின் விவரங்களை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get pediatricFinal21 => 'குழந்தை மருத்துவர்கள் கிடைக்கவில்லை.';
+
+  @override
+  String get pediatricFinal22 => 'சந்திப்புகளை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get pediatricFinal23 => 'சந்திப்பு வரலாறு';
+
+  @override
+  String get pediatricFinal24 => 'தேர்ந்தெடுக்கவில்லை';
+
+  @override
+  String get pediatricFinal25 => 'ஒத்திசைவுக்காகக் காத்திருக்கிறது';
+
+  @override
+  String get pediatricFinal26 => 'குழந்தை';
+
+  @override
+  String get pediatricFinal27 => 'கோரிய தேதி';
+
+  @override
+  String get pediatricFinal28 => 'கோரிய நேரம்';
+
+  @override
+  String get pediatricFinal29 => 'நிலை';
+
+  @override
+  String get pediatricFinal30 => 'சமர்ப்பித்த தேதி';
+
+  @override
+  String get pediatricFinal31 => 'சந்திப்பைத் திருத்து';
+
+  @override
+  String get pediatricFinal32 => 'மருத்துவர் அல்லது இடத்தைத் தேடவும்';
+
+  @override
+  String get pediatricFinal33 =>
+      'மாதிரி பட்டியல் மட்டுமே. மருத்துவர் பெயர்களும் நிலையங்களும் கற்பனையானவை; சரிபார்க்கப்பட்ட சுகாதார வழங்குநர்கள் அல்ல. கோரிக்கைகள் உறுதிசெய்யப்பட்ட மருத்துவ சந்திப்புகள் அல்ல. கற்பனைத் தகவல்களை மட்டும் பயன்படுத்தவும்.';
+
+  @override
+  String get pediatricFinal34 =>
+      'அனைத்துப் புலங்களிலும் சரியான விவரங்களை உள்ளிடவும்.';
+
+  @override
+  String get pediatricFinal35 =>
+      'ஒரு வருடத்திற்குள் எதிர்கால சந்திப்பைத் தேர்ந்தெடுக்கவும்.';
+
+  @override
+  String get pediatricFinal36 => 'சந்திப்புத் தேதியைத் தேர்ந்தெடு';
+
+  @override
+  String get pediatricFinal37 => 'சந்திப்பு நேரத்தைத் தேர்ந்தெடு';
+
+  @override
+  String get pediatricFinal38 => 'குழந்தை மருந்துகள்';
+
+  @override
+  String get pediatricFinal39 => 'மருந்துக் கோரிக்கைகளை அணுக உள்நுழையவும்.';
+
+  @override
+  String get pediatricFinal40 => 'கோரிக்கை விவரங்களைச் சுருக்கவும்.';
+
+  @override
+  String get pediatricFinal41 => 'மருந்துக் கோரிக்கை புதுப்பிக்கப்பட்டது!';
+
+  @override
+  String get pediatricFinal42 =>
+      'மருந்துக் கோரிக்கை வரலாற்றில் சேமிக்கப்பட்டது!';
+
+  @override
+  String get pediatricFinal43 => 'மருந்துக் கோரிக்கையைச் சேமிக்க முடியவில்லை.';
+
+  @override
+  String get pediatricFinal44 => 'கோரிக்கையை நீக்கு';
+
+  @override
+  String get pediatricFinal45 =>
+      'இந்த மருந்துக் கோரிக்கையை நீக்க விரும்புகிறீர்களா?';
+
+  @override
+  String get pediatricFinal46 => 'மருந்துக் கோரிக்கை நீக்கப்பட்டது!';
+
+  @override
+  String get pediatricFinal47 => 'கோரிக்கையை நீக்க முடியவில்லை.';
+
+  @override
+  String get pediatricFinal48 => 'மருந்துக் கோரிக்கைகளை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get pediatricFinal49 =>
+      'இதுவரை மருந்துக் கோரிக்கைகள் சேமிக்கப்படவில்லை.';
+
+  @override
+  String get pediatricFinal50 => 'குறிப்புகள்';
+
+  @override
+  String get pediatricFinal51 => 'தேதி';
+
+  @override
+  String get pediatricFinal52 => 'மருந்துக் கோரிக்கை';
+
+  @override
+  String get pediatricFinal53 => 'குழந்தையின் பெயரை உள்ளிடவும்';
+
+  @override
+  String get pediatricFinal54 => 'குழந்தையின் பெயர் மிக நீளமானது';
+
+  @override
+  String get pediatricFinal55 => 'மருந்தின் பெயர்';
+
+  @override
+  String get pediatricFinal56 => 'மருந்தின் பெயரை உள்ளிடவும்';
+
+  @override
+  String get pediatricFinal57 => 'மருந்தின் பெயர் மிக நீளமானது';
+
+  @override
+  String get pediatricFinal58 => 'குறிப்புகள் / மருந்துச் சீட்டு விவரங்கள்';
+
+  @override
+  String get pediatricFinal59 =>
+      'ஏற்கனவே உள்ள மருந்துச் சீட்டு விவரங்களை உள்ளிடவும்';
+
+  @override
+  String get pediatricFinal60 => 'குறிப்புகள் மிக நீளமானவை';
+
+  @override
+  String get pediatricFinal61 => 'மருந்துக் கோரிக்கை வரலாறு';
+
+  @override
+  String get pediatricFinal62 =>
+      'மாதிரி மட்டுமே. கோரிக்கைகள் தரவுத்தளத்தில் சேமிக்கப்படும்; மருந்தகத்திற்கோ சுகாதார வழங்குநருக்கோ அனுப்பப்படாது. கற்பனைத் தகவல்களை மட்டும் பயன்படுத்தவும். தகுதியுள்ள சுகாதார நிபுணரின் அறிவுறுத்தலின்படி மட்டுமே மருந்துகளைப் பயன்படுத்தவும்.';
 }

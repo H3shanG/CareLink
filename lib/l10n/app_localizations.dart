@@ -3663,6 +3663,648 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pediatrician Appointment'**
   String get requestsBatch47;
+
+  /// No description provided for @babyRecordFinal1.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to verify login.'**
+  String get babyRecordFinal1;
+
+  /// No description provided for @babyRecordFinal2.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Health Record'**
+  String get babyRecordFinal2;
+
+  /// No description provided for @babyRecordFinal3.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to access health records.'**
+  String get babyRecordFinal3;
+
+  /// No description provided for @babyRecordFinal4.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing baby profile'**
+  String get babyRecordFinal4;
+
+  /// No description provided for @babyRecordFinal5.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select date of birth'**
+  String get babyRecordFinal5;
+
+  /// No description provided for @babyRecordFinal6.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter valid measurements'**
+  String get babyRecordFinal6;
+
+  /// No description provided for @babyRecordFinal7.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby profile updated successfully!'**
+  String get babyRecordFinal7;
+
+  /// No description provided for @babyRecordFinal8.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby profile saved successfully!'**
+  String get babyRecordFinal8;
+
+  /// No description provided for @babyRecordFinal9.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied. Check Firebase rules.'**
+  String get babyRecordFinal9;
+
+  /// No description provided for @babyRecordFinal10.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save profile. Please try again.'**
+  String get babyRecordFinal10;
+
+  /// No description provided for @babyRecordFinal11.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get babyRecordFinal11;
+
+  /// No description provided for @babyRecordFinal12.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Record'**
+  String get babyRecordFinal12;
+
+  /// No description provided for @babyRecordFinal13.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to permanently delete this baby health record?'**
+  String get babyRecordFinal13;
+
+  /// No description provided for @babyRecordFinal14.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get babyRecordFinal14;
+
+  /// No description provided for @babyRecordFinal15.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get babyRecordFinal15;
+
+  /// No description provided for @babyRecordFinal16.
+  ///
+  /// In en, this message translates to:
+  /// **'Record deleted successfully!'**
+  String get babyRecordFinal16;
+
+  /// No description provided for @babyRecordFinal17.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied.'**
+  String get babyRecordFinal17;
+
+  /// No description provided for @babyRecordFinal18.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to delete record.'**
+  String get babyRecordFinal18;
+
+  /// No description provided for @babyRecordFinal19.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load health records. Check your connection and permissions.'**
+  String get babyRecordFinal19;
+
+  /// No description provided for @babyRecordFinal20.
+  ///
+  /// In en, this message translates to:
+  /// **'No health records saved yet.'**
+  String get babyRecordFinal20;
+
+  /// No description provided for @babyRecordFinal21.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get babyRecordFinal21;
+
+  /// No description provided for @babyRecordFinal22.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending synchronization'**
+  String get babyRecordFinal22;
+
+  /// No description provided for @babyRecordFinal23.
+  ///
+  /// In en, this message translates to:
+  /// **'DOB'**
+  String get babyRecordFinal23;
+
+  /// No description provided for @babyRecordFinal24.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Group'**
+  String get babyRecordFinal24;
+
+  /// No description provided for @babyRecordFinal25.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get babyRecordFinal25;
+
+  /// No description provided for @babyRecordFinal26.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get babyRecordFinal26;
+
+  /// No description provided for @babyRecordFinal27.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded'**
+  String get babyRecordFinal27;
+
+  /// No description provided for @babyRecordFinal28.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing...'**
+  String get babyRecordFinal28;
+
+  /// No description provided for @babyRecordFinal29.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit record'**
+  String get babyRecordFinal29;
+
+  /// No description provided for @babyRecordFinal30.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete record'**
+  String get babyRecordFinal30;
+
+  /// No description provided for @babyRecordFinal31.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Profile'**
+  String get babyRecordFinal31;
+
+  /// No description provided for @babyRecordFinal32.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Baby Profile'**
+  String get babyRecordFinal32;
+
+  /// No description provided for @babyRecordFinal33.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Name'**
+  String get babyRecordFinal33;
+
+  /// No description provided for @babyRecordFinal34.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter baby name'**
+  String get babyRecordFinal34;
+
+  /// No description provided for @babyRecordFinal35.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Date of Birth'**
+  String get babyRecordFinal35;
+
+  /// No description provided for @babyRecordFinal36.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get babyRecordFinal36;
+
+  /// No description provided for @babyRecordFinal37.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get babyRecordFinal37;
+
+  /// No description provided for @babyRecordFinal38.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid weight'**
+  String get babyRecordFinal38;
+
+  /// No description provided for @babyRecordFinal39.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (cm)'**
+  String get babyRecordFinal39;
+
+  /// No description provided for @babyRecordFinal40.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid height'**
+  String get babyRecordFinal40;
+
+  /// No description provided for @babyRecordFinal41.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Baby Profile'**
+  String get babyRecordFinal41;
+
+  /// No description provided for @babyRecordFinal42.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get babyRecordFinal42;
+
+  /// No description provided for @babyRecordFinal43.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Editing'**
+  String get babyRecordFinal43;
+
+  /// No description provided for @babyRecordFinal44.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Health Record History'**
+  String get babyRecordFinal44;
+
+  /// No description provided for @babyRecordFinal45.
+  ///
+  /// In en, this message translates to:
+  /// **'Student prototype. Use fictional health information only.'**
+  String get babyRecordFinal45;
+
+  /// No description provided for @pediatricFinal1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pediatrician Locator'**
+  String get pediatricFinal1;
+
+  /// No description provided for @pediatricFinal2.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to access appointments.'**
+  String get pediatricFinal2;
+
+  /// No description provided for @pediatricFinal3.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment updated!'**
+  String get pediatricFinal3;
+
+  /// No description provided for @pediatricFinal4.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo appointment request saved!'**
+  String get pediatricFinal4;
+
+  /// No description provided for @pediatricFinal5.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied. Check Firebase rules.'**
+  String get pediatricFinal5;
+
+  /// No description provided for @pediatricFinal6.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save appointment.'**
+  String get pediatricFinal6;
+
+  /// No description provided for @pediatricFinal7.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid appointment details.'**
+  String get pediatricFinal7;
+
+  /// No description provided for @pediatricFinal8.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get pediatricFinal8;
+
+  /// No description provided for @pediatricFinal9.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Appointment'**
+  String get pediatricFinal9;
+
+  /// No description provided for @pediatricFinal10.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this appointment request?'**
+  String get pediatricFinal10;
+
+  /// No description provided for @pediatricFinal11.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment deleted!'**
+  String get pediatricFinal11;
+
+  /// No description provided for @pediatricFinal12.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied.'**
+  String get pediatricFinal12;
+
+  /// No description provided for @pediatricFinal13.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to delete appointment.'**
+  String get pediatricFinal13;
+
+  /// No description provided for @pediatricFinal14.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor Details'**
+  String get pediatricFinal14;
+
+  /// No description provided for @pediatricFinal15.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialization'**
+  String get pediatricFinal15;
+
+  /// No description provided for @pediatricFinal16.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital'**
+  String get pediatricFinal16;
+
+  /// No description provided for @pediatricFinal17.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get pediatricFinal17;
+
+  /// No description provided for @pediatricFinal18.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo profile only. Provider details are fictional.'**
+  String get pediatricFinal18;
+
+  /// No description provided for @pediatricFinal19.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Appointment'**
+  String get pediatricFinal19;
+
+  /// No description provided for @pediatricFinal20.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load pediatricians.'**
+  String get pediatricFinal20;
+
+  /// No description provided for @pediatricFinal21.
+  ///
+  /// In en, this message translates to:
+  /// **'No pediatricians found.'**
+  String get pediatricFinal21;
+
+  /// No description provided for @pediatricFinal22.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load appointments.'**
+  String get pediatricFinal22;
+
+  /// No description provided for @pediatricFinal23.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment History'**
+  String get pediatricFinal23;
+
+  /// No description provided for @pediatricFinal24.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selected'**
+  String get pediatricFinal24;
+
+  /// No description provided for @pediatricFinal25.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending synchronization'**
+  String get pediatricFinal25;
+
+  /// No description provided for @pediatricFinal26.
+  ///
+  /// In en, this message translates to:
+  /// **'Child'**
+  String get pediatricFinal26;
+
+  /// No description provided for @pediatricFinal27.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested Date'**
+  String get pediatricFinal27;
+
+  /// No description provided for @pediatricFinal28.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested Time'**
+  String get pediatricFinal28;
+
+  /// No description provided for @pediatricFinal29.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get pediatricFinal29;
+
+  /// No description provided for @pediatricFinal30.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get pediatricFinal30;
+
+  /// No description provided for @pediatricFinal31.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Appointment'**
+  String get pediatricFinal31;
+
+  /// No description provided for @pediatricFinal32.
+  ///
+  /// In en, this message translates to:
+  /// **'Search doctor or location'**
+  String get pediatricFinal32;
+
+  /// No description provided for @pediatricFinal33.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo directory only. Doctor names and facilities are fictional and are not verified healthcare providers. Requests are not confirmed medical appointments. Use fictional information only.'**
+  String get pediatricFinal33;
+
+  /// No description provided for @pediatricFinal34.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter valid details for all fields.'**
+  String get pediatricFinal34;
+
+  /// No description provided for @pediatricFinal35.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a future appointment within one year.'**
+  String get pediatricFinal35;
+
+  /// No description provided for @pediatricFinal36.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Appointment Date'**
+  String get pediatricFinal36;
+
+  /// No description provided for @pediatricFinal37.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Appointment Time'**
+  String get pediatricFinal37;
+
+  /// No description provided for @pediatricFinal38.
+  ///
+  /// In en, this message translates to:
+  /// **'Pediatric Medicine'**
+  String get pediatricFinal38;
+
+  /// No description provided for @pediatricFinal39.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to access medicine requests.'**
+  String get pediatricFinal39;
+
+  /// No description provided for @pediatricFinal40.
+  ///
+  /// In en, this message translates to:
+  /// **'Please shorten your request details.'**
+  String get pediatricFinal40;
+
+  /// No description provided for @pediatricFinal41.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine request updated!'**
+  String get pediatricFinal41;
+
+  /// No description provided for @pediatricFinal42.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine request saved to history!'**
+  String get pediatricFinal42;
+
+  /// No description provided for @pediatricFinal43.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save medicine request.'**
+  String get pediatricFinal43;
+
+  /// No description provided for @pediatricFinal44.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Request'**
+  String get pediatricFinal44;
+
+  /// No description provided for @pediatricFinal45.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this medicine request?'**
+  String get pediatricFinal45;
+
+  /// No description provided for @pediatricFinal46.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine request deleted!'**
+  String get pediatricFinal46;
+
+  /// No description provided for @pediatricFinal47.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to delete request.'**
+  String get pediatricFinal47;
+
+  /// No description provided for @pediatricFinal48.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load medicine requests.'**
+  String get pediatricFinal48;
+
+  /// No description provided for @pediatricFinal49.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicine requests saved yet.'**
+  String get pediatricFinal49;
+
+  /// No description provided for @pediatricFinal50.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get pediatricFinal50;
+
+  /// No description provided for @pediatricFinal51.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get pediatricFinal51;
+
+  /// No description provided for @pediatricFinal52.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine Request'**
+  String get pediatricFinal52;
+
+  /// No description provided for @pediatricFinal53.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter child name'**
+  String get pediatricFinal53;
+
+  /// No description provided for @pediatricFinal54.
+  ///
+  /// In en, this message translates to:
+  /// **'Child name is too long'**
+  String get pediatricFinal54;
+
+  /// No description provided for @pediatricFinal55.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine Name'**
+  String get pediatricFinal55;
+
+  /// No description provided for @pediatricFinal56.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter medicine name'**
+  String get pediatricFinal56;
+
+  /// No description provided for @pediatricFinal57.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine name is too long'**
+  String get pediatricFinal57;
+
+  /// No description provided for @pediatricFinal58.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes / Prescription Details'**
+  String get pediatricFinal58;
+
+  /// No description provided for @pediatricFinal59.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter details from an existing prescription'**
+  String get pediatricFinal59;
+
+  /// No description provided for @pediatricFinal60.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes are too long'**
+  String get pediatricFinal60;
+
+  /// No description provided for @pediatricFinal61.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine Request History'**
+  String get pediatricFinal61;
+
+  /// No description provided for @pediatricFinal62.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only. Requests are saved to the database but are not sent to a pharmacy or healthcare provider. Use fictional information only. Use medicines only as directed by a qualified healthcare professional.'**
+  String get pediatricFinal62;
 }
 
 class _AppLocalizationsDelegate

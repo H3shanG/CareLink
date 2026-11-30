@@ -1866,4 +1866,333 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestsBatch47 => 'Pediatrician Appointment';
+
+  @override
+  String get babyRecordFinal1 => 'Unable to verify login.';
+
+  @override
+  String get babyRecordFinal2 => 'Baby Health Record';
+
+  @override
+  String get babyRecordFinal3 => 'Please log in to access health records.';
+
+  @override
+  String get babyRecordFinal4 => 'Editing baby profile';
+
+  @override
+  String get babyRecordFinal5 => 'Please select date of birth';
+
+  @override
+  String get babyRecordFinal6 => 'Please enter valid measurements';
+
+  @override
+  String get babyRecordFinal7 => 'Baby profile updated successfully!';
+
+  @override
+  String get babyRecordFinal8 => 'Baby profile saved successfully!';
+
+  @override
+  String get babyRecordFinal9 => 'Permission denied. Check Firebase rules.';
+
+  @override
+  String get babyRecordFinal10 => 'Unable to save profile. Please try again.';
+
+  @override
+  String get babyRecordFinal11 => 'Something went wrong. Please try again.';
+
+  @override
+  String get babyRecordFinal12 => 'Delete Record';
+
+  @override
+  String get babyRecordFinal13 =>
+      'Are you sure you want to permanently delete this baby health record?';
+
+  @override
+  String get babyRecordFinal14 => 'Cancel';
+
+  @override
+  String get babyRecordFinal15 => 'Delete';
+
+  @override
+  String get babyRecordFinal16 => 'Record deleted successfully!';
+
+  @override
+  String get babyRecordFinal17 => 'Permission denied.';
+
+  @override
+  String get babyRecordFinal18 => 'Unable to delete record.';
+
+  @override
+  String get babyRecordFinal19 =>
+      'Unable to load health records. Check your connection and permissions.';
+
+  @override
+  String get babyRecordFinal20 => 'No health records saved yet.';
+
+  @override
+  String get babyRecordFinal21 => 'Unknown';
+
+  @override
+  String get babyRecordFinal22 => 'Pending synchronization';
+
+  @override
+  String get babyRecordFinal23 => 'DOB';
+
+  @override
+  String get babyRecordFinal24 => 'Blood Group';
+
+  @override
+  String get babyRecordFinal25 => 'Weight';
+
+  @override
+  String get babyRecordFinal26 => 'Height';
+
+  @override
+  String get babyRecordFinal27 => 'Recorded';
+
+  @override
+  String get babyRecordFinal28 => 'Syncing...';
+
+  @override
+  String get babyRecordFinal29 => 'Edit record';
+
+  @override
+  String get babyRecordFinal30 => 'Delete record';
+
+  @override
+  String get babyRecordFinal31 => 'Baby Profile';
+
+  @override
+  String get babyRecordFinal32 => 'Edit Baby Profile';
+
+  @override
+  String get babyRecordFinal33 => 'Baby Name';
+
+  @override
+  String get babyRecordFinal34 => 'Enter baby name';
+
+  @override
+  String get babyRecordFinal35 => 'Select Date of Birth';
+
+  @override
+  String get babyRecordFinal36 => 'Date';
+
+  @override
+  String get babyRecordFinal37 => 'Weight (kg)';
+
+  @override
+  String get babyRecordFinal38 => 'Enter a valid weight';
+
+  @override
+  String get babyRecordFinal39 => 'Height (cm)';
+
+  @override
+  String get babyRecordFinal40 => 'Enter a valid height';
+
+  @override
+  String get babyRecordFinal41 => 'Save Baby Profile';
+
+  @override
+  String get babyRecordFinal42 => 'Save Changes';
+
+  @override
+  String get babyRecordFinal43 => 'Cancel Editing';
+
+  @override
+  String get babyRecordFinal44 => 'Baby Health Record History';
+
+  @override
+  String get babyRecordFinal45 =>
+      'Student prototype. Use fictional health information only.';
+
+  @override
+  String get pediatricFinal1 => 'Pediatrician Locator';
+
+  @override
+  String get pediatricFinal2 => 'Please log in to access appointments.';
+
+  @override
+  String get pediatricFinal3 => 'Appointment updated!';
+
+  @override
+  String get pediatricFinal4 => 'Demo appointment request saved!';
+
+  @override
+  String get pediatricFinal5 => 'Permission denied. Check Firebase rules.';
+
+  @override
+  String get pediatricFinal6 => 'Unable to save appointment.';
+
+  @override
+  String get pediatricFinal7 => 'Invalid appointment details.';
+
+  @override
+  String get pediatricFinal8 => 'Something went wrong. Please try again.';
+
+  @override
+  String get pediatricFinal9 => 'Delete Appointment';
+
+  @override
+  String get pediatricFinal10 =>
+      'Are you sure you want to delete this appointment request?';
+
+  @override
+  String get pediatricFinal11 => 'Appointment deleted!';
+
+  @override
+  String get pediatricFinal12 => 'Permission denied.';
+
+  @override
+  String get pediatricFinal13 => 'Unable to delete appointment.';
+
+  @override
+  String get pediatricFinal14 => 'Doctor Details';
+
+  @override
+  String get pediatricFinal15 => 'Specialization';
+
+  @override
+  String get pediatricFinal16 => 'Hospital';
+
+  @override
+  String get pediatricFinal17 => 'Location';
+
+  @override
+  String get pediatricFinal18 =>
+      'Demo profile only. Provider details are fictional.';
+
+  @override
+  String get pediatricFinal19 => 'Request Appointment';
+
+  @override
+  String get pediatricFinal20 => 'Unable to load pediatricians.';
+
+  @override
+  String get pediatricFinal21 => 'No pediatricians found.';
+
+  @override
+  String get pediatricFinal22 => 'Unable to load appointments.';
+
+  @override
+  String get pediatricFinal23 => 'Appointment History';
+
+  @override
+  String get pediatricFinal24 => 'Not selected';
+
+  @override
+  String get pediatricFinal25 => 'Pending synchronization';
+
+  @override
+  String get pediatricFinal26 => 'Child';
+
+  @override
+  String get pediatricFinal27 => 'Requested Date';
+
+  @override
+  String get pediatricFinal28 => 'Requested Time';
+
+  @override
+  String get pediatricFinal29 => 'Status';
+
+  @override
+  String get pediatricFinal30 => 'Submitted';
+
+  @override
+  String get pediatricFinal31 => 'Edit Appointment';
+
+  @override
+  String get pediatricFinal32 => 'Search doctor or location';
+
+  @override
+  String get pediatricFinal33 =>
+      'Demo directory only. Doctor names and facilities are fictional and are not verified healthcare providers. Requests are not confirmed medical appointments. Use fictional information only.';
+
+  @override
+  String get pediatricFinal34 => 'Please enter valid details for all fields.';
+
+  @override
+  String get pediatricFinal35 => 'Select a future appointment within one year.';
+
+  @override
+  String get pediatricFinal36 => 'Select Appointment Date';
+
+  @override
+  String get pediatricFinal37 => 'Select Appointment Time';
+
+  @override
+  String get pediatricFinal38 => 'Pediatric Medicine';
+
+  @override
+  String get pediatricFinal39 => 'Please log in to access medicine requests.';
+
+  @override
+  String get pediatricFinal40 => 'Please shorten your request details.';
+
+  @override
+  String get pediatricFinal41 => 'Medicine request updated!';
+
+  @override
+  String get pediatricFinal42 => 'Medicine request saved to history!';
+
+  @override
+  String get pediatricFinal43 => 'Unable to save medicine request.';
+
+  @override
+  String get pediatricFinal44 => 'Delete Request';
+
+  @override
+  String get pediatricFinal45 =>
+      'Are you sure you want to delete this medicine request?';
+
+  @override
+  String get pediatricFinal46 => 'Medicine request deleted!';
+
+  @override
+  String get pediatricFinal47 => 'Unable to delete request.';
+
+  @override
+  String get pediatricFinal48 => 'Unable to load medicine requests.';
+
+  @override
+  String get pediatricFinal49 => 'No medicine requests saved yet.';
+
+  @override
+  String get pediatricFinal50 => 'Notes';
+
+  @override
+  String get pediatricFinal51 => 'Date';
+
+  @override
+  String get pediatricFinal52 => 'Medicine Request';
+
+  @override
+  String get pediatricFinal53 => 'Please enter child name';
+
+  @override
+  String get pediatricFinal54 => 'Child name is too long';
+
+  @override
+  String get pediatricFinal55 => 'Medicine Name';
+
+  @override
+  String get pediatricFinal56 => 'Please enter medicine name';
+
+  @override
+  String get pediatricFinal57 => 'Medicine name is too long';
+
+  @override
+  String get pediatricFinal58 => 'Notes / Prescription Details';
+
+  @override
+  String get pediatricFinal59 => 'Enter details from an existing prescription';
+
+  @override
+  String get pediatricFinal60 => 'Notes are too long';
+
+  @override
+  String get pediatricFinal61 => 'Medicine Request History';
+
+  @override
+  String get pediatricFinal62 =>
+      'Demo only. Requests are saved to the database but are not sent to a pharmacy or healthcare provider. Use fictional information only. Use medicines only as directed by a qualified healthcare professional.';
 }

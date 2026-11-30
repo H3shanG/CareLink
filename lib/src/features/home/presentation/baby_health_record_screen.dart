@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -9,6 +10,7 @@ class BabyHealthRecordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return StreamBuilder<User?>(
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
@@ -19,8 +21,8 @@ class BabyHealthRecordScreen extends StatelessWidget {
         }
 
         if (snapshot.hasError) {
-          return const Scaffold(
-            body: Center(child: Text('Unable to verify login.')),
+          return Scaffold(
+            body: Center(child: Text(l10n.babyRecordFinal1)),
           );
         }
 
@@ -28,9 +30,9 @@ class BabyHealthRecordScreen extends StatelessWidget {
 
         if (user == null) {
           return Scaffold(
-            appBar: AppBar(title: const Text('Baby Health Record')),
-            body: const Center(
-              child: Text('Please log in to access health records.'),
+            appBar: AppBar(title: Text(l10n.babyRecordFinal2)),
+            body: Center(
+              child: Text(l10n.babyRecordFinal3),
             ),
           );
         }
@@ -49,6 +51,7 @@ class _BabyHealthRecordForm extends StatefulWidget {
 }
 
 class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
+  AppLocalizations get l10n => AppLocalizations.of(context)!;
   // Form key
   final _formKey = GlobalKey<FormState>();
 
@@ -193,7 +196,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
       _dateOfBirth = dob is Timestamp ? dob.toDate() : null;
     });
 
-    _showMessage('Editing baby profile');
+    _showMessage(l10n.babyRecordFinal4);
   }
 
   // ==========================================
@@ -208,7 +211,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
     }
 
     if (_dateOfBirth == null) {
-      _showMessage('Please select date of birth');
+      _showMessage(l10n.babyRecordFinal5);
       return;
     }
 
@@ -224,7 +227,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
         weight > 300 ||
         height <= 0 ||
         height > 250) {
-      _showMessage('Please enter valid measurements');
+      _showMessage(l10n.babyRecordFinal6);
       return;
     }
 
@@ -269,8 +272,8 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
 
       _showMessage(
         isEditing
-            ? 'Baby profile updated successfully!'
-            : 'Baby profile saved successfully!',
+            ? l10n.babyRecordFinal7
+            : l10n.babyRecordFinal8,
       );
     } on FirebaseException catch (e) {
       if (!mounted) return;
@@ -278,14 +281,14 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
       debugPrint('Firestore save error: ${e.code}');
 
       if (e.code == 'permission-denied') {
-        _showMessage('Permission denied. Check Firebase rules.');
+        _showMessage(l10n.babyRecordFinal9);
       } else {
-        _showMessage('Unable to save profile. Please try again.');
+        _showMessage(l10n.babyRecordFinal10);
       }
     } catch (_) {
       if (!mounted) return;
 
-      _showMessage('Something went wrong. Please try again.');
+      _showMessage(l10n.babyRecordFinal11);
     } finally {
       if (mounted) {
         setState(() {
@@ -306,23 +309,22 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Delete Record'),
-          content: const Text(
-            'Are you sure you want to permanently '
-            'delete this baby health record?',
+          title: Text(l10n.babyRecordFinal12),
+          content: Text(
+            l10n.babyRecordFinal13,
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, false);
               },
-              child: const Text('Cancel'),
+              child: Text(l10n.babyRecordFinal14),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, true);
               },
-              child: const Text('Delete', style: TextStyle(color: Colors.red)),
+              child: Text(l10n.babyRecordFinal15, style: const TextStyle(color: Colors.red)),
             ),
           ],
         );
@@ -346,7 +348,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
         _clearForm();
       }
 
-      _showMessage('Record deleted successfully!');
+      _showMessage(l10n.babyRecordFinal16);
     } on FirebaseException catch (e) {
       if (!mounted) return;
 
@@ -354,13 +356,13 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
 
       _showMessage(
         e.code == 'permission-denied'
-            ? 'Permission denied.'
-            : 'Unable to delete record.',
+            ? l10n.babyRecordFinal17
+            : l10n.babyRecordFinal18,
       );
     } catch (_) {
       if (!mounted) return;
 
-      _showMessage('Unable to delete record.');
+      _showMessage(l10n.babyRecordFinal18);
     } finally {
       if (mounted) {
         setState(() {
@@ -385,13 +387,12 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
             debugPrint('Firestore read error: ${error.code}');
           }
 
-          return const Padding(
-            padding: EdgeInsets.all(16),
+          return Padding(
+            padding: const EdgeInsets.all(16),
             child: Text(
-              'Unable to load health records. '
-              'Check your connection and permissions.',
+              l10n.babyRecordFinal19,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.red),
+              style: const TextStyle(color: Colors.red),
             ),
           );
         }
@@ -423,15 +424,15 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
         });
 
         if (records.isEmpty) {
-          return const Padding(
-            padding: EdgeInsets.all(20),
+          return Padding(
+            padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                Icon(Icons.folder_open, size: 50, color: Colors.grey),
-                SizedBox(height: 10),
+                const Icon(Icons.folder_open, size: 50, color: Colors.grey),
+                const SizedBox(height: 10),
                 Text(
-                  'No health records saved yet.',
-                  style: TextStyle(color: Colors.grey),
+                  l10n.babyRecordFinal20,
+                  style: const TextStyle(color: Colors.grey),
                 ),
               ],
             ),
@@ -447,11 +448,11 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
 
             final dobText = dob is Timestamp
                 ? _formatDate(dob.toDate())
-                : 'Unknown';
+                : l10n.babyRecordFinal21;
 
             final recordedText = updatedAt is Timestamp
                 ? updatedAt.toDate().toString().substring(0, 16)
-                : 'Pending synchronization';
+                : l10n.babyRecordFinal22;
 
             return Card(
               margin: const EdgeInsets.only(bottom: 12),
@@ -467,7 +468,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
                     child: Icon(Icons.child_care, color: Colors.teal),
                   ),
                   title: Text(
-                    record['name']?.toString() ?? 'Unknown',
+                    record['name']?.toString() ?? l10n.babyRecordFinal21,
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   subtitle: Column(
@@ -475,27 +476,26 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
                     children: [
                       const SizedBox(height: 8),
 
-                      Text('DOB: $dobText'),
+                      Text('${l10n.babyRecordFinal23}: $dobText'),
 
                       Text(
-                        'Blood Group: '
-                        '${record['bloodGroup'] ?? 'Unknown'}',
+                        '${l10n.babyRecordFinal24}: ${record['bloodGroup'] == null || record['bloodGroup'] == 'Unknown' ? l10n.babyRecordFinal21 : record['bloodGroup']}',
                       ),
 
                       Text(
-                        'Weight: '
+                        '${l10n.babyRecordFinal25}: '
                         '${record['weight'] ?? '-'} kg',
                       ),
 
                       Text(
-                        'Height: '
+                        '${l10n.babyRecordFinal26}: '
                         '${record['height'] ?? '-'} cm',
                       ),
 
                       const SizedBox(height: 5),
 
                       Text(
-                        'Recorded: $recordedText',
+                        '${l10n.babyRecordFinal27}: $recordedText',
                         style: const TextStyle(
                           fontSize: 11,
                           color: Colors.grey,
@@ -503,9 +503,9 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
                       ),
 
                       if (doc.metadata.hasPendingWrites)
-                        const Text(
-                          'Syncing...',
-                          style: TextStyle(color: Colors.orange, fontSize: 11),
+                        Text(
+                          l10n.babyRecordFinal28,
+                          style: const TextStyle(color: Colors.orange, fontSize: 11),
                         ),
                     ],
                   ),
@@ -515,7 +515,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
                       // EDIT BUTTON
 
                       IconButton(
-                        tooltip: 'Edit record',
+                        tooltip: l10n.babyRecordFinal29,
                         icon: const Icon(Icons.edit, color: Colors.blue),
                         onPressed: _isBusy
                             ? null
@@ -526,7 +526,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
 
                       // DELETE BUTTON
                       IconButton(
-                        tooltip: 'Delete record',
+                        tooltip: l10n.babyRecordFinal30,
                         icon: const Icon(Icons.delete, color: Colors.red),
                         onPressed: _isBusy
                             ? null
@@ -553,7 +553,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Baby Health Record'),
+        title: Text(l10n.babyRecordFinal2),
         backgroundColor: const Color(0xFFEAF8F4),
       ),
 
@@ -572,7 +572,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
 
             // PAGE TITLE
             Text(
-              _editingRecordId == null ? 'Baby Profile' : 'Edit Baby Profile',
+              _editingRecordId == null ? l10n.babyRecordFinal31 : l10n.babyRecordFinal32,
 
               textAlign: TextAlign.center,
 
@@ -596,15 +596,15 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
 
                     maxLength: 100,
 
-                    decoration: const InputDecoration(
-                      labelText: 'Baby Name',
-                      prefixIcon: Icon(Icons.person),
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.babyRecordFinal33,
+                      prefixIcon: const Icon(Icons.person),
+                      border: const OutlineInputBorder(),
                     ),
 
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Enter baby name';
+                        return l10n.babyRecordFinal34;
                       }
 
                       return null;
@@ -624,8 +624,8 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
 
                       label: Text(
                         _dateOfBirth == null
-                            ? 'Select Date of Birth'
-                            : 'Date: ${_formatDate(_dateOfBirth!)}',
+                            ? l10n.babyRecordFinal35
+                            : '${l10n.babyRecordFinal36}: ${_formatDate(_dateOfBirth!)}',
                       ),
                     ),
                   ),
@@ -637,17 +637,18 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
                     key: ValueKey('$_editingRecordId-$_bloodGroup'),
 
                     initialValue: _bloodGroup,
+                    isExpanded: true,
 
-                    decoration: const InputDecoration(
-                      labelText: 'Blood Group',
-                      prefixIcon: Icon(Icons.bloodtype),
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.babyRecordFinal24,
+                      prefixIcon: const Icon(Icons.bloodtype),
+                      border: const OutlineInputBorder(),
                     ),
 
                     items: _bloodGroups.map((group) {
                       return DropdownMenuItem<String>(
                         value: group,
-                        child: Text(group),
+                        child: Text(group == 'Unknown' ? l10n.babyRecordFinal21 : group),
                       );
                     }).toList(),
 
@@ -674,10 +675,10 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
                       decimal: true,
                     ),
 
-                    decoration: const InputDecoration(
-                      labelText: 'Weight (kg)',
-                      prefixIcon: Icon(Icons.monitor_weight),
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.babyRecordFinal37,
+                      prefixIcon: const Icon(Icons.monitor_weight),
+                      border: const OutlineInputBorder(),
                     ),
 
                     validator: (value) {
@@ -687,7 +688,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
                           !number.isFinite ||
                           number <= 0 ||
                           number > 300) {
-                        return 'Enter a valid weight';
+                        return l10n.babyRecordFinal38;
                       }
 
                       return null;
@@ -706,10 +707,10 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
                       decimal: true,
                     ),
 
-                    decoration: const InputDecoration(
-                      labelText: 'Height (cm)',
-                      prefixIcon: Icon(Icons.height),
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.babyRecordFinal39,
+                      prefixIcon: const Icon(Icons.height),
+                      border: const OutlineInputBorder(),
                     ),
 
                     validator: (value) {
@@ -719,7 +720,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
                           !number.isFinite ||
                           number <= 0 ||
                           number > 250) {
-                        return 'Enter a valid height';
+                        return l10n.babyRecordFinal40;
                       }
 
                       return null;
@@ -744,8 +745,8 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
                             )
                           : Text(
                               _editingRecordId == null
-                                  ? 'Save Baby Profile'
-                                  : 'Save Changes',
+                                  ? l10n.babyRecordFinal41
+                                  : l10n.babyRecordFinal42,
                             ),
                     ),
                   ),
@@ -759,7 +760,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
 
                       icon: const Icon(Icons.close),
 
-                      label: const Text('Cancel Editing'),
+                      label: Text(l10n.babyRecordFinal43),
                     ),
                   ],
                 ],
@@ -773,9 +774,9 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
             const SizedBox(height: 10),
 
             // RECORD HISTORY TITLE
-            const Text(
-              'Baby Health Record History',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            Text(
+              l10n.babyRecordFinal44,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 12),
@@ -787,11 +788,10 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
 
             const SizedBox(height: 16),
 
-            const Text(
-              'Student prototype. Use fictional '
-              'health information only.',
+            Text(
+              l10n.babyRecordFinal45,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey),
+              style: const TextStyle(color: Colors.grey),
             ),
           ],
         ),

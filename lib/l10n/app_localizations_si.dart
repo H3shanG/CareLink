@@ -1859,4 +1859,332 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get requestsBatch47 => 'ළමා වෛද්‍ය හමුව';
+
+  @override
+  String get babyRecordFinal1 => 'පිවිසුම තහවුරු කළ නොහැක.';
+
+  @override
+  String get babyRecordFinal2 => 'ළදරු සෞඛ්‍ය වාර්තාව';
+
+  @override
+  String get babyRecordFinal3 => 'සෞඛ්‍ය වාර්තා බැලීමට පිවිසෙන්න.';
+
+  @override
+  String get babyRecordFinal4 => 'ළදරු පැතිකඩ සංස්කරණය කරමින්';
+
+  @override
+  String get babyRecordFinal5 => 'උපන් දිනය තෝරන්න';
+
+  @override
+  String get babyRecordFinal6 => 'වලංගු මිනුම් ඇතුළත් කරන්න';
+
+  @override
+  String get babyRecordFinal7 => 'ළදරු පැතිකඩ යාවත්කාලීන කරන ලදී!';
+
+  @override
+  String get babyRecordFinal8 => 'ළදරු පැතිකඩ සුරකින ලදී!';
+
+  @override
+  String get babyRecordFinal9 => 'අවසර නැත. Firebase නීති පරීක්ෂා කරන්න.';
+
+  @override
+  String get babyRecordFinal10 => 'පැතිකඩ සුරැකිය නොහැක. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get babyRecordFinal11 => 'දෝෂයක් ඇති විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get babyRecordFinal12 => 'වාර්තාව මකන්න';
+
+  @override
+  String get babyRecordFinal13 =>
+      'මෙම ළදරු සෞඛ්‍ය වාර්තාව ස්ථිරව මකා දැමීමට අවශ්‍යද?';
+
+  @override
+  String get babyRecordFinal14 => 'අවලංගු කරන්න';
+
+  @override
+  String get babyRecordFinal15 => 'මකන්න';
+
+  @override
+  String get babyRecordFinal16 => 'වාර්තාව මකා දමන ලදී!';
+
+  @override
+  String get babyRecordFinal17 => 'අවසර නැත.';
+
+  @override
+  String get babyRecordFinal18 => 'වාර්තාව මකා දැමිය නොහැක.';
+
+  @override
+  String get babyRecordFinal19 =>
+      'සෞඛ්‍ය වාර්තා ලබාගත නොහැක. සම්බන්ධතාවය සහ අවසර පරීක්ෂා කරන්න.';
+
+  @override
+  String get babyRecordFinal20 => 'තවම සෞඛ්‍ය වාර්තා සුරැකී නැත.';
+
+  @override
+  String get babyRecordFinal21 => 'නොදනී';
+
+  @override
+  String get babyRecordFinal22 => 'සමමුහුර්ත කිරීම බලාපොරොත්තුවෙන්';
+
+  @override
+  String get babyRecordFinal23 => 'උපන් දිනය';
+
+  @override
+  String get babyRecordFinal24 => 'රුධිර කාණ්ඩය';
+
+  @override
+  String get babyRecordFinal25 => 'බර';
+
+  @override
+  String get babyRecordFinal26 => 'උස';
+
+  @override
+  String get babyRecordFinal27 => 'වාර්තා කළ දිනය';
+
+  @override
+  String get babyRecordFinal28 => 'සමමුහුර්ත කරමින්...';
+
+  @override
+  String get babyRecordFinal29 => 'වාර්තාව සංස්කරණය කරන්න';
+
+  @override
+  String get babyRecordFinal30 => 'වාර්තාව මකන්න';
+
+  @override
+  String get babyRecordFinal31 => 'ළදරු පැතිකඩ';
+
+  @override
+  String get babyRecordFinal32 => 'ළදරු පැතිකඩ සංස්කරණය';
+
+  @override
+  String get babyRecordFinal33 => 'ළදරුවාගේ නම';
+
+  @override
+  String get babyRecordFinal34 => 'ළදරුවාගේ නම ඇතුළත් කරන්න';
+
+  @override
+  String get babyRecordFinal35 => 'උපන් දිනය තෝරන්න';
+
+  @override
+  String get babyRecordFinal36 => 'දිනය';
+
+  @override
+  String get babyRecordFinal37 => 'බර (kg)';
+
+  @override
+  String get babyRecordFinal38 => 'වලංගු බරක් ඇතුළත් කරන්න';
+
+  @override
+  String get babyRecordFinal39 => 'උස (cm)';
+
+  @override
+  String get babyRecordFinal40 => 'වලංගු උසක් ඇතුළත් කරන්න';
+
+  @override
+  String get babyRecordFinal41 => 'ළදරු පැතිකඩ සුරකින්න';
+
+  @override
+  String get babyRecordFinal42 => 'වෙනස්කම් සුරකින්න';
+
+  @override
+  String get babyRecordFinal43 => 'සංස්කරණය අවලංගු කරන්න';
+
+  @override
+  String get babyRecordFinal44 => 'ළදරු සෞඛ්‍ය වාර්තා ඉතිහාසය';
+
+  @override
+  String get babyRecordFinal45 =>
+      'ශිෂ්‍ය මූලාකෘතියකි. කල්පිත සෞඛ්‍ය තොරතුරු පමණක් භාවිත කරන්න.';
+
+  @override
+  String get pediatricFinal1 => 'ළමා වෛද්‍යවරුන් සොයන්න';
+
+  @override
+  String get pediatricFinal2 => 'හමුවීම් සඳහා කරුණාකර පිවිසෙන්න.';
+
+  @override
+  String get pediatricFinal3 => 'හමුවීම යාවත්කාලීන කරන ලදී!';
+
+  @override
+  String get pediatricFinal4 => 'ආදර්ශ හමුවීම් ඉල්ලීම සුරකින ලදී!';
+
+  @override
+  String get pediatricFinal5 => 'අවසර නැත. Firebase නීති පරීක්ෂා කරන්න.';
+
+  @override
+  String get pediatricFinal6 => 'හමුවීම සුරැකිය නොහැක.';
+
+  @override
+  String get pediatricFinal7 => 'වලංගු නොවන හමුවීම් විස්තර.';
+
+  @override
+  String get pediatricFinal8 => 'දෝෂයක් ඇති විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get pediatricFinal9 => 'හමුවීම මකන්න';
+
+  @override
+  String get pediatricFinal10 => 'මෙම හමුවීම් ඉල්ලීම මකා දැමීමට අවශ්‍යද?';
+
+  @override
+  String get pediatricFinal11 => 'හමුවීම මකා දමන ලදී!';
+
+  @override
+  String get pediatricFinal12 => 'අවසර නැත.';
+
+  @override
+  String get pediatricFinal13 => 'හමුවීම මකා දැමිය නොහැක.';
+
+  @override
+  String get pediatricFinal14 => 'වෛද්‍ය විස්තර';
+
+  @override
+  String get pediatricFinal15 => 'විශේෂඥතාව';
+
+  @override
+  String get pediatricFinal16 => 'රෝහල';
+
+  @override
+  String get pediatricFinal17 => 'ස්ථානය';
+
+  @override
+  String get pediatricFinal18 =>
+      'ආදර්ශ පැතිකඩක් පමණි. සේවා සපයන්නාගේ විස්තර කල්පිතය.';
+
+  @override
+  String get pediatricFinal19 => 'හමුවීමක් ඉල්ලන්න';
+
+  @override
+  String get pediatricFinal20 => 'ළමා වෛද්‍යවරුන්ගේ තොරතුරු ලබාගත නොහැක.';
+
+  @override
+  String get pediatricFinal21 => 'ළමා වෛද්‍යවරුන් හමු නොවීය.';
+
+  @override
+  String get pediatricFinal22 => 'හමුවීම් ලබාගත නොහැක.';
+
+  @override
+  String get pediatricFinal23 => 'හමුවීම් ඉතිහාසය';
+
+  @override
+  String get pediatricFinal24 => 'තෝරා නැත';
+
+  @override
+  String get pediatricFinal25 => 'සමමුහුර්ත කිරීම අපේක්ෂාවෙන්';
+
+  @override
+  String get pediatricFinal26 => 'ළමයා';
+
+  @override
+  String get pediatricFinal27 => 'ඉල්ලූ දිනය';
+
+  @override
+  String get pediatricFinal28 => 'ඉල්ලූ වේලාව';
+
+  @override
+  String get pediatricFinal29 => 'තත්ත්වය';
+
+  @override
+  String get pediatricFinal30 => 'ඉදිරිපත් කළ දිනය';
+
+  @override
+  String get pediatricFinal31 => 'හමුවීම සංස්කරණය කරන්න';
+
+  @override
+  String get pediatricFinal32 => 'වෛද්‍යවරයා හෝ ස්ථානය සොයන්න';
+
+  @override
+  String get pediatricFinal33 =>
+      'ආදර්ශ නාමාවලියක් පමණි. වෛද්‍ය නම් සහ ආයතන කල්පිත වන අතර තහවුරු කළ සේවා සපයන්නන් නොවේ. ඉල්ලීම් තහවුරු කළ වෛද්‍ය හමුවීම් නොවේ. කල්පිත තොරතුරු පමණක් භාවිත කරන්න.';
+
+  @override
+  String get pediatricFinal34 =>
+      'සියලු ක්ෂේත්‍ර සඳහා වලංගු විස්තර ඇතුළත් කරන්න.';
+
+  @override
+  String get pediatricFinal35 => 'වසරක් ඇතුළත අනාගත හමුවීමක් තෝරන්න.';
+
+  @override
+  String get pediatricFinal36 => 'හමුවීමේ දිනය තෝරන්න';
+
+  @override
+  String get pediatricFinal37 => 'හමුවීමේ වේලාව තෝරන්න';
+
+  @override
+  String get pediatricFinal38 => 'ළමා ඖෂධ';
+
+  @override
+  String get pediatricFinal39 => 'ඖෂධ ඉල්ලීම් සඳහා කරුණාකර පිවිසෙන්න.';
+
+  @override
+  String get pediatricFinal40 => 'ඉල්ලීමේ විස්තර කෙටි කරන්න.';
+
+  @override
+  String get pediatricFinal41 => 'ඖෂධ ඉල්ලීම යාවත්කාලීන කරන ලදී!';
+
+  @override
+  String get pediatricFinal42 => 'ඖෂධ ඉල්ලීම ඉතිහාසයට සුරකින ලදී!';
+
+  @override
+  String get pediatricFinal43 => 'ඖෂධ ඉල්ලීම සුරැකිය නොහැක.';
+
+  @override
+  String get pediatricFinal44 => 'ඉල්ලීම මකන්න';
+
+  @override
+  String get pediatricFinal45 => 'මෙම ඖෂධ ඉල්ලීම මකා දැමීමට අවශ්‍යද?';
+
+  @override
+  String get pediatricFinal46 => 'ඖෂධ ඉල්ලීම මකා දමන ලදී!';
+
+  @override
+  String get pediatricFinal47 => 'ඉල්ලීම මකා දැමිය නොහැක.';
+
+  @override
+  String get pediatricFinal48 => 'ඖෂධ ඉල්ලීම් ලබාගත නොහැක.';
+
+  @override
+  String get pediatricFinal49 => 'තවම ඖෂධ ඉල්ලීම් සුරකා නැත.';
+
+  @override
+  String get pediatricFinal50 => 'සටහන්';
+
+  @override
+  String get pediatricFinal51 => 'දිනය';
+
+  @override
+  String get pediatricFinal52 => 'ඖෂධ ඉල්ලීම';
+
+  @override
+  String get pediatricFinal53 => 'ළමයාගේ නම ඇතුළත් කරන්න';
+
+  @override
+  String get pediatricFinal54 => 'ළමයාගේ නම දිග වැඩියි';
+
+  @override
+  String get pediatricFinal55 => 'ඖෂධයේ නම';
+
+  @override
+  String get pediatricFinal56 => 'ඖෂධයේ නම ඇතුළත් කරන්න';
+
+  @override
+  String get pediatricFinal57 => 'ඖෂධයේ නම දිග වැඩියි';
+
+  @override
+  String get pediatricFinal58 => 'සටහන් / වට්ටෝරු විස්තර';
+
+  @override
+  String get pediatricFinal59 => 'පවතින වට්ටෝරුවක විස්තර ඇතුළත් කරන්න';
+
+  @override
+  String get pediatricFinal60 => 'සටහන් දිග වැඩියි';
+
+  @override
+  String get pediatricFinal61 => 'ඖෂධ ඉල්ලීම් ඉතිහාසය';
+
+  @override
+  String get pediatricFinal62 =>
+      'ආදර්ශයක් පමණි. ඉල්ලීම් දත්ත ගබඩාවේ සුරකින නමුත් ඖෂධසැලකට හෝ සෞඛ්‍ය සේවා සපයන්නෙකුට යවන්නේ නැත. කල්පිත තොරතුරු පමණක් භාවිත කරන්න. සුදුසුකම් ලත් සෞඛ්‍ය වෘත්තිකයෙකුගේ උපදෙස් අනුව පමණක් ඖෂධ භාවිත කරන්න.';
 }
