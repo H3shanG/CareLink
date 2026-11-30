@@ -2220,4 +2220,18 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get mergeImageError => 'පින්තූරය තෝරා ගැනීමට නොහැකි විය.';
+
+  @override
+  String get finalMergeChildServices => 'සියලු ළමා රැකවරණ සේවා';
+
+  @override
+  String get finalMergeRequestSaved =>
+      'ආදර්ශ ඉල්ලීම සුරකින ලදී. ගිලන් රථයක් යවා නැත.';
+
+  @override
+  String get finalMergeRequestFailed =>
+      'ඉල්ලීම සුරැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න.';
+
+  @override
+  String get finalMergeVehicle => 'ගිලන් රථය';
 }

@@ -732,5 +732,9 @@
   "cleanupEnglish": "ஆங்கிலம்",
   "mergeNoServices": "சேவைகள் எதுவும் கிடைக்கவில்லை",
   "mergeTryKeyword": "வேறொரு சொல்லைப் பயன்படுத்தித் தேடவும்.",
-  "mergeImageError": "படத்தைத் தேர்ந்தெடுக்க முடியவில்லை."
+  "mergeImageError": "படத்தைத் தேர்ந்தெடுக்க முடியவில்லை.",
+  "finalMergeChildServices": "அனைத்து குழந்தைப் பராமரிப்பு சேவைகள்",
+  "finalMergeRequestSaved": "மாதிரி கோரிக்கை சேமிக்கப்பட்டது. ஆம்புலன்ஸ் அனுப்பப்படவில்லை.",
+  "finalMergeRequestFailed": "கோரிக்கையைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "finalMergeVehicle": "ஆம்புலன்ஸ்"
 }

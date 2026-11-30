@@ -4371,6 +4371,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not select image.'**
   String get mergeImageError;
+
+  /// No description provided for @finalMergeChildServices.
+  ///
+  /// In en, this message translates to:
+  /// **'All Child Care Services'**
+  String get finalMergeChildServices;
+
+  /// No description provided for @finalMergeRequestSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo request saved. No ambulance dispatched.'**
+  String get finalMergeRequestSaved;
+
+  /// No description provided for @finalMergeRequestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the request. Try again.'**
+  String get finalMergeRequestFailed;
+
+  /// No description provided for @finalMergeVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambulance'**
+  String get finalMergeVehicle;
 }
 
 class _AppLocalizationsDelegate

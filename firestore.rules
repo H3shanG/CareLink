@@ -6,7 +6,7 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Each user can read/write only their own profile
+    // Own profile only
     match /users/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
@@ -17,13 +17,12 @@ service cloud.firestore {
       allow create, update, delete: if signedIn() && request.auth.uid == uid;
     }
 
-    // Organ donors: private. Only the owner can read or write.
+    // Organ donors: private
     match /organ_donors/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
-    // Blood requests: any logged-in user can read and create,
-    // only the owner can change or delete
+    // Blood requests: everyone logged in can read, only owner can change
     match /blood_requests/{id} {
       allow read: if signedIn();
       allow create: if signedIn()
@@ -31,9 +30,9 @@ service cloud.firestore {
       allow update, delete: if signedIn()
                             && resource.data.userId == request.auth.uid;
     }
-    // Pharmacies and medicines: readable by signed-in users.
-    // Writes are open only while the demo data is being loaded.
-    // After that, change both write rules to: allow write: if false;
+
+    // Shared reference data (demo data loading needs write for now;
+    // change write to "if false" after the demo data is loaded)
     match /pharmacies/{id} {
       allow read: if signedIn();
       allow write: if signedIn();
@@ -42,7 +41,6 @@ service cloud.firestore {
       allow read: if signedIn();
       allow write: if signedIn();
     }
-    // Providers
     match /caregivers/{id} {
       allow read: if signedIn();
       allow write: if signedIn();
@@ -52,10 +50,22 @@ service cloud.firestore {
       allow write: if signedIn();
     }
 
+    // Notifications: no guaranteed userId field, so any signed-in user
+    match /notifications/{id} {
+      allow read, write: if signedIn();
+    }
+
+    // Help & Support tickets: create only, owner can read
+    match /support_tickets/{id} {
+      allow create: if signedIn();
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
     // User-owned records (each document has a userId field)
     match /{col}/{id} {
       allow read, update, delete: if signedIn()
         && col in ['baby_equipment_rentals', 'equipment_rentals',
+                   'medicine_orders', 'urgent_requests',
                    'baby_health_records', 'bookings',
                    'child_care_requests', 'emergency_transport_requests',
                    'pediatric_medicine_requests',
@@ -63,6 +73,7 @@ service cloud.firestore {
         && resource.data.userId == request.auth.uid;
       allow create: if signedIn()
         && col in ['baby_equipment_rentals', 'equipment_rentals',
+                   'medicine_orders', 'urgent_requests',
                    'baby_health_records', 'bookings',
                    'child_care_requests', 'emergency_transport_requests',
                    'pediatric_medicine_requests',

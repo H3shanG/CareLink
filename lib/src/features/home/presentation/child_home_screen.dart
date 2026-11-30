@@ -22,6 +22,97 @@ class ChildHomeScreen extends StatefulWidget {
 
 class _ChildHomeScreenState extends State<ChildHomeScreen> {
   String _searchQuery = '';
+  void _showAllServices(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final services = <Map<String, dynamic>>[
+      {
+        'title': l10n.homeSickChild,
+        'icon': Icons.medical_services_outlined,
+        'color': Colors.pink,
+        'screen': const SickChildCareScreen(),
+      },
+      {
+        'title': l10n.homeBabyRecord,
+        'icon': Icons.description_outlined,
+        'color': Colors.teal,
+        'screen': const BabyHealthRecordScreen(),
+      },
+      {
+        'title': l10n.homePediatricMedicine,
+        'icon': Icons.medication,
+        'color': Colors.purple,
+        'screen': const PediatricMedicineScreen(),
+      },
+      {
+        'title': l10n.homeBabyEquipment,
+        'icon': Icons.child_friendly,
+        'color': Colors.blue,
+        'screen': const BabyEquipmentRentalScreen(),
+      },
+      {
+        'title': l10n.homePediatrician,
+        'icon': Icons.location_on,
+        'color': Colors.green,
+        'screen': const PediatricianLocatorScreen(),
+      },
+      {
+        'title': l10n.homeEmergency,
+        'icon': Icons.local_shipping,
+        'color': Colors.red,
+        'screen': const EmergencyTransportScreen(),
+      },
+    ];
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.finalMergeChildServices,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+
+                ...services.map(
+                  (s) => ListTile(
+                    leading: Icon(
+                      s['icon'] as IconData,
+                      color: s['color'] as Color,
+                    ),
+                    title: Text(s['title'] as String),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+
+                      final screen = s['screen'] as Widget;
+
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => screen),
+                      );
+                    },
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +166,6 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
     }).toList();
 
     return Scaffold(
-
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
@@ -192,7 +282,10 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                       ),
                     ),
                   ),
-                  TextButton(onPressed: () {}, child: Text(l10n.homeSeeAll)),
+                  TextButton(
+                    onPressed: () => _showAllServices(context),
+                    child: Text(l10n.homeSeeAll),
+                  ),
                 ],
               ),
 

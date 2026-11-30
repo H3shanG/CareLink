@@ -2269,4 +2269,18 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get mergeImageError => 'படத்தைத் தேர்ந்தெடுக்க முடியவில்லை.';
+
+  @override
+  String get finalMergeChildServices => 'அனைத்து குழந்தைப் பராமரிப்பு சேவைகள்';
+
+  @override
+  String get finalMergeRequestSaved =>
+      'மாதிரி கோரிக்கை சேமிக்கப்பட்டது. ஆம்புலன்ஸ் அனுப்பப்படவில்லை.';
+
+  @override
+  String get finalMergeRequestFailed =>
+      'கோரிக்கையைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get finalMergeVehicle => 'ஆம்புலன்ஸ்';
 }

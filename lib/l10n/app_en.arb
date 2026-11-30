@@ -844,5 +844,9 @@
   "cleanupEnglish": "English",
   "mergeNoServices": "No services found",
   "mergeTryKeyword": "Try searching with another keyword.",
-  "mergeImageError": "Could not select image."
+  "mergeImageError": "Could not select image.",
+  "finalMergeChildServices": "All Child Care Services",
+  "finalMergeRequestSaved": "Demo request saved. No ambulance dispatched.",
+  "finalMergeRequestFailed": "Could not save the request. Try again.",
+  "finalMergeVehicle": "Ambulance"
 }

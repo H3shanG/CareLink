@@ -403,7 +403,10 @@ class _ChildMyRequestsContentState extends State<_ChildMyRequestsContent> {
         isLoading = true;
       }
 
-      groups[entry.key] = _convertDocuments(snapshot.data);
+      final records = _convertDocuments(snapshot.data);
+      groups[entry.key] = entry.key == 'Emergency Transport'
+          ? records.where((record) => record.containsKey('location') && record.containsKey('contact')).toList()
+          : records;
     }
 
     return _buildRequests(

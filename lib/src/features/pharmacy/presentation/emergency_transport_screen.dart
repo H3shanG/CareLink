@@ -5,22 +5,61 @@ import 'package:latlong2/latlong.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/launcher_helper.dart';
+import '../data/ambulance_repository.dart';
 
 const Color _kDanger = Color(0xFFE53935);
 const Color _kGreen = Color(0xFF2E9E5B);
 const Color _kBlue = Color(0xFF1E5BB8);
 
-// Demo data (Colombo). TODO: replace with live data from the backend.
+// Map positions are demo coordinates (Colombo). Driver details come from Firestore.
 const LatLng _userPos = LatLng(6.9022, 79.8612);
 const LatLng _ambulancePos = LatLng(6.9105, 79.8660);
 const LatLng _hospitalPos = LatLng(6.9185, 79.8683);
-const String _driverName = 'Chamal Silva';
-const String _driverPhone = '0771234567';
 
 /// Emergency Transport (Member 5, adult flow): real map + ambulance details.
 /// Uses OpenStreetMap tiles through flutter_map, so no API key is needed.
-class AdultEmergencyTransportScreen extends StatelessWidget {
+class AdultEmergencyTransportScreen extends StatefulWidget {
   const AdultEmergencyTransportScreen({super.key});
+
+  @override
+  State<AdultEmergencyTransportScreen> createState() =>
+      _AdultEmergencyTransportScreenState();
+}
+
+class _AdultEmergencyTransportScreenState
+    extends State<AdultEmergencyTransportScreen> {
+  final _repo = AmbulanceRepository();
+  Ambulance _ambulance = Ambulance.demo;
+  bool _requesting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _repo.loadAmbulance().then((a) {
+      if (mounted) setState(() => _ambulance = a);
+    }).catchError((Object e) {
+      debugPrint('Loading ambulance failed: $e');
+    });
+  }
+
+  Future<void> _request() async {
+    if (_requesting) return;
+    setState(() => _requesting = true);
+    try {
+      await _repo.requestAmbulance(_ambulance);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.finalMergeRequestSaved)),
+      );
+    } catch (e) {
+      debugPrint('Ambulance request failed: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.finalMergeRequestFailed)),
+      );
+    }
+    if (mounted) setState(() => _requesting = false);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +82,13 @@ class AdultEmergencyTransportScreen extends StatelessWidget {
       body: Column(
         children: [
           const Expanded(child: _MapArea()),
-          _BottomPanel(),
+          Flexible(
+            child: _BottomPanel(
+            ambulance: _ambulance,
+            requesting: _requesting,
+            onRequest: _request,
+            ),
+          ),
         ],
       ),
     );
@@ -156,6 +201,16 @@ class _MapArea extends StatelessWidget {
 }
 
 class _BottomPanel extends StatelessWidget {
+  final Ambulance ambulance;
+  final bool requesting;
+  final VoidCallback onRequest;
+
+  const _BottomPanel({
+    required this.ambulance,
+    required this.requesting,
+    required this.onRequest,
+  });
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -172,7 +227,8 @@ class _BottomPanel extends StatelessWidget {
       ),
       child: SafeArea(
         top: false,
-        child: Column(
+        child: SingleChildScrollView(
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
@@ -248,38 +304,25 @@ class _BottomPanel extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        _driverName,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
+                      Text(ambulance.driverName,
+                          style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textPrimary)),
                       Row(
                         children: [
-                          const Icon(
-                            Icons.star,
-                            size: 14,
-                            color: Color(0xFFFFB300),
-                          ),
+                          const Icon(Icons.star,
+                              size: 14, color: Color(0xFFFFB300)),
                           const SizedBox(width: 3),
-                          Text(
-                            '4.8 (210)',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
+                          Text('${ambulance.rating} (${ambulance.reviews})',
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textSecondary)),
                         ],
                       ),
-                      Text(
-                        AppLocalizations.of(context)!.emergencyBatch44,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
+                      Text('${AppLocalizations.of(context)!.finalMergeVehicle} • ${ambulance.vehicleNo}',
+                          style: TextStyle(
+                              fontSize: 12, color: AppColors.textSecondary)),
                     ],
                   ),
                 ),
@@ -290,7 +333,7 @@ class _BottomPanel extends StatelessWidget {
               children: [
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => callNumber(context, _driverPhone),
+                    onPressed: () => callNumber(context, ambulance.driverPhone),
                     icon: const Icon(Icons.call, size: 18),
                     label: Text(AppLocalizations.of(context)!.emergencyBatch45),
                     style: OutlinedButton.styleFrom(
@@ -306,7 +349,8 @@ class _BottomPanel extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => messageNumber(context, _driverPhone),
+                    onPressed: () =>
+                        messageNumber(context, ambulance.driverPhone),
                     icon: const Icon(Icons.message_outlined, size: 18),
                     label: Text(AppLocalizations.of(context)!.emergencyBatch46),
                     style: OutlinedButton.styleFrom(
@@ -321,7 +365,30 @@ class _BottomPanel extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: requesting ? null : onRequest,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _kDanger,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
+                ),
+                child: requesting
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                            strokeWidth: 2, color: Colors.white),
+                      )
+                    : Text(AppLocalizations.of(context)!.emergencyBatch37),
+              ),
+            ),
           ],
+          ),
         ),
       ),
     );

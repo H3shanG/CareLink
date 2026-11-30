@@ -352,7 +352,7 @@ class _EmergencyTransportContentState
           return const Center(child: CircularProgressIndicator());
         }
 
-        final requests = snapshot.data?.docs.toList() ?? [];
+        final requests = snapshot.data?.docs.where((doc) => doc.data().containsKey('location') && doc.data().containsKey('contact')).toList() ?? [];
 
         // Sort newest requests first.
 

@@ -2228,4 +2228,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mergeImageError => 'Could not select image.';
+
+  @override
+  String get finalMergeChildServices => 'All Child Care Services';
+
+  @override
+  String get finalMergeRequestSaved =>
+      'Demo request saved. No ambulance dispatched.';
+
+  @override
+  String get finalMergeRequestFailed =>
+      'Could not save the request. Try again.';
+
+  @override
+  String get finalMergeVehicle => 'Ambulance';
 }
