@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../../../core/routes/route_names.dart';
 import 'child_my_requests_screen.dart';
@@ -11,8 +11,15 @@ import 'emergency_transport_screen.dart';
 import '../../messages/presentation/messages_screen.dart';
 import '../../../core/widgets/care_mode_switcher.dart';
 
-class ChildHomeScreen extends StatelessWidget {
+class ChildHomeScreen extends StatefulWidget {
   const ChildHomeScreen({super.key});
+
+  @override
+  State<ChildHomeScreen> createState() => _ChildHomeScreenState();
+}
+
+class _ChildHomeScreenState extends State<ChildHomeScreen> {
+  String _searchQuery = '';
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +55,13 @@ class ChildHomeScreen extends StatelessWidget {
         'color': Colors.red,
       },
     ];
+
+    final query = _searchQuery.trim().toLowerCase();
+
+    final filteredServices = services.where((service) {
+      final name = (service['name'] as String).toLowerCase();
+      return name.contains(query);
+    }).toList();
 
     return Scaffold(
 
@@ -90,6 +104,11 @@ class ChildHomeScreen extends StatelessWidget {
               const SizedBox(height: 12),
               // Search bar
               TextField(
+                onChanged: (value) {
+                  setState(() {
+                    _searchQuery = value;
+                  });
+                },
                 decoration: InputDecoration(
                   hintText: 'Search services, providers...',
                   prefixIcon: const Icon(Icons.search),
@@ -164,107 +183,136 @@ class ChildHomeScreen extends StatelessWidget {
               const SizedBox(height: 12),
 
               // Service grid
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: services.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 10,
-                  childAspectRatio: 0.95,
-                ),
-
-                itemBuilder: (context, index) {
-                  final service = services[index];
-
-                  return InkWell(
-                    borderRadius: BorderRadius.circular(15),
-
-                    onTap: () {
-                      if (index == 0) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const SickChildCareScreen(),
-                          ),
-                        );
-                      } else if (index == 1) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const BabyHealthRecordScreen(),
-                          ),
-                        );
-                      } else if (index == 2) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const PediatricMedicineScreen(),
-                          ),
-                        );
-                      } else if (index == 3) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const BabyEquipmentRentalScreen(),
-                          ),
-                        );
-                      } else if (index == 4) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const PediatricianLocatorScreen(),
-                          ),
-                        );
-                      } else if (index == 5) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const EmergencyTransportScreen(),
-                          ),
-                        );
-                      }
-                    },
-
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: index.isEven
-                            ? const Color(0xFFFFF0F5)
-                            : const Color(0xFFEAF8F4),
-                        borderRadius: BorderRadius.circular(15),
+              if (filteredServices.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 30),
+                  child: Column(
+                    children: [
+                      const Icon(
+                        Icons.search_off,
+                        size: 48,
+                        color: Colors.grey,
                       ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            service['icon'] as IconData,
-                            size: 30,
-                            color: service['color'] as Color,
-                          ),
-                          const SizedBox(height: 10),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                            child: Text(
-                              service['name'] as String,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
+                      const SizedBox(height: 10),
+                      const Text(
+                        'No services found',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      const Text(
+                        'Try searching with another keyword.',
+                        style: TextStyle(color: Colors.grey),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: filteredServices.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    childAspectRatio: 0.95,
+                  ),
+
+                  itemBuilder: (context, index) {
+                    final service = filteredServices[index];
+
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(15),
+
+                      onTap: () {
+                        if (index == 0) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const SickChildCareScreen(),
+                            ),
+                          );
+                        } else if (index == 1) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const BabyHealthRecordScreen(),
+                            ),
+                          );
+                        } else if (index == 2) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const PediatricMedicineScreen(),
+                            ),
+                          );
+                        } else if (index == 3) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const BabyEquipmentRentalScreen(),
+                            ),
+                          );
+                        } else if (index == 4) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const PediatricianLocatorScreen(),
+                            ),
+                          );
+                        } else if (index == 5) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const EmergencyTransportScreen(),
+                            ),
+                          );
+                        }
+                      },
+
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: index.isEven
+                              ? const Color(0xFFFFF0F5)
+                              : const Color(0xFFEAF8F4),
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              service['icon'] as IconData,
+                              size: 30,
+                              color: service['color'] as Color,
+                            ),
+                            const SizedBox(height: 10),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                              ),
+                              child: Text(
+                                service['name'] as String,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  );
-                },
-              ),
+                    );
+                  },
+                ),
             ],
           ),
         ),
