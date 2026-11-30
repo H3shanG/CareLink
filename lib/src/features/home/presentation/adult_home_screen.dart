@@ -363,7 +363,7 @@ class _AdultHomeScreenState extends State<AdultHomeScreen> {
         BottomNavigationBarItem(icon: const Icon(Icons.home), label: l10n.homeNav),
         BottomNavigationBarItem(
           icon: const Icon(Icons.receipt_long_outlined),
-          label: l10n.homeRequests,
+          label: l10n.cleanupNavRequests,
         ),
         BottomNavigationBarItem(
           icon: const Icon(Icons.chat_bubble_outline),

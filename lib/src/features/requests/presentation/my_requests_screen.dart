@@ -80,10 +80,11 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                   SizedBox(height: 16),
                   Text(
                     AppLocalizations.of(context)!.requestsBatch12,
+                    textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 8),
-                  Text(AppLocalizations.of(context)!.requestsBatch13),
+                  Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(AppLocalizations.of(context)!.requestsBatch13, textAlign: TextAlign.center)),
                 ],
               ),
             )

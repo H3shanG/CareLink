@@ -17,6 +17,12 @@ String bookingLabel(BuildContext context, String value) {
     'confirmed' => l10n.bookingBatch39,
     'cancelled' => l10n.bookingBatch15,
     'caregiver' => l10n.bookingBatch10,
+    'post-surgery' => l10n.bookingBatch72,
+    'home visit' => l10n.cleanupHomeVisit,
+    'child care' => l10n.cleanupChildCare,
+    'sinhala' => l10n.cleanupSinhala,
+    'tamil' => l10n.cleanupTamil,
+    'english' => l10n.cleanupEnglish,
     _ => value,
   };
 }

@@ -303,7 +303,7 @@ class _PediatricianLocatorContentState
 
               Text(
                 '${AppLocalizations.of(context)!.pediatricFinal15}: '
-                '${doctor['specialization'] ?? ''}',
+                '${_specializationLabel(context, doctor['specialization']?.toString() ?? '')}',
               ),
 
               const SizedBox(height: 8),
@@ -322,7 +322,7 @@ class _PediatricianLocatorContentState
 
               Text(
                 AppLocalizations.of(context)!.pediatricFinal18,
-                style: const TextStyle(color: Colors.grey, fontSize: 12),
+                style: const TextStyle(color: Colors.black54, fontSize: 12),
               ),
             ],
           ),
@@ -452,7 +452,7 @@ class _PediatricianLocatorContentState
                   children: [
                     const SizedBox(height: 6),
 
-                    Text(doctor['specialization']?.toString() ?? ''),
+                    Text(_specializationLabel(context, doctor['specialization']?.toString() ?? '')),
 
                     Text(
                       '${AppLocalizations.of(context)!.pediatricFinal16}: '
@@ -706,7 +706,7 @@ class _PediatricianLocatorContentState
 
               textAlign: TextAlign.center,
 
-              style: const TextStyle(color: Colors.grey, fontSize: 12),
+              style: const TextStyle(color: Colors.black54, fontSize: 12),
             ),
           ),
         ],
@@ -949,12 +949,18 @@ class _AppointmentFormDialogState extends State<_AppointmentFormDialog> {
             widget.isEditing
                 ? AppLocalizations.of(context)!.babyRecordFinal42
                 : AppLocalizations.of(context)!.childCareBatch33,
+            textAlign: TextAlign.center,
           ),
         ),
       ],
     );
   }
 }
+
+String _specializationLabel(BuildContext context, String value) =>
+    value.toLowerCase() == 'pediatrician'
+        ? AppLocalizations.of(context)!.cleanupPediatrician
+        : value;
 
 String _pediatricStatus(BuildContext context, String status) {
   final l10n = AppLocalizations.of(context)!;

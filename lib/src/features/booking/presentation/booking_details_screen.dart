@@ -159,7 +159,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               '${b.caregiver.name}\n★ ${b.caregiver.rating} (${b.caregiver.reviews} ${AppLocalizations.of(context)!.bookingBatch74})'),
           const Divider(height: 1),
           _row(AppLocalizations.of(context)!.bookingBatch11,
-              '${MaterialLocalizations.of(context).formatMediumDate(b.date)}\n${b.startTime.format(context)} – ${b.endTime.format(context)}'),
+              '${MaterialLocalizations.of(context).formatCompactDate(b.date)}\n${b.startTime.format(context)} – ${b.endTime.format(context)}'),
           const Divider(height: 1),
           _row(AppLocalizations.of(context)!.bookingBatch12, b.address),
           const Divider(height: 1),

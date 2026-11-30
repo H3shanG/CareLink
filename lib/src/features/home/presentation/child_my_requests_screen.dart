@@ -247,12 +247,13 @@ class _ChildMyRequestsContentState extends State<_ChildMyRequestsContent> {
 
           Text(
             AppLocalizations.of(context)!.requestsBatch12,
+                    textAlign: TextAlign.center,
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
 
           SizedBox(height: 8),
 
-          Text(AppLocalizations.of(context)!.requestsBatch41),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text(AppLocalizations.of(context)!.requestsBatch41, textAlign: TextAlign.center)),
         ],
       ),
     );

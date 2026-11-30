@@ -57,7 +57,7 @@ class MyBookingsScreen extends StatelessWidget {
 
     final date = value.toDate();
 
-    return MaterialLocalizations.of(context).formatMediumDate(date);
+    return MaterialLocalizations.of(context).formatCompactDate(date);
   }
 
   String _formatTime(BuildContext context, dynamic minutes) {

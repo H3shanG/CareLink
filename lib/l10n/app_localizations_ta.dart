@@ -1408,13 +1408,13 @@ class AppLocalizationsTa extends AppLocalizations {
   String get emergencyBatch40 => 'தேசிய மருத்துவமனை\nகொழும்பு';
 
   @override
-  String get emergencyBatch41 => 'ஆம்புலன்ஸ் வந்துகொண்டிருக்கிறது';
+  String get emergencyBatch41 => 'மாதிரி ஆம்புலன்ஸ்';
 
   @override
-  String get emergencyBatch42 => '5 நிமிட தூரத்தில்';
+  String get emergencyBatch42 => 'நேரலை அல்ல. அவசரத்திற்கு 1990 ஐ அழைக்கவும்.';
 
   @override
-  String get emergencyBatch43 => 'நேரலை';
+  String get emergencyBatch43 => 'மாதிரி';
 
   @override
   String get emergencyBatch44 => 'ஆம்புலன்ஸ்  •  WP ABC 1234';
@@ -2236,4 +2236,28 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get pediatricFinal62 =>
       'மாதிரி மட்டுமே. கோரிக்கைகள் தரவுத்தளத்தில் சேமிக்கப்படும்; மருந்தகத்திற்கோ சுகாதார வழங்குநருக்கோ அனுப்பப்படாது. கற்பனைத் தகவல்களை மட்டும் பயன்படுத்தவும். தகுதியுள்ள சுகாதார நிபுணரின் அறிவுறுத்தலின்படி மட்டுமே மருந்துகளைப் பயன்படுத்தவும்.';
+
+  @override
+  String get cleanupNavRequests => 'கோரிக்கைகள்';
+
+  @override
+  String get cleanupPhone => 'சரியான தொலைபேசி எண்ணை உள்ளிடவும்';
+
+  @override
+  String get cleanupPediatrician => 'குழந்தை மருத்துவர்';
+
+  @override
+  String get cleanupHomeVisit => 'வீட்டு வருகை';
+
+  @override
+  String get cleanupChildCare => 'குழந்தைப் பராமரிப்பு';
+
+  @override
+  String get cleanupSinhala => 'சிங்களம்';
+
+  @override
+  String get cleanupTamil => 'தமிழ்';
+
+  @override
+  String get cleanupEnglish => 'ஆங்கிலம்';
 }

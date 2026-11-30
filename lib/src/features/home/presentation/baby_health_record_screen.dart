@@ -428,11 +428,11 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                const Icon(Icons.folder_open, size: 50, color: Colors.grey),
+                const Icon(Icons.folder_open, size: 50, color: Colors.black54),
                 const SizedBox(height: 10),
                 Text(
                   l10n.babyRecordFinal20,
-                  style: const TextStyle(color: Colors.grey),
+                  style: const TextStyle(color: Colors.black54),
                 ),
               ],
             ),
@@ -498,7 +498,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
                         '${l10n.babyRecordFinal27}: $recordedText',
                         style: const TextStyle(
                           fontSize: 11,
-                          color: Colors.grey,
+                          color: Colors.black54,
                         ),
                       ),
 
@@ -791,7 +791,7 @@ class _BabyHealthRecordFormState extends State<_BabyHealthRecordForm> {
             Text(
               l10n.babyRecordFinal45,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.grey),
+              style: const TextStyle(color: Colors.black54),
             ),
           ],
         ),

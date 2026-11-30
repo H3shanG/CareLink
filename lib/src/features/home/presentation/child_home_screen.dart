@@ -308,7 +308,7 @@ class ChildHomeScreen extends StatelessWidget {
           ),
           BottomNavigationBarItem(
             icon: const Icon(Icons.assignment_outlined),
-            label: l10n.homeRequests,
+            label: l10n.cleanupNavRequests,
           ),
           BottomNavigationBarItem(
             icon: const Icon(Icons.message_outlined),

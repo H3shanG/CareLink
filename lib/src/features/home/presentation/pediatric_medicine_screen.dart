@@ -605,7 +605,7 @@ class _PediatricMedicineFormState extends State<_PediatricMedicineForm> {
 
                 textAlign: TextAlign.center,
 
-                style: const TextStyle(color: Colors.grey, fontSize: 12),
+                style: const TextStyle(color: Colors.black54, fontSize: 12),
               ),
             ],
           ),

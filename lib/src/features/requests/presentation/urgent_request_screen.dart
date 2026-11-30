@@ -94,6 +94,10 @@ void _submitRequest() {
             (value == null || value.trim().isEmpty)) {
           return AppLocalizations.of(context)!.requestsBatch21;
         }
+        if (keyboardType == TextInputType.phone && value != null &&
+            !RegExp(r'^(?:0[0-9]{9}|\+94[0-9]{9})$').hasMatch(value.trim().replaceAll(RegExp(r'[ -]'), ''))) {
+          return AppLocalizations.of(context)!.cleanupPhone;
+        }
         return null;
       },
     );

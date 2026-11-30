@@ -1385,13 +1385,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emergencyBatch40 => 'National Hospital\nColombo';
 
   @override
-  String get emergencyBatch41 => 'Ambulance on the way';
+  String get emergencyBatch41 => 'Demo ambulance';
 
   @override
-  String get emergencyBatch42 => '5 min away';
+  String get emergencyBatch42 => 'Not live. For emergencies call 1990.';
 
   @override
-  String get emergencyBatch43 => 'Live';
+  String get emergencyBatch43 => 'Demo';
 
   @override
   String get emergencyBatch44 => 'Ambulance  •  WP ABC 1234';
@@ -2195,4 +2195,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pediatricFinal62 =>
       'Demo only. Requests are saved to the database but are not sent to a pharmacy or healthcare provider. Use fictional information only. Use medicines only as directed by a qualified healthcare professional.';
+
+  @override
+  String get cleanupNavRequests => 'Requests';
+
+  @override
+  String get cleanupPhone => 'Enter a valid phone number';
+
+  @override
+  String get cleanupPediatrician => 'Pediatrician';
+
+  @override
+  String get cleanupHomeVisit => 'Home Visit';
+
+  @override
+  String get cleanupChildCare => 'Child Care';
+
+  @override
+  String get cleanupSinhala => 'Sinhala';
+
+  @override
+  String get cleanupTamil => 'Tamil';
+
+  @override
+  String get cleanupEnglish => 'English';
 }

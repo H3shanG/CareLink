@@ -550,9 +550,9 @@
   "emergencyBatch38": "Save Changes",
   "emergencyBatch39": "Cancel Editing",
   "emergencyBatch40": "National Hospital\nColombo",
-  "emergencyBatch41": "Ambulance on the way",
-  "emergencyBatch42": "5 min away",
-  "emergencyBatch43": "Live",
+  "emergencyBatch41": "Demo ambulance",
+  "emergencyBatch42": "Not live. For emergencies call 1990.",
+  "emergencyBatch43": "Demo",
   "emergencyBatch44": "Ambulance  •  WP ABC 1234",
   "emergencyBatch45": "Call",
   "emergencyBatch46": "Message",
@@ -833,5 +833,13 @@
   "pediatricFinal59": "Enter details from an existing prescription",
   "pediatricFinal60": "Notes are too long",
   "pediatricFinal61": "Medicine Request History",
-  "pediatricFinal62": "Demo only. Requests are saved to the database but are not sent to a pharmacy or healthcare provider. Use fictional information only. Use medicines only as directed by a qualified healthcare professional."
+  "pediatricFinal62": "Demo only. Requests are saved to the database but are not sent to a pharmacy or healthcare provider. Use fictional information only. Use medicines only as directed by a qualified healthcare professional.",
+  "cleanupNavRequests": "Requests",
+  "cleanupPhone": "Enter a valid phone number",
+  "cleanupPediatrician": "Pediatrician",
+  "cleanupHomeVisit": "Home Visit",
+  "cleanupChildCare": "Child Care",
+  "cleanupSinhala": "Sinhala",
+  "cleanupTamil": "Tamil",
+  "cleanupEnglish": "English"
 }

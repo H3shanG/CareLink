@@ -2731,19 +2731,19 @@ abstract class AppLocalizations {
   /// No description provided for @emergencyBatch41.
   ///
   /// In en, this message translates to:
-  /// **'Ambulance on the way'**
+  /// **'Demo ambulance'**
   String get emergencyBatch41;
 
   /// No description provided for @emergencyBatch42.
   ///
   /// In en, this message translates to:
-  /// **'5 min away'**
+  /// **'Not live. For emergencies call 1990.'**
   String get emergencyBatch42;
 
   /// No description provided for @emergencyBatch43.
   ///
   /// In en, this message translates to:
-  /// **'Live'**
+  /// **'Demo'**
   String get emergencyBatch43;
 
   /// No description provided for @emergencyBatch44.
@@ -4305,6 +4305,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Demo only. Requests are saved to the database but are not sent to a pharmacy or healthcare provider. Use fictional information only. Use medicines only as directed by a qualified healthcare professional.'**
   String get pediatricFinal62;
+
+  /// No description provided for @cleanupNavRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get cleanupNavRequests;
+
+  /// No description provided for @cleanupPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number'**
+  String get cleanupPhone;
+
+  /// No description provided for @cleanupPediatrician.
+  ///
+  /// In en, this message translates to:
+  /// **'Pediatrician'**
+  String get cleanupPediatrician;
+
+  /// No description provided for @cleanupHomeVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Visit'**
+  String get cleanupHomeVisit;
+
+  /// No description provided for @cleanupChildCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Child Care'**
+  String get cleanupChildCare;
+
+  /// No description provided for @cleanupSinhala.
+  ///
+  /// In en, this message translates to:
+  /// **'Sinhala'**
+  String get cleanupSinhala;
+
+  /// No description provided for @cleanupTamil.
+  ///
+  /// In en, this message translates to:
+  /// **'Tamil'**
+  String get cleanupTamil;
+
+  /// No description provided for @cleanupEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get cleanupEnglish;
 }
 
 class _AppLocalizationsDelegate

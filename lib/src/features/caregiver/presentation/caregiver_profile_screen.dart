@@ -72,7 +72,7 @@ class CaregiverProfileScreen extends StatelessWidget {
           Text(AppLocalizations.of(context)!.bookingBatch64,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
-          Text(caregiver.languages.join(', ')),
+          Text(caregiver.languages.map((language) => bookingLabel(context, language)).join(', ')),
         ],
       ),
       bottomNavigationBar: SafeArea(
