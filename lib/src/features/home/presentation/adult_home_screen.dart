@@ -38,6 +38,7 @@ class _Service {
 class _AdultHomeScreenState extends State<AdultHomeScreen> {
   int _navIndex = 0;
 
+  String _searchQuery = '';
   final List<_Service> _services = const [
     _Service(
       'Blood\nDonation',
@@ -153,6 +154,11 @@ onPressed: () {
 
   Widget _buildSearchBar() {
     return TextField(
+onChanged: (value) {
+  setState(() {
+    _searchQuery = value;
+  });
+},
       decoration: InputDecoration(
         hintText: 'Search services, providers...',
         hintStyle: const TextStyle(
@@ -270,10 +276,24 @@ onPressed: () {
   }
 
   Widget _buildServiceGrid() {
+final query = _searchQuery.trim().toLowerCase();
+
+final filteredServices = _services.where((service) {
+  final label = service.label.replaceAll('\n', ' ').toLowerCase();
+  return label.contains(query);
+}).toList();
+if (filteredServices.isEmpty) {
+  return const Padding(
+    padding: EdgeInsets.symmetric(vertical: 24),
+    child: Center(
+      child: Text('No services found'),
+    ),
+  );
+}
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: _services.length,
+itemCount: filteredServices.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
         mainAxisSpacing: 12,
@@ -281,8 +301,8 @@ onPressed: () {
         childAspectRatio: 0.95,
       ),
       itemBuilder: (context, i) {
-        final s = _services[i];
-        return InkWell(
+        final s = filteredServices[i];        
+return InkWell(
           onTap: () => _open(s.route),
           borderRadius: BorderRadius.circular(14),
           child: Container(
