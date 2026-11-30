@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../data/urgent_request_store.dart';
@@ -24,23 +25,23 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
     });
 
     ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Demo request cancelled')));
+        .showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.requestsBatch10)));
   }
 
   Future<void> _deleteRequest(Map<String, String> request) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Request'),
-        content: const Text('Are you sure you want to delete this request?'),
+        title: Text(AppLocalizations.of(context)!.childCareBatch11),
+        content: Text(AppLocalizations.of(context)!.childCareBatch12),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('No'),
+            child: Text(AppLocalizations.of(context)!.bookingBatch19),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(AppLocalizations.of(context)!.childCareBatch14, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -52,7 +53,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
       });
 
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Request deleted')));
+          .showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.requestsBatch11)));
     }
   }
 
@@ -63,11 +64,11 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FA),
       appBar: AppBar(
-        title: const Text('My Requests'),
+        title: Text(AppLocalizations.of(context)!.homeRequests),
         backgroundColor: Colors.white,
       ),
       body: requests.isEmpty
-          ? const Center(
+          ? Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -78,11 +79,11 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                   ),
                   SizedBox(height: 16),
                   Text(
-                    'No Requests Yet',
+                    AppLocalizations.of(context)!.requestsBatch12,
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 8),
-                  Text('Your submitted requests will appear here.'),
+                  Text(AppLocalizations.of(context)!.requestsBatch13),
                 ],
               ),
             )
@@ -112,7 +113,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                             const SizedBox(width: 10),
                             Expanded(
                               child: Text(
-                                request['service'] ?? '',
+                                (switch ((request['service'] ?? '')) { 'Emergency Transport' => AppLocalizations.of(context)!.emergencyBatch1, 'Urgent Caregiver' => AppLocalizations.of(context)!.requestsBatch19, 'Blood Donation' => AppLocalizations.of(context)!.donationBatch15, 'Medicine & Pharmacy' => AppLocalizations.of(context)!.pharmacyBatch23, 'Medical Equipment' => AppLocalizations.of(context)!.homeEquipment, _ => (request['service'] ?? '') }),
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -123,16 +124,16 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                         ),
                         const Divider(height: 24),
 
-                        Text('Patient: ${request['patientName']}'),
+                        Text('${AppLocalizations.of(context)!.requestsBatch14}: ${request['patientName']}'),
                         const SizedBox(height: 8),
 
-                        Text('Contact: ${request['phone']}'),
+                        Text('${AppLocalizations.of(context)!.requestsBatch15}: ${request['phone']}'),
                         const SizedBox(height: 8),
 
-                        Text('Location: ${request['location']}'),
+                        Text('${AppLocalizations.of(context)!.requestsBatch16}: ${request['location']}'),
                         const SizedBox(height: 8),
 
-                        Text('Details: ${request['details']}'),
+                        Text('${AppLocalizations.of(context)!.requestsBatch17}: ${request['details']}'),
                         const SizedBox(height: 12),
 
                         Container(
@@ -145,7 +146,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
-                            request['status'] ?? 'Demo Only',
+                            (switch ((request['status'] ?? 'Demo Only')) { 'Demo Only' => AppLocalizations.of(context)!.requestsBatch18, 'Cancelled' => AppLocalizations.of(context)!.bookingBatch15, _ => (request['status'] ?? 'Demo Only') }),
                             style: TextStyle(
                               color: Colors.orange.shade900,
                               fontWeight: FontWeight.bold,
@@ -163,7 +164,7 @@ class _MyRequestsScreenState extends State<MyRequestsScreen> {
                                   minimumSize: const Size(100, 44),
                                 ),
                                 onPressed: () => _cancelRequest(request),
-                                child: const Text('Cancel'),
+                                child: Text(AppLocalizations.of(context)!.childCareBatch13),
                               ),
 
                             const SizedBox(width: 10),

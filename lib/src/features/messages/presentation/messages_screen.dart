@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../data/message_store.dart';
@@ -17,14 +18,14 @@ class _MessagesScreenState extends State<MessagesScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FA),
       appBar: AppBar(
-        title: const Text('Messages'),
+        title: Text(AppLocalizations.of(context)!.homeMessages),
         backgroundColor: Colors.white,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'Demo Conversations',
+          Text(
+            AppLocalizations.of(context)!.requestsBatch1,
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
@@ -32,7 +33,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
           _buildConversation(
             context,
             'CareLink Support',
-            'Support conversation',
+            AppLocalizations.of(context)!.requestsBatch3,
             Icons.support_agent,
             Colors.blue,
           ),
@@ -40,7 +41,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
           _buildConversation(
             context,
             'Caregiver',
-            'Caregiver conversation',
+            AppLocalizations.of(context)!.requestsBatch4,
             Icons.person_outline,
             Colors.green,
           ),
@@ -48,7 +49,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
           _buildConversation(
             context,
             'Medical Services',
-            'Medical service conversation',
+            AppLocalizations.of(context)!.requestsBatch6,
             Icons.medical_services_outlined,
             Colors.red,
           ),
@@ -75,7 +76,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
           backgroundColor: color.withValues(alpha: 0.1),
           child: Icon(icon, color: color),
         ),
-        title: Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(switch (name) { 'CareLink Support' => AppLocalizations.of(context)!.requestsBatch2, 'Caregiver' => AppLocalizations.of(context)!.bookingBatch10, 'Medical Services' => AppLocalizations.of(context)!.requestsBatch5, _ => name }, style: const TextStyle(fontWeight: FontWeight.bold)),
         subtitle: Text(
           MessageStore.getMessages(name).isEmpty
               ? message

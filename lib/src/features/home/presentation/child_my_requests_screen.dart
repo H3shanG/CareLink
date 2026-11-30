@@ -1,3 +1,4 @@
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -26,11 +27,11 @@ class ChildMyRequestsScreen extends StatelessWidget {
           return Scaffold(
             backgroundColor: const Color(0xFFF9FAFC),
             appBar: AppBar(
-              title: const Text('My Requests'),
+              title: Text(AppLocalizations.of(context)!.homeRequests),
               backgroundColor: Colors.white,
             ),
-            body: const Center(
-              child: Text('Please log in to view your requests.'),
+            body: Center(
+              child: Text(AppLocalizations.of(context)!.requestsBatch29),
             ),
           );
         }
@@ -110,7 +111,7 @@ class _ChildMyRequestsContentState extends State<_ChildMyRequestsContent> {
     }
 
     if (value == null) {
-      return 'Not available';
+      return AppLocalizations.of(context)!.bookingBatch33;
     }
 
     return value.toString();
@@ -176,55 +177,55 @@ class _ChildMyRequestsContentState extends State<_ChildMyRequestsContent> {
     switch (key) {
       case 'name':
       case 'childName':
-        return 'Child Name';
+        return AppLocalizations.of(context)!.childCareBatch25;
 
       case 'age':
-        return 'Age';
+        return AppLocalizations.of(context)!.donationBatch58;
 
       case 'symptoms':
-        return 'Symptoms';
+        return AppLocalizations.of(context)!.requestsBatch30;
 
       case 'medicine':
-        return 'Medicine';
+        return AppLocalizations.of(context)!.requestsBatch31;
 
       case 'notes':
-        return 'Notes';
+        return AppLocalizations.of(context)!.requestsBatch32;
 
       case 'equipment':
-        return 'Equipment';
+        return AppLocalizations.of(context)!.requestsBatch33;
 
       case 'duration':
-        return 'Duration (Days)';
+        return AppLocalizations.of(context)!.requestsBatch34;
 
       case 'address':
-        return 'Address';
+        return AppLocalizations.of(context)!.rentalBatch59;
 
       case 'doctor':
-        return 'Doctor';
+        return AppLocalizations.of(context)!.requestsBatch35;
 
       case 'appointmentAt':
-        return 'Requested Appointment';
+        return AppLocalizations.of(context)!.requestsBatch36;
 
       case 'appointmentDate':
-        return 'Appointment Date';
+        return AppLocalizations.of(context)!.requestsBatch37;
 
       case 'appointmentTime':
-        return 'Appointment Time';
+        return AppLocalizations.of(context)!.requestsBatch38;
 
       case 'location':
-        return 'Pickup Location';
+        return AppLocalizations.of(context)!.emergencyBatch30;
 
       case 'contact':
-        return 'Contact Number';
+        return AppLocalizations.of(context)!.emergencyBatch33;
 
       case 'details':
-        return 'Emergency Details';
+        return AppLocalizations.of(context)!.requestsBatch39;
 
       case 'status':
-        return 'Status';
+        return AppLocalizations.of(context)!.rentalBatch60;
 
       case 'date':
-        return 'Submitted';
+        return AppLocalizations.of(context)!.requestsBatch40;
 
       default:
         return key;
@@ -236,7 +237,7 @@ class _ChildMyRequestsContentState extends State<_ChildMyRequestsContent> {
   // ==========================================
 
   Widget _buildEmptyState() {
-    return const Center(
+    return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -245,13 +246,13 @@ class _ChildMyRequestsContentState extends State<_ChildMyRequestsContent> {
           SizedBox(height: 16),
 
           Text(
-            'No Requests Yet',
+            AppLocalizations.of(context)!.requestsBatch12,
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
 
           SizedBox(height: 8),
 
-          Text('Your child care requests will appear here.'),
+          Text(AppLocalizations.of(context)!.requestsBatch41),
         ],
       ),
     );
@@ -276,7 +277,7 @@ class _ChildMyRequestsContentState extends State<_ChildMyRequestsContent> {
 
           children: [
             Text(
-              groupName,
+              switch (groupName) { 'Sick Child Care' => AppLocalizations.of(context)!.childCareBatch1, 'Pediatric Medicine' => AppLocalizations.of(context)!.homePediatricMedicine, 'Baby Equipment Rental' => AppLocalizations.of(context)!.rentalBatch19, 'Pediatrician Appointment' => AppLocalizations.of(context)!.requestsBatch47, 'Emergency Transport' => AppLocalizations.of(context)!.emergencyBatch1, _ => groupName },
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
@@ -292,17 +293,16 @@ class _ChildMyRequestsContentState extends State<_ChildMyRequestsContent> {
 
                 child: Text(
                   '${_formatLabel(entry.key)}: '
-                  '${entry.value}',
+                  '${entry.key == 'status' ? (switch (entry.value) { 'Pending' => AppLocalizations.of(context)!.childCareBatch36, 'In Progress' => AppLocalizations.of(context)!.childCareBatch37, 'Completed' => AppLocalizations.of(context)!.childCareBatch38, 'Cancelled' => AppLocalizations.of(context)!.bookingBatch15, 'Demo Only' => AppLocalizations.of(context)!.requestsBatch18, _ => entry.value }) : entry.value}',
                 ),
               ),
 
             if (groupName == 'Emergency Transport')
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(top: 8),
 
                 child: Text(
-                  'Demo only. No ambulance or emergency '
-                  'service has been contacted.',
+                  AppLocalizations.of(context)!.requestsBatch42,
 
                   style: TextStyle(color: Colors.red, fontSize: 12),
                 ),
@@ -337,8 +337,8 @@ class _ChildMyRequestsContentState extends State<_ChildMyRequestsContent> {
       children: [
         Text(
           isLoading || failedGroups.isNotEmpty
-              ? 'Loaded Requests: $totalRequests'
-              : 'Total Requests: $totalRequests',
+              ? '${AppLocalizations.of(context)!.requestsBatch43}: $totalRequests'
+              : '${AppLocalizations.of(context)!.requestsBatch44}: $totalRequests',
 
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
@@ -356,8 +356,7 @@ class _ChildMyRequestsContentState extends State<_ChildMyRequestsContent> {
             padding: const EdgeInsets.only(bottom: 16),
 
             child: Text(
-              'Unable to load: ${failedGroups.join(', ')}. '
-              'Check your connection and Firebase permissions.',
+              '${AppLocalizations.of(context)!.requestsBatch45}: ${failedGroups.map((group) => switch (group) { 'Sick Child Care' => AppLocalizations.of(context)!.childCareBatch1, 'Pediatric Medicine' => AppLocalizations.of(context)!.homePediatricMedicine, 'Baby Equipment Rental' => AppLocalizations.of(context)!.rentalBatch19, 'Pediatrician Appointment' => AppLocalizations.of(context)!.requestsBatch47, 'Emergency Transport' => AppLocalizations.of(context)!.emergencyBatch1, _ => group }).join(', ')}. ${AppLocalizations.of(context)!.requestsBatch46}',
 
               style: const TextStyle(color: Colors.red),
             ),
@@ -423,7 +422,7 @@ class _ChildMyRequestsContentState extends State<_ChildMyRequestsContent> {
       backgroundColor: const Color(0xFFF9FAFC),
 
       appBar: AppBar(
-        title: const Text('My Requests'),
+        title: Text(AppLocalizations.of(context)!.homeRequests),
         backgroundColor: Colors.white,
       ),
 

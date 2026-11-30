@@ -1,4 +1,4 @@
-
+import 'package:carelink/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import '../data/urgent_request_store.dart';
 
@@ -48,9 +48,9 @@ void _submitRequest() {
   });
 
   ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(
+    SnackBar(
       content: Text(
-        'Demo request saved locally. No request was dispatched.',
+        AppLocalizations.of(context)!.requestsBatch20,
       ),
       backgroundColor: Colors.green,
     ),
@@ -92,7 +92,7 @@ void _submitRequest() {
       validator: (value) {
         if (required &&
             (value == null || value.trim().isEmpty)) {
-          return 'Please enter $label';
+          return AppLocalizations.of(context)!.requestsBatch21;
         }
         return null;
       },
@@ -104,7 +104,7 @@ void _submitRequest() {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text('Urgent Help Request'),
+        title: Text(AppLocalizations.of(context)!.requestsBatch22),
         backgroundColor: const Color(0xFFFFE7EA),
       ),
       body: SingleChildScrollView(
@@ -122,8 +122,8 @@ void _submitRequest() {
 
               const SizedBox(height: 12),
 
-              const Text(
-                'Request Urgent Assistance',
+              Text(
+                AppLocalizations.of(context)!.requestsBatch23,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 22,
@@ -139,10 +139,8 @@ void _submitRequest() {
                   color: Colors.red.shade50,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Text(
-                  'Demo only. This form does not contact '
-                  'emergency services. For a real medical '
-                  'emergency, call 1990.',
+                child: Text(
+                  AppLocalizations.of(context)!.requestsBatch24,
                   style: TextStyle(color: Colors.red),
                 ),
               ),
@@ -153,7 +151,7 @@ void _submitRequest() {
                 initialValue: _selectedService,
                 isExpanded: true,
                 decoration: InputDecoration(
-                  labelText: 'Select Service',
+                  labelText: AppLocalizations.of(context)!.requestsBatch25,
                   prefixIcon: const Icon(Icons.medical_services),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -162,7 +160,7 @@ void _submitRequest() {
                 items: _services.map((service) {
                   return DropdownMenuItem(
                     value: service,
-                    child: Text(service),
+                    child: Text(switch (service) { 'Emergency Transport' => AppLocalizations.of(context)!.emergencyBatch1, 'Urgent Caregiver' => AppLocalizations.of(context)!.requestsBatch19, 'Blood Donation' => AppLocalizations.of(context)!.donationBatch15, 'Medicine & Pharmacy' => AppLocalizations.of(context)!.pharmacyBatch23, 'Medical Equipment' => AppLocalizations.of(context)!.homeEquipment, _ => service }),
                   );
                 }).toList(),
                 onChanged: (value) {
@@ -172,7 +170,7 @@ void _submitRequest() {
                 },
                 validator: (value) {
                   if (value == null) {
-                    return 'Please select a service';
+                    return AppLocalizations.of(context)!.requestsBatch26;
                   }
                   return null;
                 },
@@ -182,7 +180,7 @@ void _submitRequest() {
 
               _buildField(
                 _nameController,
-                'Patient Name',
+                AppLocalizations.of(context)!.requestsBatch27,
                 Icons.person_outline,
               ),
 
@@ -190,7 +188,7 @@ void _submitRequest() {
 
               _buildField(
                 _phoneController,
-                'Contact Number',
+                AppLocalizations.of(context)!.emergencyBatch33,
                 Icons.phone_outlined,
                 keyboardType: TextInputType.phone,
               ),
@@ -199,7 +197,7 @@ void _submitRequest() {
 
               _buildField(
                 _locationController,
-                'Location',
+                AppLocalizations.of(context)!.requestsBatch16,
                 Icons.location_on_outlined,
               ),
 
@@ -207,7 +205,7 @@ void _submitRequest() {
 
               _buildField(
                 _detailsController,
-                'Additional Details',
+                AppLocalizations.of(context)!.requestsBatch28,
                 Icons.description_outlined,
                 maxLines: 4,
                 required: false,
@@ -225,8 +223,8 @@ void _submitRequest() {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: const Text(
-                  'Submit Request',
+                child: Text(
+                  AppLocalizations.of(context)!.childCareBatch33,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,

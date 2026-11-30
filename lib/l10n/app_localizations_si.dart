@@ -1715,4 +1715,148 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get childCareBatch38 => 'සම්පූර්ණයි';
+
+  @override
+  String get requestsBatch1 => 'ආදර්ශ සංවාද';
+
+  @override
+  String get requestsBatch2 => 'CareLink සහාය';
+
+  @override
+  String get requestsBatch3 => 'සහාය සංවාදය';
+
+  @override
+  String get requestsBatch4 => 'රැකවරණ සංවාදය';
+
+  @override
+  String get requestsBatch5 => 'වෛද්‍ය සේවා';
+
+  @override
+  String get requestsBatch6 => 'වෛද්‍ය සේවා සංවාදය';
+
+  @override
+  String get requestsBatch7 => 'ආදර්ශ සංවාදයකි. පණිවිඩ උපාංගයේ පමණක් ගබඩා වේ.';
+
+  @override
+  String get requestsBatch8 => 'සංවාදයක් ආරම්භ කරන්න';
+
+  @override
+  String get requestsBatch9 => 'පණිවිඩයක් ලියන්න...';
+
+  @override
+  String get requestsBatch10 => 'ආදර්ශ ඉල්ලීම අවලංගු කරන ලදී';
+
+  @override
+  String get requestsBatch11 => 'ඉල්ලීම මකා දමන ලදී';
+
+  @override
+  String get requestsBatch12 => 'තවම ඉල්ලීම් නැත';
+
+  @override
+  String get requestsBatch13 => 'ඔබ යොමු කළ ඉල්ලීම් මෙහි පෙන්වනු ඇත.';
+
+  @override
+  String get requestsBatch14 => 'රෝගියා';
+
+  @override
+  String get requestsBatch15 => 'සම්බන්ධතා අංකය';
+
+  @override
+  String get requestsBatch16 => 'ස්ථානය';
+
+  @override
+  String get requestsBatch17 => 'විස්තර';
+
+  @override
+  String get requestsBatch18 => 'ආදර්ශයක් පමණි';
+
+  @override
+  String get requestsBatch19 => 'හදිසි රැකවරණ සේවාව';
+
+  @override
+  String get requestsBatch20 =>
+      'ආදර්ශ ඉල්ලීම උපාංගයේ සුරකින ලදී. කිසිදු ඉල්ලීමක් යවා නැත.';
+
+  @override
+  String get requestsBatch21 => 'මෙම ක්ෂේත්‍රය පුරවන්න';
+
+  @override
+  String get requestsBatch22 => 'හදිසි සහාය ඉල්ලීම';
+
+  @override
+  String get requestsBatch23 => 'හදිසි සහාය ඉල්ලන්න';
+
+  @override
+  String get requestsBatch24 =>
+      'ආදර්ශයක් පමණි. මෙම පෝරමය හදිසි සේවා සම්බන්ධ නොකරයි. සැබෑ වෛද්‍ය හදිසි අවස්ථාවක 1990 අමතන්න.';
+
+  @override
+  String get requestsBatch25 => 'සේවාව තෝරන්න';
+
+  @override
+  String get requestsBatch26 => 'සේවාවක් තෝරන්න';
+
+  @override
+  String get requestsBatch27 => 'රෝගියාගේ නම';
+
+  @override
+  String get requestsBatch28 => 'අමතර විස්තර';
+
+  @override
+  String get requestsBatch29 => 'ඔබගේ ඉල්ලීම් බැලීමට පිවිසෙන්න.';
+
+  @override
+  String get requestsBatch30 => 'රෝග ලක්ෂණ';
+
+  @override
+  String get requestsBatch31 => 'ඖෂධ';
+
+  @override
+  String get requestsBatch32 => 'සටහන්';
+
+  @override
+  String get requestsBatch33 => 'උපකරණ';
+
+  @override
+  String get requestsBatch34 => 'කාලය (දින)';
+
+  @override
+  String get requestsBatch35 => 'වෛද්‍යවරයා';
+
+  @override
+  String get requestsBatch36 => 'ඉල්ලූ හමුව';
+
+  @override
+  String get requestsBatch37 => 'හමුවේ දිනය';
+
+  @override
+  String get requestsBatch38 => 'හමුවේ වේලාව';
+
+  @override
+  String get requestsBatch39 => 'හදිසි අවස්ථාවේ විස්තර';
+
+  @override
+  String get requestsBatch40 => 'යොමු කළ දිනය';
+
+  @override
+  String get requestsBatch41 => 'ඔබගේ ළමා රැකවරණ ඉල්ලීම් මෙහි පෙන්වනු ඇත.';
+
+  @override
+  String get requestsBatch42 =>
+      'ආදර්ශයක් පමණි. ගිලන් රථයක් හෝ හදිසි සේවාවක් සම්බන්ධ කර නැත.';
+
+  @override
+  String get requestsBatch43 => 'පූරණය වූ ඉල්ලීම්';
+
+  @override
+  String get requestsBatch44 => 'මුළු ඉල්ලීම්';
+
+  @override
+  String get requestsBatch45 => 'පූරණය කළ නොහැක';
+
+  @override
+  String get requestsBatch46 => 'සම්බන්ධතාවය සහ Firebase අවසර පරීක්ෂා කරන්න.';
+
+  @override
+  String get requestsBatch47 => 'ළමා වෛද්‍ය හමුව';
 }

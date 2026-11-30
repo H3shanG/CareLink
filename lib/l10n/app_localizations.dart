@@ -3381,6 +3381,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Completed'**
   String get childCareBatch38;
+
+  /// No description provided for @requestsBatch1.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Conversations'**
+  String get requestsBatch1;
+
+  /// No description provided for @requestsBatch2.
+  ///
+  /// In en, this message translates to:
+  /// **'CareLink Support'**
+  String get requestsBatch2;
+
+  /// No description provided for @requestsBatch3.
+  ///
+  /// In en, this message translates to:
+  /// **'Support conversation'**
+  String get requestsBatch3;
+
+  /// No description provided for @requestsBatch4.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver conversation'**
+  String get requestsBatch4;
+
+  /// No description provided for @requestsBatch5.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Services'**
+  String get requestsBatch5;
+
+  /// No description provided for @requestsBatch6.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical service conversation'**
+  String get requestsBatch6;
+
+  /// No description provided for @requestsBatch7.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo chat. Messages are stored locally only.'**
+  String get requestsBatch7;
+
+  /// No description provided for @requestsBatch8.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a conversation'**
+  String get requestsBatch8;
+
+  /// No description provided for @requestsBatch9.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a message...'**
+  String get requestsBatch9;
+
+  /// No description provided for @requestsBatch10.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo request cancelled'**
+  String get requestsBatch10;
+
+  /// No description provided for @requestsBatch11.
+  ///
+  /// In en, this message translates to:
+  /// **'Request deleted'**
+  String get requestsBatch11;
+
+  /// No description provided for @requestsBatch12.
+  ///
+  /// In en, this message translates to:
+  /// **'No Requests Yet'**
+  String get requestsBatch12;
+
+  /// No description provided for @requestsBatch13.
+  ///
+  /// In en, this message translates to:
+  /// **'Your submitted requests will appear here.'**
+  String get requestsBatch13;
+
+  /// No description provided for @requestsBatch14.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get requestsBatch14;
+
+  /// No description provided for @requestsBatch15.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get requestsBatch15;
+
+  /// No description provided for @requestsBatch16.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get requestsBatch16;
+
+  /// No description provided for @requestsBatch17.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get requestsBatch17;
+
+  /// No description provided for @requestsBatch18.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Only'**
+  String get requestsBatch18;
+
+  /// No description provided for @requestsBatch19.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent Caregiver'**
+  String get requestsBatch19;
+
+  /// No description provided for @requestsBatch20.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo request saved locally. No request was dispatched.'**
+  String get requestsBatch20;
+
+  /// No description provided for @requestsBatch21.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete this field'**
+  String get requestsBatch21;
+
+  /// No description provided for @requestsBatch22.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent Help Request'**
+  String get requestsBatch22;
+
+  /// No description provided for @requestsBatch23.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Urgent Assistance'**
+  String get requestsBatch23;
+
+  /// No description provided for @requestsBatch24.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only. This form does not contact emergency services. For a real medical emergency, call 1990.'**
+  String get requestsBatch24;
+
+  /// No description provided for @requestsBatch25.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Service'**
+  String get requestsBatch25;
+
+  /// No description provided for @requestsBatch26.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a service'**
+  String get requestsBatch26;
+
+  /// No description provided for @requestsBatch27.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient Name'**
+  String get requestsBatch27;
+
+  /// No description provided for @requestsBatch28.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional Details'**
+  String get requestsBatch28;
+
+  /// No description provided for @requestsBatch29.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to view your requests.'**
+  String get requestsBatch29;
+
+  /// No description provided for @requestsBatch30.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get requestsBatch30;
+
+  /// No description provided for @requestsBatch31.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get requestsBatch31;
+
+  /// No description provided for @requestsBatch32.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get requestsBatch32;
+
+  /// No description provided for @requestsBatch33.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get requestsBatch33;
+
+  /// No description provided for @requestsBatch34.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration (Days)'**
+  String get requestsBatch34;
+
+  /// No description provided for @requestsBatch35.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get requestsBatch35;
+
+  /// No description provided for @requestsBatch36.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested Appointment'**
+  String get requestsBatch36;
+
+  /// No description provided for @requestsBatch37.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment Date'**
+  String get requestsBatch37;
+
+  /// No description provided for @requestsBatch38.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment Time'**
+  String get requestsBatch38;
+
+  /// No description provided for @requestsBatch39.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Details'**
+  String get requestsBatch39;
+
+  /// No description provided for @requestsBatch40.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get requestsBatch40;
+
+  /// No description provided for @requestsBatch41.
+  ///
+  /// In en, this message translates to:
+  /// **'Your child care requests will appear here.'**
+  String get requestsBatch41;
+
+  /// No description provided for @requestsBatch42.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo only. No ambulance or emergency service has been contacted.'**
+  String get requestsBatch42;
+
+  /// No description provided for @requestsBatch43.
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded Requests'**
+  String get requestsBatch43;
+
+  /// No description provided for @requestsBatch44.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Requests'**
+  String get requestsBatch44;
+
+  /// No description provided for @requestsBatch45.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load'**
+  String get requestsBatch45;
+
+  /// No description provided for @requestsBatch46.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and Firebase permissions.'**
+  String get requestsBatch46;
+
+  /// No description provided for @requestsBatch47.
+  ///
+  /// In en, this message translates to:
+  /// **'Pediatrician Appointment'**
+  String get requestsBatch47;
 }
 
 class _AppLocalizationsDelegate

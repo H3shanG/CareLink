@@ -1721,4 +1721,149 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get childCareBatch38 => 'Completed';
+
+  @override
+  String get requestsBatch1 => 'Demo Conversations';
+
+  @override
+  String get requestsBatch2 => 'CareLink Support';
+
+  @override
+  String get requestsBatch3 => 'Support conversation';
+
+  @override
+  String get requestsBatch4 => 'Caregiver conversation';
+
+  @override
+  String get requestsBatch5 => 'Medical Services';
+
+  @override
+  String get requestsBatch6 => 'Medical service conversation';
+
+  @override
+  String get requestsBatch7 => 'Demo chat. Messages are stored locally only.';
+
+  @override
+  String get requestsBatch8 => 'Start a conversation';
+
+  @override
+  String get requestsBatch9 => 'Type a message...';
+
+  @override
+  String get requestsBatch10 => 'Demo request cancelled';
+
+  @override
+  String get requestsBatch11 => 'Request deleted';
+
+  @override
+  String get requestsBatch12 => 'No Requests Yet';
+
+  @override
+  String get requestsBatch13 => 'Your submitted requests will appear here.';
+
+  @override
+  String get requestsBatch14 => 'Patient';
+
+  @override
+  String get requestsBatch15 => 'Contact';
+
+  @override
+  String get requestsBatch16 => 'Location';
+
+  @override
+  String get requestsBatch17 => 'Details';
+
+  @override
+  String get requestsBatch18 => 'Demo Only';
+
+  @override
+  String get requestsBatch19 => 'Urgent Caregiver';
+
+  @override
+  String get requestsBatch20 =>
+      'Demo request saved locally. No request was dispatched.';
+
+  @override
+  String get requestsBatch21 => 'Please complete this field';
+
+  @override
+  String get requestsBatch22 => 'Urgent Help Request';
+
+  @override
+  String get requestsBatch23 => 'Request Urgent Assistance';
+
+  @override
+  String get requestsBatch24 =>
+      'Demo only. This form does not contact emergency services. For a real medical emergency, call 1990.';
+
+  @override
+  String get requestsBatch25 => 'Select Service';
+
+  @override
+  String get requestsBatch26 => 'Please select a service';
+
+  @override
+  String get requestsBatch27 => 'Patient Name';
+
+  @override
+  String get requestsBatch28 => 'Additional Details';
+
+  @override
+  String get requestsBatch29 => 'Please log in to view your requests.';
+
+  @override
+  String get requestsBatch30 => 'Symptoms';
+
+  @override
+  String get requestsBatch31 => 'Medicine';
+
+  @override
+  String get requestsBatch32 => 'Notes';
+
+  @override
+  String get requestsBatch33 => 'Equipment';
+
+  @override
+  String get requestsBatch34 => 'Duration (Days)';
+
+  @override
+  String get requestsBatch35 => 'Doctor';
+
+  @override
+  String get requestsBatch36 => 'Requested Appointment';
+
+  @override
+  String get requestsBatch37 => 'Appointment Date';
+
+  @override
+  String get requestsBatch38 => 'Appointment Time';
+
+  @override
+  String get requestsBatch39 => 'Emergency Details';
+
+  @override
+  String get requestsBatch40 => 'Submitted';
+
+  @override
+  String get requestsBatch41 => 'Your child care requests will appear here.';
+
+  @override
+  String get requestsBatch42 =>
+      'Demo only. No ambulance or emergency service has been contacted.';
+
+  @override
+  String get requestsBatch43 => 'Loaded Requests';
+
+  @override
+  String get requestsBatch44 => 'Total Requests';
+
+  @override
+  String get requestsBatch45 => 'Unable to load';
+
+  @override
+  String get requestsBatch46 =>
+      'Check your connection and Firebase permissions.';
+
+  @override
+  String get requestsBatch47 => 'Pediatrician Appointment';
 }

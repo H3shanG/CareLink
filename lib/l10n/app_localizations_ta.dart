@@ -1749,4 +1749,152 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get childCareBatch38 => 'நிறைவடைந்தது';
+
+  @override
+  String get requestsBatch1 => 'மாதிரி உரையாடல்கள்';
+
+  @override
+  String get requestsBatch2 => 'CareLink ஆதரவு';
+
+  @override
+  String get requestsBatch3 => 'ஆதரவு உரையாடல்';
+
+  @override
+  String get requestsBatch4 => 'பராமரிப்பாளர் உரையாடல்';
+
+  @override
+  String get requestsBatch5 => 'மருத்துவ சேவைகள்';
+
+  @override
+  String get requestsBatch6 => 'மருத்துவ சேவை உரையாடல்';
+
+  @override
+  String get requestsBatch7 =>
+      'மாதிரி அரட்டை. செய்திகள் சாதனத்தில் மட்டுமே சேமிக்கப்படும்.';
+
+  @override
+  String get requestsBatch8 => 'உரையாடலைத் தொடங்குங்கள்';
+
+  @override
+  String get requestsBatch9 => 'செய்தியைத் தட்டச்சு செய்யவும்...';
+
+  @override
+  String get requestsBatch10 => 'மாதிரி கோரிக்கை ரத்து செய்யப்பட்டது';
+
+  @override
+  String get requestsBatch11 => 'கோரிக்கை நீக்கப்பட்டது';
+
+  @override
+  String get requestsBatch12 => 'இன்னும் கோரிக்கைகள் இல்லை';
+
+  @override
+  String get requestsBatch13 =>
+      'நீங்கள் சமர்ப்பித்த கோரிக்கைகள் இங்கே தோன்றும்.';
+
+  @override
+  String get requestsBatch14 => 'நோயாளி';
+
+  @override
+  String get requestsBatch15 => 'தொடர்பு எண்';
+
+  @override
+  String get requestsBatch16 => 'இடம்';
+
+  @override
+  String get requestsBatch17 => 'விவரங்கள்';
+
+  @override
+  String get requestsBatch18 => 'மாதிரி மட்டுமே';
+
+  @override
+  String get requestsBatch19 => 'அவசர பராமரிப்பாளர்';
+
+  @override
+  String get requestsBatch20 =>
+      'மாதிரி கோரிக்கை சாதனத்தில் சேமிக்கப்பட்டது. எந்தக் கோரிக்கையும் அனுப்பப்படவில்லை.';
+
+  @override
+  String get requestsBatch21 => 'இந்தப் புலத்தை நிரப்பவும்';
+
+  @override
+  String get requestsBatch22 => 'அவசர உதவிக் கோரிக்கை';
+
+  @override
+  String get requestsBatch23 => 'அவசர உதவியைக் கோருங்கள்';
+
+  @override
+  String get requestsBatch24 =>
+      'மாதிரி மட்டுமே. இந்தப் படிவம் அவசர சேவைகளைத் தொடர்புகொள்ளாது. உண்மையான மருத்துவ அவசரநிலையில் 1990 ஐ அழைக்கவும்.';
+
+  @override
+  String get requestsBatch25 => 'சேவையைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get requestsBatch26 => 'ஒரு சேவையைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get requestsBatch27 => 'நோயாளியின் பெயர்';
+
+  @override
+  String get requestsBatch28 => 'கூடுதல் விவரங்கள்';
+
+  @override
+  String get requestsBatch29 => 'உங்கள் கோரிக்கைகளைப் பார்க்க உள்நுழையவும்.';
+
+  @override
+  String get requestsBatch30 => 'அறிகுறிகள்';
+
+  @override
+  String get requestsBatch31 => 'மருந்து';
+
+  @override
+  String get requestsBatch32 => 'குறிப்புகள்';
+
+  @override
+  String get requestsBatch33 => 'உபகரணங்கள்';
+
+  @override
+  String get requestsBatch34 => 'கால அளவு (நாட்கள்)';
+
+  @override
+  String get requestsBatch35 => 'மருத்துவர்';
+
+  @override
+  String get requestsBatch36 => 'கோரப்பட்ட சந்திப்பு';
+
+  @override
+  String get requestsBatch37 => 'சந்திப்பு தேதி';
+
+  @override
+  String get requestsBatch38 => 'சந்திப்பு நேரம்';
+
+  @override
+  String get requestsBatch39 => 'அவசரநிலை விவரங்கள்';
+
+  @override
+  String get requestsBatch40 => 'சமர்ப்பிக்கப்பட்டது';
+
+  @override
+  String get requestsBatch41 =>
+      'உங்கள் குழந்தைப் பராமரிப்புக் கோரிக்கைகள் இங்கே தோன்றும்.';
+
+  @override
+  String get requestsBatch42 =>
+      'மாதிரி மட்டுமே. ஆம்புலன்ஸ் அல்லது அவசர சேவை தொடர்புகொள்ளப்படவில்லை.';
+
+  @override
+  String get requestsBatch43 => 'ஏற்றப்பட்ட கோரிக்கைகள்';
+
+  @override
+  String get requestsBatch44 => 'மொத்த கோரிக்கைகள்';
+
+  @override
+  String get requestsBatch45 => 'ஏற்ற முடியவில்லை';
+
+  @override
+  String get requestsBatch46 =>
+      'இணைப்பையும் Firebase அனுமதிகளையும் சரிபார்க்கவும்.';
+
+  @override
+  String get requestsBatch47 => 'குழந்தை மருத்துவர் சந்திப்பு';
 }
