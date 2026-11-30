@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../../core/routes/route_names.dart';
 import 'child_my_requests_screen.dart';
@@ -20,6 +20,96 @@ class ChildHomeScreen extends StatefulWidget {
 
 class _ChildHomeScreenState extends State<ChildHomeScreen> {
   String _searchQuery = '';
+  void _showAllServices(BuildContext context) {
+    final services = <Map<String, dynamic>>[
+      {
+        'title': 'Sick Child Care',
+        'icon': Icons.medical_services_outlined,
+        'color': Colors.pink,
+        'screen': const SickChildCareScreen(),
+      },
+      {
+        'title': 'Baby Health Record',
+        'icon': Icons.description_outlined,
+        'color': Colors.teal,
+        'screen': const BabyHealthRecordScreen(),
+      },
+      {
+        'title': 'Pediatric Medicine',
+        'icon': Icons.medication,
+        'color': Colors.purple,
+        'screen': const PediatricMedicineScreen(),
+      },
+      {
+        'title': 'Baby Equipment Rental',
+        'icon': Icons.child_friendly,
+        'color': Colors.blue,
+        'screen': const BabyEquipmentRentalScreen(),
+      },
+      {
+        'title': 'Pediatrician Locator',
+        'icon': Icons.location_on,
+        'color': Colors.green,
+        'screen': const PediatricianLocatorScreen(),
+      },
+      {
+        'title': 'Emergency Transport',
+        'icon': Icons.local_shipping,
+        'color': Colors.red,
+        'screen': const EmergencyTransportScreen(),
+      },
+    ];
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'All Child Care Services',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+
+                ...services.map(
+                  (s) => ListTile(
+                    leading: Icon(
+                      s['icon'] as IconData,
+                      color: s['color'] as Color,
+                    ),
+                    title: Text(s['title'] as String),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+
+                      final screen = s['screen'] as Widget;
+
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => screen),
+                      );
+                    },
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +154,6 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
     }).toList();
 
     return Scaffold(
-
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
@@ -176,7 +265,10 @@ class _ChildHomeScreenState extends State<ChildHomeScreen> {
                     'Child Care Services',
                     style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
                   ),
-                  TextButton(onPressed: () {}, child: const Text('See All')),
+                  TextButton(
+                    onPressed: () => _showAllServices(context),
+                    child: const Text('See All'),
+                  ),
                 ],
               ),
 
