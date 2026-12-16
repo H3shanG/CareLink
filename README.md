@@ -200,6 +200,19 @@ flutter run
 Ensure that Firebase is correctly configured before
 running the application.
 
+### Demo Login
+
+Use the following demo account to explore the app:
+
+| Field | Value |
+|-------|-------|
+| Email | demo@carelink.com |
+| Password | Demo@1234 |
+
+After logging in, choose **Care Seeker** and continue to
+explore the available care services.
+
+
 ---
 
 ## 📊 Development Status
