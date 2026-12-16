@@ -6,79 +6,93 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Own profile only
+    function ownsExisting() {
+      return signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    function ownsNew() {
+      return signedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // ---------- Own document only (doc id = uid) ----------
     match /users/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
-
-    // Donors: any logged-in user can read, only the owner can write
-    match /donors/{uid} {
-      allow read: if signedIn();
-      allow create, update, delete: if signedIn() && request.auth.uid == uid;
-    }
-
-    // Organ donors: private
     match /organ_donors/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
-    // Blood requests: everyone logged in can read, only owner can change
+    // ---------- Blood donation ----------
+    // Donors can be searched by any logged-in user; only the owner can change
+    match /donors/{uid} {
+      allow read: if signedIn();
+      allow create, update, delete: if signedIn() && request.auth.uid == uid;
+    }
     match /blood_requests/{id} {
       allow read: if signedIn();
-      allow create: if signedIn()
-                    && request.resource.data.userId == request.auth.uid;
-      allow update, delete: if signedIn()
-                            && resource.data.userId == request.auth.uid;
+      allow create: if ownsNew();
+      allow update, delete: if ownsExisting();
     }
 
-    // Shared reference data (demo data loading needs write for now;
-    // change write to "if false" after the demo data is loaded)
+    // ---------- Shared catalog data ----------
+    // Everyone logged in can read. The app may create the demo documents
+    // when a collection is empty, but nobody can edit or delete them from
+    // the app. Edit them in the Firebase Console instead.
+    match /caregivers/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
     match /pharmacies/{id} {
       allow read: if signedIn();
-      allow write: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if false;
     }
     match /medicines/{id} {
       allow read: if signedIn();
-      allow write: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if false;
     }
-    match /caregivers/{id} {
+    match /ambulances/{id} {
       allow read: if signedIn();
-      allow write: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if false;
     }
     match /pediatricians/{id} {
       allow read: if signedIn();
-      allow write: if signedIn();
+      allow write: if false;
     }
 
-    // Notifications: no guaranteed userId field, so any signed-in user
+    // ---------- Notifications ----------
     match /notifications/{id} {
-      allow read, write: if signedIn();
+      allow create: if ownsNew();
+      allow read, update, delete: if ownsExisting();
     }
 
-    // Help & Support tickets: create only, owner can read
+    // ---------- Help & Support ----------
     match /support_tickets/{id} {
       allow create: if signedIn();
-      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow read: if ownsExisting();
     }
 
-    // User-owned records (each document has a userId field)
+    // ---------- User-owned records (each document has a userId) ----------
     match /{col}/{id} {
-      allow read, update, delete: if signedIn()
-        && col in ['baby_equipment_rentals', 'equipment_rentals',
-                   'medicine_orders', 'urgent_requests',
-                   'baby_health_records', 'bookings',
-                   'child_care_requests', 'emergency_transport_requests',
+      allow read, update, delete: if ownsExisting()
+        && col in ['bookings', 'saved_providers', 'messages',
+                   'medicine_orders', 'equipment_rentals',
+                   'urgent_requests', 'baby_equipment_rentals',
+                   'baby_health_records', 'child_care_requests',
+                   'emergency_transport_requests',
                    'pediatric_medicine_requests',
-                   'pediatrician_appointments', 'saved_providers']
-        && resource.data.userId == request.auth.uid;
-      allow create: if signedIn()
-        && col in ['baby_equipment_rentals', 'equipment_rentals',
-                   'medicine_orders', 'urgent_requests',
-                   'baby_health_records', 'bookings',
-                   'child_care_requests', 'emergency_transport_requests',
+                   'pediatrician_appointments'];
+      allow create: if ownsNew()
+        && col in ['bookings', 'saved_providers', 'messages',
+                   'medicine_orders', 'equipment_rentals',
+                   'urgent_requests', 'baby_equipment_rentals',
+                   'baby_health_records', 'child_care_requests',
+                   'emergency_transport_requests',
                    'pediatric_medicine_requests',
-                   'pediatrician_appointments', 'saved_providers']
-        && request.resource.data.userId == request.auth.uid;
+                   'pediatrician_appointments'];
     }
   }
 }
