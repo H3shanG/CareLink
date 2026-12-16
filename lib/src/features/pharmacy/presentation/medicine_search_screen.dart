@@ -60,10 +60,17 @@ class _MedicineSearchScreenState extends State<MedicineSearchScreen> {
       builder: (_) => _OrderSheet(medicine: medicine),
     );
     if (order != null && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
+         ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.pharmacyMessage5(order.id)),
-          action: SnackBarAction(label: AppLocalizations.of(context)!.pharmacyBatch6, onPressed: _openOrders),
+          content: Text(
+            AppLocalizations.of(context)!.pharmacyMessage5(order.id),
+          ),
+          duration: const Duration(seconds: 4),
+          persist: false,
+          action: SnackBarAction(
+            label: AppLocalizations.of(context)!.pharmacyBatch6,
+            onPressed: _openOrders,
+          ),
         ),
       );
     }
